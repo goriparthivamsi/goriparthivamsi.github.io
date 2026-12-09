@@ -3,195 +3,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vamsi Goriparthi — Lead DevOps Engineer & Senior Site Reliability Engineer</title>
-<meta name="description" content="Portfolio of Venkata Vamsi Krishna Goriparthi — Lead DevOps Engineer and Senior SRE with 13+ years across AWS, GCP, Azure and Kubernetes.">
+<title>Vamsi Goriparthi — Lead DevOps Engineer & Senior SRE</title>
+<meta name="description" content="Portfolio of Venkata Vamsi Krishna Goriparthi — Lead DevOps Engineer and Senior Site Reliability Engineer with 13+ years across AWS, GCP, Azure and Kubernetes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0d1117; --panel:#161b22; --line:#2b3442; --text:#e6edf3; --muted:#9aa7b4;
-    --accent:#58a6ff; --accent2:#3fb950; --chip:#1c2531;
+    --bg:#07090f; --panel:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
+    --text:#f2f5f9; --muted:#9fb0c3; --blue:#4f8ff7; --cyan:#38e1ff; --green:#3fb950; --violet:#a371f7;
+    --grad:linear-gradient(92deg,#38e1ff 0%,#4f8ff7 45%,#a371f7 100%);
   }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-  a{color:var(--accent);text-decoration:none}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(600px 400px at 15% -5%, rgba(56,225,255,.14), transparent 60%),
+      radial-gradient(700px 500px at 85% 0%, rgba(163,113,247,.13), transparent 60%),
+      radial-gradient(800px 600px at 50% 110%, rgba(79,143,247,.10), transparent 60%);}
+  a{color:var(--cyan);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:920px;margin:0 auto;padding:0 20px 64px}
-  header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
-  h1{font-size:2.3rem;margin:0 0 6px;line-height:1.2}
-  .title{font-size:1.15rem;color:var(--accent);margin:0 0 14px;font-weight:600}
-  .contact{color:var(--muted);font-size:.95rem}
-  .contact a{margin-right:14px;white-space:nowrap}
-  .badge{display:inline-block;background:var(--chip);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:2px 12px;font-size:.82rem;margin:4px 6px 0 0}
-  h2{font-size:1.35rem;margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-  h3{margin:0 0 2px;font-size:1.05rem}
-  .role-meta{color:var(--muted);font-size:.9rem;margin-bottom:8px}
-  .job{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
-  .job ul{margin:8px 0 0;padding-left:20px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px 70px}
+
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,9,15,.72);border-bottom:1px solid var(--line)}
+  nav .inner{max-width:980px;margin:0 auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center}
+  nav .logo{font-weight:800;letter-spacing:.2px;color:var(--text)}
+  nav .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav .links a{color:var(--muted);margin-left:22px;font-size:.92rem;font-weight:500}
+  nav .links a:hover{color:var(--text);text-decoration:none}
+  @media(max-width:640px){nav .links{display:none}}
+
+  .hero{padding:84px 0 30px;text-align:left}
+  .hero .kicker{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:900;line-height:1.08;margin:14px 0 10px;letter-spacing:-.5px}
+  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);max-width:640px}
+  .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--line);color:var(--text);background:var(--panel);transition:.2s}
+  .btn:hover{text-decoration:none;transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+  .btn.primary{background:var(--grad);color:#06121f;border:none}
+  .badges{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:.8rem;color:var(--muted);border:1px solid var(--line);background:var(--panel);padding:5px 13px;border-radius:999px}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:44px 0 6px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;transition:.2s}
+  .stat:hover{transform:translateY(-3px);border-color:rgba(56,225,255,.35)}
+  .stat .num{font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat p{color:var(--muted);font-size:.92rem;margin-top:6px}
+
+  h2{font-size:1.6rem;font-weight:800;margin:58px 0 8px;letter-spacing:-.3px}
+  h2::after{content:"";display:block;width:52px;height:3px;border-radius:2px;background:var(--grad);margin-top:10px}
+  .lead{color:var(--muted);max-width:760px}
+
+  .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .skill-group{width:100%;margin-top:16px}
+  .skill-group h3{font-size:.85rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:10px;font-weight:600}
+  .chip{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;margin:0 6px 8px 0;transition:.15s}
+  .chip:hover{border-color:rgba(56,225,255,.5);color:#fff}
+
+  .timeline{margin-top:22px;border-left:2px solid var(--line);padding-left:26px;position:relative}
+  .job{position:relative;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:16px;transition:.2s}
+  .job:hover{border-color:rgba(255,255,255,.22)}
+  .job::before{content:"";position:absolute;left:-33px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+  .job h3{font-size:1.05rem;font-weight:700}
+  .job .meta{color:var(--cyan);font-size:.86rem;font-family:'JetBrains Mono',monospace;margin:3px 0 10px}
+  .job ul{padding-left:18px;color:var(--muted);font-size:.95rem}
   .job li{margin-bottom:5px}
-  .ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-  .ach{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-  .ach .num{font-size:1.5rem;font-weight:700;color:var(--accent2)}
-  .ach p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-  .skill{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-  .skill h3{color:var(--accent);font-size:.98rem;margin-bottom:6px}
-  .skill p{margin:0;color:var(--muted);font-size:.92rem}
-  .project{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
-  footer{margin-top:48px;color:var(--muted);font-size:.85rem;text-align:center}
+  .job li strong{color:var(--text)}
+
+  .project{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:18px;transition:.2s}
+  .project:hover{transform:translateY(-3px);border-color:rgba(163,113,247,.45)}
+  .project h3{font-size:1.15rem}
+  .project p{color:var(--muted);margin-top:6px}
+
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;text-align:center}
 </style>
 </head>
 <body>
+
+<nav>
+  <div class="inner">
+    <div class="logo">vamsi<span>.dev</span></div>
+    <div class="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap">
 
-<header>
-  <h1>Venkata Vamsi Krishna Goriparthi</h1>
-  <p class="title">Lead DevOps Engineer &bull; Senior Site Reliability Engineer (SRE)</p>
-  <p class="contact">
-    <a href="mailto:vamdev620@gmail.com">vamdev620@gmail.com</a>
-    <a href="https://www.linkedin.com/in/goriparthi8620/">LinkedIn</a>
-    <a href="https://github.com/goriparthivamsi">GitHub</a>
-  </p>
-  <div>
-    <span class="badge">13+ years — Cloud &amp; Platform Engineering</span>
-    <span class="badge">AWS Certified Solutions Architect (Associate &amp; Professional)</span>
-    <span class="badge">US work authorized — no sponsorship needed</span>
-  </div>
-</header>
+  <section class="hero">
+    <div class="kicker">// Lead DevOps Engineer · Senior SRE</div>
+    <h1>Vamsi <span class="grad">Goriparthi</span></h1>
+    <p class="sub">I build and run the cloud platforms enterprises depend on — Kubernetes at scale, infrastructure as code, disaster recovery that actually works, and observability that cuts incident time in half.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:vamdev620@gmail.com">Get in touch</a>
+      <a class="btn" href="https://www.linkedin.com/in/goriparthi8620/">LinkedIn</a>
+      <a class="btn" href="https://github.com/goriparthivamsi">GitHub</a>
+    </div>
+    <div class="badges">
+      <span class="badge">13+ years · Cloud &amp; Platform Engineering</span>
+      <span class="badge">AWS Solutions Architect — Associate &amp; Professional</span>
+      <span class="badge">US work authorized · No sponsorship needed</span>
+    </div>
+  </section>
 
-<section>
-  <h2>About</h2>
-  <p>Accomplished DevOps and Site Reliability Engineer with over 13 years of experience designing, deploying, and optimizing enterprise cloud-native infrastructure across AWS, GCP, Azure, and distributed Kubernetes clusters. Proven track record in architecting Infrastructure as Code (Terraform, CloudFormation), building resilient CI/CD release pipelines, and implementing high-availability disaster recovery architectures — with specialized expertise in Chaos Engineering, multi-cloud observability, container orchestration (EKS, TKGI, Tanzu, ECS), and enterprise platform automation.</p>
-</section>
-
-<section>
-  <h2>Key Achievements</h2>
-  <div class="ach-grid">
-    <div class="ach"><div class="num">40%</div><p>Automation efficiency gain — platform provisioning, patching and maintenance automated with Concourse CI/CD at Wells Fargo.</p></div>
-    <div class="ach"><div class="num">50%</div><p>MTTR reduction by integrating OpenTelemetry, Amazon Managed Grafana, and Dynatrace observability frameworks.</p></div>
-    <div class="ach"><div class="num">Zero</div><p>Data-loss DR — automated cross-region, cross-account failover for global RDS, DynamoDB and ECS clusters using AWS ARC.</p></div>
-    <div class="ach"><div class="num">15%</div><p>Downtime reduction via Chaos Monkey failure-simulation protocols across Kubernetes and AWS workloads.</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>Technical Skills</h2>
-  <div class="skills">
-    <div class="skill"><h3>Cloud Platforms</h3><p>Amazon Web Services (AWS), Google Cloud Platform (GCP), Microsoft Azure</p></div>
-    <div class="skill"><h3>Containers &amp; Kubernetes</h3><p>Kubernetes (EKS, TKGI, Tanzu), Docker, Amazon ECS, ECR, Rancher, Helm, DynaKube CRDs</p></div>
-    <div class="skill"><h3>IaC &amp; Config Management</h3><p>Terraform, AWS CloudFormation, Azure ARM Templates, BOSH, Ansible</p></div>
-    <div class="skill"><h3>CI/CD &amp; DevOps</h3><p>GitLab CI/CD, Jenkins, GitHub Actions, AWS CodeBuild, AWS CodePipeline, Concourse</p></div>
-    <div class="skill"><h3>Observability</h3><p>Prometheus, Grafana, CloudWatch, OpenTelemetry, Dynatrace, Datadog, Splunk, ELK, AWS X-Ray</p></div>
-    <div class="skill"><h3>Languages &amp; Scripting</h3><p>Python, Bash, Go, JavaScript, Ruby, Groovy, Java, YAML, JSON</p></div>
-    <div class="skill"><h3>Networking &amp; Security</h3><p>VPCs, Transit Gateways, Route 53, ALB/NLB, CloudFront, IAM, Security Groups, HashiCorp Vault, ACM, KMS</p></div>
-    <div class="skill"><h3>Disaster Recovery</h3><p>Chaos Monkey, AWS Fault Injection Simulator (FIS), AWS Application Recovery Controller (ARC), BCP</p></div>
-    <div class="skill"><h3>Databases</h3><p>Amazon Aurora PostgreSQL, DynamoDB, MongoDB, MySQL, Redis Enterprise</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>Experience</h2>
-
-  <div class="job">
-    <h3>Senior Site Reliability Engineer (Contract) — Centene Corporation / Innova Solutions</h3>
-    <div class="role-meta">Feb 2025 – Sep 2026</div>
-    <ul>
-      <li>Designed enterprise GitLab CI/CD pipelines to automate multi-account AWS resource provisioning using Terraform.</li>
-      <li>Built custom Python packages for cross-account, cross-region DynamoDB backup replication, table synchronization, and granular restore.</li>
-      <li>Authored Python discovery scripts that extract existing cloud resources and auto-generate standardized Terraform HCL templates.</li>
-      <li>Deployed Rancher management clusters on Kubernetes; created parameterized Helm charts for microservices and NGINX Ingress on Amazon EKS.</li>
-      <li>Ran a PoC for AWS Application Recovery Controller (ARC) to automate multi-region disaster recovery routing, with DR orchestration scripts for standby regions.</li>
-    </ul>
+  <div class="stats">
+    <div class="stat"><div class="num">40%</div><p>Automation efficiency gain — platform provisioning, patching &amp; maintenance automated with Concourse CI/CD at Wells Fargo.</p></div>
+    <div class="stat"><div class="num">50%</div><p>MTTR reduction by integrating OpenTelemetry, Amazon Managed Grafana, and Dynatrace observability.</p></div>
+    <div class="stat"><div class="num">Zero</div><p>Data-loss disaster recovery — automated cross-region, cross-account failover for RDS, DynamoDB &amp; ECS via AWS ARC.</p></div>
+    <div class="stat"><div class="num">15%</div><p>Downtime reduction through Chaos Monkey failure simulation across Kubernetes and AWS workloads.</p></div>
   </div>
 
-  <div class="job">
-    <h3>Senior Cloud Operations Specialist (Contract) — Wells Fargo</h3>
-    <div class="role-meta">Oct 2024 – Jan 2025</div>
-    <ul>
-      <li>Led greenfield Pivotal Cloud Foundry (PCF) deployment on enterprise data centers — Ops Manager, BOSH Director, foundational tiles.</li>
-      <li>Automated platform patching, upgrades, and health checks with Concourse CI/CD, cutting manual operational effort by 40%.</li>
-      <li>Maintained Tanzu Kubernetes Grid (TKGI) clusters with strict RBAC and automated node health monitoring; 99.9% uptime for core financial services.</li>
-      <li>Automated Redis Enterprise backup and failover, reducing potential DR recovery downtime by 70%; automated TLS certificate lifecycle updates.</li>
-    </ul>
-  </div>
+  <section id="about">
+    <h2>About</h2>
+    <p class="lead">Accomplished DevOps and Site Reliability Engineer with over 13 years of experience designing, deploying, and optimizing enterprise cloud-native infrastructure across AWS, GCP, Azure, and distributed Kubernetes clusters. Proven track record in architecting Infrastructure as Code (Terraform, CloudFormation), establishing resilient CI/CD release pipelines, and implementing high-availability disaster recovery architectures — with specialized expertise in Chaos Engineering, multi-cloud observability, container orchestration (EKS, TKGI, Tanzu, ECS), and enterprise-wide platform automation.</p>
+  </section>
 
-  <div class="job">
-    <h3>Senior Site Reliability Engineer — Charles Schwab &amp; Co.</h3>
-    <div class="role-meta">Nov 2021 – Oct 2024</div>
-    <ul>
-      <li>Managed large-scale Amazon EKS clusters supporting mission-critical trading workloads.</li>
-      <li>Created reusable Terraform modules (EKS, IAM, EMR) governed across business units with Terraform Workspaces.</li>
-      <li>Pioneered Chaos Engineering with Chaos Monkey in AWS and Kubernetes, reducing downtime by 15%.</li>
-      <li>Architected cross-account/cross-region backup and restoration pipelines for DynamoDB and RDS; automated multi-region failovers with AWS ARC, cutting MTTR.</li>
-      <li>Integrated ECS workloads with OpenTelemetry collectors streaming traces and metrics to Amazon Managed Grafana and AWS X-Ray.</li>
-    </ul>
-  </div>
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skill-group"><h3>Cloud Platforms</h3><div class="skills"><span class="chip">AWS</span><span class="chip">Google Cloud</span><span class="chip">Microsoft Azure</span></div></div>
+    <div class="skill-group"><h3>Containers &amp; Kubernetes</h3><div class="skills"><span class="chip">Kubernetes</span><span class="chip">Amazon EKS</span><span class="chip">TKGI</span><span class="chip">Tanzu</span><span class="chip">Docker</span><span class="chip">Amazon ECS</span><span class="chip">Rancher</span><span class="chip">Helm</span></div></div>
+    <div class="skill-group"><h3>IaC &amp; Config</h3><div class="skills"><span class="chip">Terraform</span><span class="chip">CloudFormation</span><span class="chip">ARM Templates</span><span class="chip">BOSH</span><span class="chip">Ansible</span></div></div>
+    <div class="skill-group"><h3>CI/CD</h3><div class="skills"><span class="chip">GitLab CI/CD</span><span class="chip">Jenkins</span><span class="chip">GitHub Actions</span><span class="chip">AWS CodePipeline</span><span class="chip">Concourse</span></div></div>
+    <div class="skill-group"><h3>Observability</h3><div class="skills"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">OpenTelemetry</span><span class="chip">Dynatrace</span><span class="chip">Datadog</span><span class="chip">Splunk</span><span class="chip">ELK</span><span class="chip">AWS X-Ray</span></div></div>
+    <div class="skill-group"><h3>Languages</h3><div class="skills"><span class="chip">Python</span><span class="chip">Bash</span><span class="chip">Go</span><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">Ruby</span><span class="chip">Groovy</span></div></div>
+    <div class="skill-group"><h3>Networking, Security &amp; DR</h3><div class="skills"><span class="chip">VPC / Transit Gateway</span><span class="chip">Route 53</span><span class="chip">IAM</span><span class="chip">HashiCorp Vault</span><span class="chip">ACM / KMS</span><span class="chip">Chaos Monkey</span><span class="chip">AWS FIS</span><span class="chip">AWS ARC</span></div></div>
+    <div class="skill-group"><h3>Databases</h3><div class="skills"><span class="chip">Aurora PostgreSQL</span><span class="chip">DynamoDB</span><span class="chip">MongoDB</span><span class="chip">MySQL</span><span class="chip">Redis Enterprise</span></div></div>
+  </section>
 
-  <div class="job">
-    <h3>Site Reliability Engineer — Cambridge Mobile Telematics, Cambridge, MA</h3>
-    <div class="role-meta">Jun 2021 – Nov 2021</div>
-    <ul>
-      <li>Maintained high availability for a global smartphone telematics platform in an 8-member 24/7 on-call rotation.</li>
-      <li>Provisioned AWS ECS, ECR, VPCs, NACLs, and IAM with modular Terraform and CloudFormation; migrated shell-based IAM provisioning to Terraform with zero downtime.</li>
-      <li>Built Bitbucket PR-based CI/CD with CodeBuild and CodePipeline; configured PagerDuty–Jira Sev-1 alerting and authored RCAs and runbooks.</li>
-    </ul>
-  </div>
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
 
-  <div class="job">
-    <h3>Cloud Operations Specialist — The Vanguard Group Inc, Malvern, PA</h3>
-    <div class="role-meta">Jan 2020 – Jun 2021</div>
-    <ul>
-      <li>AWS SME supporting 32 enterprise application foundations across 4 AWS regions.</li>
-      <li>Built TLS/SSL certificate lifecycle automation with ACM, Secrets Manager, and KMS, reducing manual effort by 60%.</li>
-      <li>Enforced AWS Organizations, SCPs, and Config compliance rules; tuned EKS requests/limits to mitigate API throttling at peak market hours.</li>
-    </ul>
-  </div>
+      <div class="job">
+        <h3>Senior Site Reliability Engineer — Centene Corporation / Innova Solutions</h3>
+        <div class="meta">Feb 2025 – Sep 2026 · Contract</div>
+        <ul>
+          <li>Designed enterprise GitLab CI/CD pipelines to automate multi-account AWS resource provisioning using Terraform.</li>
+          <li>Built custom Python packages for cross-account, cross-region DynamoDB backup replication, table synchronization, and granular restore.</li>
+          <li>Authored Python discovery scripts that extract existing cloud resources and auto-generate standardized Terraform HCL templates.</li>
+          <li>Deployed Rancher management clusters; created parameterized Helm charts for microservices and NGINX Ingress on Amazon EKS.</li>
+          <li>Ran a PoC for AWS Application Recovery Controller (ARC) to automate multi-region DR routing and standby-region orchestration.</li>
+        </ul>
+      </div>
 
-  <div class="job">
-    <h3>Azure Cloud Engineer — Ford Motor Company, Dearborn, MI</h3>
-    <div class="role-meta">Sep 2017 – Dec 2019</div>
-    <ul>
-      <li>Provisioned enterprise Azure infrastructure for manufacturing and connected-vehicle platforms across US and China regions.</li>
-      <li>Built Azure DevOps CI/CD pipelines with ARM Templates and Terraform; deployed PCF foundations and AKS clusters on Azure.</li>
-      <li>Cut monthly enterprise cloud spend by 20% via Azure Cost Management and governance; implemented Azure Site Recovery failover workflows.</li>
-    </ul>
-  </div>
+      <div class="job">
+        <h3>Senior Cloud Operations Specialist — Wells Fargo</h3>
+        <div class="meta">Oct 2024 – Jan 2025 · Contract</div>
+        <ul>
+          <li>Led greenfield Pivotal Cloud Foundry (PCF) deployment — Ops Manager, BOSH Director, foundational tiles.</li>
+          <li>Automated platform patching, upgrades, and health checks with Concourse CI/CD, cutting manual effort by <strong>40%</strong>.</li>
+          <li>Maintained Tanzu Kubernetes Grid (TKGI) clusters with strict RBAC and automated node health monitoring — 99.9% uptime for core financial services.</li>
+          <li>Automated Redis Enterprise backup and failover, reducing potential DR recovery downtime by <strong>70%</strong>.</li>
+        </ul>
+      </div>
 
-  <div class="job">
-    <h3>Earlier Roles</h3>
-    <div class="role-meta">2012 – 2015</div>
-    <ul>
-      <li><strong>DevOps Engineer — Yaska Technologies, Hyderabad, India</strong> (2014–2015): CI/CD with GitHub Actions, GitLab CI and CodePipeline; enterprise VPC/Transit Gateway topologies in Terraform; Route 53 multi-region resilience.</li>
-      <li><strong>Java Developer — Infocare Softech, Hyderabad, India</strong> (2012–2014): Java web applications with Servlets, JSP and Spring; SOAP/REST services; Maven/Ant/Jenkins build automation.</li>
-    </ul>
-  </div>
-</section>
+      <div class="job">
+        <h3>Senior Site Reliability Engineer — Charles Schwab &amp; Co.</h3>
+        <div class="meta">Nov 2021 – Oct 2024</div>
+        <ul>
+          <li>Managed large-scale Amazon EKS clusters supporting mission-critical trading workloads.</li>
+          <li>Created reusable Terraform modules (EKS, IAM, EMR) governed across business units with Terraform Workspaces.</li>
+          <li>Pioneered Chaos Engineering with Chaos Monkey in AWS and Kubernetes, reducing downtime by <strong>15%</strong>.</li>
+          <li>Architected cross-account/cross-region backup and restore pipelines for DynamoDB and RDS; automated multi-region failovers with AWS ARC, significantly reducing MTTR.</li>
+          <li>Integrated ECS workloads with OpenTelemetry collectors streaming traces and metrics to Amazon Managed Grafana and AWS X-Ray.</li>
+        </ul>
+      </div>
 
-<section>
-  <h2>Projects</h2>
-  <div class="project">
-    <h3><a href="https://github.com/goriparthivamsi/certagility">certagility</a></h3>
-    <p>An open-source certificate-lifecycle management tool — tracking, renewal automation, and visibility for TLS certificates before they expire and cause outages. Born out of a decade of automating certificate lifecycles at enterprise scale (ACM, Secrets Manager, KMS).</p>
-  </div>
-  <div class="project">
-    <h3><a href="https://github.com/goriparthivamsi">More on GitHub →</a></h3>
-    <p>Additional projects, interview-prep study guides, and experiments live on my GitHub profile.</p>
-  </div>
-</section>
+      <div class="job">
+        <h3>Site Reliability Engineer — Cambridge Mobile Telematics</h3>
+        <div class="meta">Jun 2021 – Nov 2021 · Cambridge, MA</div>
+        <ul>
+          <li>Maintained high availability for a global smartphone telematics platform in an 8-member 24/7 on-call rotation.</li>
+          <li>Provisioned ECS, ECR, VPCs, NACLs, and IAM with modular Terraform/CloudFormation; migrated shell-based IAM provisioning to Terraform with zero downtime.</li>
+          <li>Built Bitbucket PR-based CI/CD with CodeBuild and CodePipeline; configured PagerDuty–Jira Sev-1 alerting; authored RCAs and runbooks.</li>
+        </ul>
+      </div>
 
-<section>
-  <h2>Education &amp; Certifications</h2>
-  <div class="job">
-    <ul>
-      <li><strong>Master of Science, Computer Science and Information Technology</strong> — Wilmington University (2017), GPA 3.62 / 4.0</li>
-      <li><strong>AWS Certified Solutions Architect – Associate (SAA)</strong></li>
-      <li><strong>AWS Certified Solutions Architect – Professional (SAP)</strong></li>
-      <li>Google Cloud Associate Cloud Engineer (GCP ACE) — in progress</li>
-    </ul>
-  </div>
-</section>
+      <div class="job">
+        <h3>Cloud Operations Specialist — The Vanguard Group</h3>
+        <div class="meta">Jan 2020 – Jun 2021 · Malvern, PA</div>
+        <ul>
+          <li>AWS SME supporting 32 enterprise application foundations across 4 AWS regions.</li>
+          <li>Built TLS/SSL certificate lifecycle automation with ACM, Secrets Manager, and KMS, reducing manual effort by <strong>60%</strong>.</li>
+          <li>Enforced AWS Organizations, SCPs, and Config compliance; tuned EKS requests/limits to mitigate API throttling at peak market hours.</li>
+        </ul>
+      </div>
 
-<footer>
-  <p>© 2026 Vamsi Goriparthi &bull; <a href="mailto:vamdev620@gmail.com">vamdev620@gmail.com</a> &bull; <a href="https://www.linkedin.com/in/goriparthi8620/">LinkedIn</a> &bull; <a href="https://github.com/goriparthivamsi">GitHub</a></p>
-</footer>
+      <div class="job">
+        <h3>Azure Cloud Engineer — Ford Motor Company</h3>
+        <div class="meta">Sep 2017 – Dec 2019 · Dearborn, MI</div>
+        <ul>
+          <li>Provisioned enterprise Azure infrastructure for manufacturing and connected-vehicle platforms across US and China regions.</li>
+          <li>Built Azure DevOps CI/CD pipelines with ARM Templates and Terraform; deployed PCF foundations and AKS clusters.</li>
+          <li>Cut monthly enterprise cloud spend by <strong>20%</strong> via Azure Cost Management and governance; implemented Azure Site Recovery failover workflows.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Earlier Roles</h3>
+        <div class="meta">2012 – 2015 · Hyderabad, India</div>
+        <ul>
+          <li><strong>DevOps Engineer — Yaska Technologies</strong> (2014–2015): CI/CD with GitHub Actions, GitLab CI and CodePipeline; enterprise VPC/Transit Gateway topologies in Terraform; Route 53 multi-region resilience.</li>
+          <li><strong>Java Developer — Infocare Softech</strong> (2012–2014): Java web applications with Servlets, JSP and Spring; SOAP/REST services; Maven/Ant/Jenkins build automation.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project">
+      <h3><a href="https://github.com/goriparthivamsi/certagility">certagility</a></h3>
+      <p>An open-source certificate-lifecycle management tool — tracking, renewal automation, and visibility for TLS certificates before they expire and cause outages. Born out of a decade of automating certificate lifecycles at enterprise scale (ACM, Secrets Manager, KMS).</p>
+    </div>
+    <div class="project">
+      <h3><a href="https://github.com/goriparthivamsi">More on GitHub →</a></h3>
+      <p>Additional projects, SRE interview-prep study guides, and experiments live on my GitHub profile.</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education &amp; Certifications</h2>
+    <div class="project">
+      <p style="color:var(--text)"><strong>Master of Science, Computer Science and Information Technology</strong> — Wilmington University (2017), GPA 3.62 / 4.0</p>
+      <p><strong style="color:var(--text)">AWS Certified Solutions Architect – Associate (SAA)</strong> · <strong style="color:var(--text)">AWS Certified Solutions Architect – Professional (SAP)</strong> · Google Cloud Associate Cloud Engineer — in progress</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Vamsi Goriparthi · <a href="mailto:vamdev620@gmail.com">vamdev620@gmail.com</a> · <a href="https://www.linkedin.com/in/goriparthi8620/">LinkedIn</a> · <a href="https://github.com/goriparthivamsi">GitHub</a></p>
+  </footer>
 
 </div>
 </body>
