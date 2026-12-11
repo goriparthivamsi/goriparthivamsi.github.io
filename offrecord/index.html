@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offrecord: private voice notes, on your iPhone</title>
+<meta name="description" content="Record, transcribe and summarize voice notes entirely on your iPhone. No account, no cloud, no tracking.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="icon.png">
+<style>
+:root{--ink:#0A0A0C;--s1:#16161A;--s2:#1F1F25;--line:#2A2A31;--t1:#F5F5F7;--t2:#9A9AA5;--t3:#5E5E68;--acid:#C8FF2E;--acidText:#C8FF2E}
+@media (prefers-color-scheme: light){:root{--ink:#F6F6F3;--s1:#FFFFFF;--s2:#EDEDEA;--line:#E2E2DD;--t1:#0A0A0C;--t2:#5E5E68;--t3:#9A9AA5;--acidText:#4E7A00}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--t1);font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:36px}
+header img{width:56px;height:56px;border-radius:13px}
+.brand{color:var(--acidText);font-weight:800;font-size:20px;text-decoration:none}
+.chip{display:inline-block;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--t2);background:var(--s2);border-radius:999px;padding:6px 12px;margin-top:4px}
+h1{font-size:40px;font-weight:900;letter-spacing:-1.5px;line-height:1.1;margin-bottom:12px}
+h1 span{color:var(--acidText)}
+h2{font-size:22px;font-weight:800;letter-spacing:-.5px;margin:34px 0 10px}
+p,li{color:var(--t2);font-size:16px}
+p+p{margin-top:10px}
+ul{padding-left:20px;margin-top:8px}
+li{margin:6px 0}
+strong{color:var(--t1)}
+a{color:var(--acidText)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin-top:16px}
+.label{font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3)}
+.cta{display:inline-block;background:var(--acid);color:#0A0A0C;font-weight:800;border-radius:26px;padding:14px 22px;text-decoration:none;margin-top:18px}
+nav{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--t3)}
+nav a{margin-right:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="icon.png" alt="Offrecord app icon"><div><a class="brand" href="./">Offrecord</a><br><span class="chip">● On-device · 0 bytes sent</span></div></header>
+
+<h1>Keep it off<br><span>the record.</span></h1>
+<p>Offrecord records or imports your voice notes, then writes the transcript, a short summary and action items. Every step runs on your iPhone. The app has no servers to send your audio to.</p>
+<!-- After launch, add: <a class="cta" href="APP_STORE_LINK">Download on the App Store</a> -->
+<div class="card"><div class="label">Private by design</div><ul>
+<li>On-device transcription with Apple's speech models. If your iPhone can't transcribe locally, the app tells you and never falls back to a server.</li>
+<li>No account, no ads, no analytics, no tracking.</li>
+<li>No cloud sync. Notes and audio stay in the app on your iPhone.</li>
+</ul></div>
+<div class="card"><div class="label">What you get</div><ul>
+<li>One-tap recording with a live waveform, or import existing audio.</li>
+<li>Searchable transcripts, summaries and action items you can check off.</li>
+<li>Playback with a tappable waveform.</li>
+</ul></div>
+<div class="card"><div class="label">Pricing</div><p>Your first 10 notes are free. One lifetime unlock removes the limit. No subscription.</p></div>
+
+<nav><a href="./">Offrecord</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a><span>© 2026 Venkata Vamsi Krishna Goriparthi</span></nav>
+</div>
+</body>
+</html>
