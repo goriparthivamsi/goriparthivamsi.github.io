@@ -1,0 +1,156 @@
+/* Printable résumé. The sheet stays dark-on-white in both themes so it reads as a document. */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: var(--mast);
+  border-bottom: 1px solid var(--line);
+}
+
+.sheet {
+  width: min(100% - 1.5rem, 8.5in);
+  margin: 1.25rem auto 2.5rem;
+  padding: 0.7in 0.7in 0.6in;
+  background: #fff;
+  color: #1b1914;
+  box-shadow: var(--shadow);
+}
+
+.sheet a {
+  color: #1b1914;
+  text-decoration-color: #8d3c14;
+}
+
+.sheet a:hover { color: #8d3c14; }
+
+.sheet h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 560;
+  font-size: 2rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.sheet .role-line {
+  margin: 0.3rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.sheet .contact-line {
+  margin: 0.45rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.sheet .summary {
+  margin: 0.8rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.block { margin-top: 1.05rem; }
+
+.block > ul {
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.block > ul li {
+  margin: 0.15rem 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.block h2 {
+  break-after: avoid;
+  margin: 0 0 0.4rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid #1b1914;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.job { margin: 0 0 0.55rem; }
+
+.job-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.job h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.job .when {
+  margin: 0;
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: #3f3a33;
+  text-align: right;
+}
+
+.job .where {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.job ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.job li {
+  margin: 0.08rem 0;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.skill-line {
+  margin: 0.2rem 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.skill-line strong { font-weight: 700; }
+
+@media (max-width: 640px) {
+  .sheet { padding: 1.25rem 1rem 1.5rem; }
+  .job-head { flex-direction: column; gap: 0.1rem; }
+  .job .when { text-align: left; }
+}
+
+@media print {
+  .toolbar { display: none !important; }
+  body { background: #fff !important; background-image: none !important; }
+  .sheet {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .job { break-inside: avoid; }
+  a { text-decoration: none; color: #1b1914; }
+}
+
+@page {
+  size: letter;
+  margin: 0.55in 0.62in;
+}

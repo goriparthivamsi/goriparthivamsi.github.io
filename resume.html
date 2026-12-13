@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé — Venkata Vamsi Goriparthi</title>
+<meta name="description" content="Résumé of Venkata Vamsi Goriparthi, senior site reliability and platform engineer.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://goriparthivamsi.github.io/resume.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("theme");
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "light");
+  }
+  document.documentElement.classList.add("js");
+})();
+</script>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/resume.css">
+</head>
+<body>
+<header class="toolbar">
+  <a class="btn" href="index.html">Portfolio</a>
+  <a class="btn btn-primary" href="resume.pdf" download="Venkata-Vamsi-Goriparthi-Resume.pdf">Download PDF</a>
+  <button class="btn" type="button" id="print-resume">Print</button>
+</header>
+<article class="sheet">
+  <header>
+    <h1>Venkata Vamsi Goriparthi</h1>
+    <p class="role-line">Senior Site Reliability Engineer</p>
+    <p class="contact-line">Hutto, Texas · <a href="mailto:vamdev620@gmail.com">vamdev620@gmail.com</a> · <a href="https://www.linkedin.com/in/goriparthi8620/">linkedin.com/in/goriparthi8620</a> · <a href="https://github.com/goriparthivamsi">github.com/goriparthivamsi</a></p>
+    <p class="summary">Site reliability and platform engineer with 13+ years designing, deploying, and operating enterprise cloud infrastructure on AWS, Google Cloud, Azure, and Kubernetes, including 8+ years in the United States. Focused on infrastructure as code, CI/CD, disaster recovery, and observability. US work authorized, no sponsorship needed. Open to remote senior and staff SRE and platform roles.</p>
+  </header>
+
+  <section class="block">
+    <h2>Selected results</h2>
+    <ul>
+      <li>40% automation efficiency gain — platform provisioning, patching and maintenance automated with Concourse CI/CD at Wells Fargo.</li>
+      <li>50% MTTR reduction by integrating OpenTelemetry, Amazon Managed Grafana, and Dynatrace observability.</li>
+      <li>Zero data-loss disaster recovery — automated cross-region, cross-account failover for RDS, DynamoDB and ECS via AWS ARC.</li>
+      <li>15% downtime reduction through Chaos Monkey failure simulation across Kubernetes and AWS workloads.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Experience</h2>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Senior Site Reliability Engineer, Centene Corporation / Innova Solutions</h3>
+        <p class="when">Feb 2025 – Sep 2026</p>
+      </div>
+      <p class="where">Contract</p>
+      <ul>
+        <li>Designed enterprise GitLab CI/CD pipelines to automate multi-account AWS resource provisioning using Terraform.</li>
+        <li>Built custom Python packages for cross-account, cross-region DynamoDB backup replication, table synchronization, and granular restore.</li>
+        <li>Authored Python discovery scripts that extract existing cloud resources and auto-generate standardized Terraform HCL templates.</li>
+        <li>Deployed Rancher management clusters; created parameterized Helm charts for microservices and NGINX Ingress on Amazon EKS.</li>
+        <li>Ran a PoC for AWS Application Recovery Controller (ARC) to automate multi-region DR routing and standby-region orchestration.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Senior Cloud Operations Specialist, Wells Fargo</h3>
+        <p class="when">Oct 2024 – Jan 2025</p>
+      </div>
+      <p class="where">Contract</p>
+      <ul>
+        <li>Led greenfield Pivotal Cloud Foundry (PCF) deployment — Ops Manager, BOSH Director, foundational tiles.</li>
+        <li>Automated platform patching, upgrades, and health checks with Concourse CI/CD, cutting manual effort by 40%.</li>
+        <li>Maintained Tanzu Kubernetes Grid (TKGI) clusters with strict RBAC and automated node health monitoring — 99.9% uptime for core financial services.</li>
+        <li>Automated Redis Enterprise backup and failover, reducing potential DR recovery downtime by 70%.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Senior Site Reliability Engineer, Charles Schwab &amp; Co.</h3>
+        <p class="when">Nov 2021 – Oct 2024</p>
+      </div>
+      <ul>
+        <li>Managed large-scale Amazon EKS clusters supporting mission-critical trading workloads.</li>
+        <li>Created reusable Terraform modules (EKS, IAM, EMR) governed across business units with Terraform Workspaces.</li>
+        <li>Pioneered Chaos Engineering with Chaos Monkey in AWS and Kubernetes, reducing downtime by 15%.</li>
+        <li>Architected cross-account/cross-region backup and restore pipelines for DynamoDB and RDS; automated multi-region failovers with AWS ARC, significantly reducing MTTR.</li>
+        <li>Integrated ECS workloads with OpenTelemetry collectors streaming traces and metrics to Amazon Managed Grafana and AWS X-Ray.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Site Reliability Engineer, Cambridge Mobile Telematics</h3>
+        <p class="when">Jun 2021 – Nov 2021</p>
+      </div>
+      <p class="where">Cambridge, MA</p>
+      <ul>
+        <li>Maintained high availability for a global smartphone telematics platform in an 8-member 24/7 on-call rotation.</li>
+        <li>Provisioned ECS, ECR, VPCs, NACLs, and IAM with modular Terraform/CloudFormation; migrated shell-based IAM provisioning to Terraform with zero downtime.</li>
+        <li>Built Bitbucket PR-based CI/CD with CodeBuild and CodePipeline; configured PagerDuty–Jira Sev-1 alerting; authored RCAs and runbooks.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Cloud Operations Specialist, The Vanguard Group</h3>
+        <p class="when">Jan 2020 – Jun 2021</p>
+      </div>
+      <p class="where">Malvern, PA</p>
+      <ul>
+        <li>AWS SME supporting 32 enterprise application foundations across 4 AWS regions.</li>
+        <li>Built TLS/SSL certificate lifecycle automation with ACM, Secrets Manager, and KMS, reducing manual effort by 60%.</li>
+        <li>Enforced AWS Organizations, SCPs, and Config compliance; tuned EKS requests/limits to mitigate API throttling at peak market hours.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Azure Cloud Engineer, Ford Motor Company</h3>
+        <p class="when">Sep 2017 – Dec 2019</p>
+      </div>
+      <p class="where">Dearborn, MI</p>
+      <ul>
+        <li>Provisioned enterprise Azure infrastructure for manufacturing and connected-vehicle platforms across US and China regions.</li>
+        <li>Built Azure DevOps CI/CD pipelines with ARM Templates and Terraform; deployed PCF foundations and AKS clusters.</li>
+        <li>Cut monthly enterprise cloud spend by 20% via Azure Cost Management and governance; implemented Azure Site Recovery failover workflows.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Earlier roles</h3>
+        <p class="when">2012 – 2015</p>
+      </div>
+      <p class="where">Hyderabad, India</p>
+      <ul>
+        <li>DevOps Engineer, Yaska Technologies (2014–2015): CI/CD with GitHub Actions, GitLab CI and CodePipeline; enterprise VPC/Transit Gateway topologies in Terraform; Route 53 multi-region resilience.</li>
+        <li>Java Developer, Infocare Softech (2012–2014): Java web applications with Servlets, JSP and Spring; SOAP/REST services; Maven/Ant/Jenkins build automation.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="block">
+    <h2>Skills</h2>
+    <p class="skill-line"><strong>Cloud:</strong> AWS, Google Cloud, Microsoft Azure</p>
+    <p class="skill-line"><strong>Containers:</strong> Kubernetes, Amazon EKS, TKGI, Tanzu, Docker, Amazon ECS, Rancher, Helm</p>
+    <p class="skill-line"><strong>Infrastructure as code:</strong> Terraform, CloudFormation, ARM Templates, BOSH, Ansible</p>
+    <p class="skill-line"><strong>CI/CD:</strong> GitLab CI/CD, Jenkins, GitHub Actions, AWS CodePipeline, Concourse</p>
+    <p class="skill-line"><strong>Observability:</strong> Prometheus, Grafana, OpenTelemetry, Dynatrace, Datadog, Splunk, ELK, AWS X-Ray</p>
+    <p class="skill-line"><strong>Languages:</strong> Python, Bash, Go, JavaScript, Java, Ruby, Groovy</p>
+    <p class="skill-line"><strong>Networking, security, DR:</strong> VPC / Transit Gateway, Route 53, IAM, HashiCorp Vault, ACM / KMS, Chaos Monkey, AWS FIS, AWS ARC</p>
+    <p class="skill-line"><strong>Databases:</strong> Aurora PostgreSQL, DynamoDB, MongoDB, MySQL, Redis Enterprise</p>
+  </section>
+
+  <section class="block">
+    <h2>Education and certifications</h2>
+    <p class="skill-line"><strong>M.S., Computer Science and Information Technology</strong> — Wilmington University, 2017. GPA 3.62 / 4.0.</p>
+    <p class="skill-line">AWS Certified Solutions Architect – Associate (SAA). AWS Certified Solutions Architect – Professional (SAP). Google Cloud Associate Cloud Engineer — in progress.</p>
+  </section>
+
+  <section class="block">
+    <h2>Selected project</h2>
+    <p class="skill-line"><strong><a href="https://github.com/goriparthivamsi/certagility">certagility</a></strong> — Open-source certificate-lifecycle management: tracking, renewal automation, and visibility for TLS certificates before they expire. Drawn from enterprise certificate automation with ACM, Secrets Manager, and KMS.</p>
+  </section>
+</article>
+<script>
+document.getElementById("print-resume").addEventListener("click", function () {
+  window.print();
+});
+</script>
+</body>
+</html>
