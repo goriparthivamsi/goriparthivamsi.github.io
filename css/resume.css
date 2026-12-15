@@ -9,7 +9,7 @@
   gap: 0.5rem;
   align-items: center;
   padding: 0.75rem 1rem;
-  background: var(--mast);
+  background: var(--field);
   border-bottom: 1px solid var(--line);
 }
 
@@ -18,21 +18,21 @@
   margin: 1.25rem auto 2.5rem;
   padding: 0.7in 0.7in 0.6in;
   background: #fff;
-  color: #1b1914;
-  box-shadow: var(--shadow);
+  color: #0f2f2b;
 }
 
 .sheet a {
-  color: #1b1914;
-  text-decoration-color: #8d3c14;
+  color: #0f2f2b;
+  text-decoration-color: #1f3fe0;
 }
 
-.sheet a:hover { color: #8d3c14; }
+.sheet a:hover { color: #1f3fe0; }
 
 .sheet h1 {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 560;
+  font-family: var(--sans);
+  font-weight: 750;
+  font-stretch: 112%;
   font-size: 2rem;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -73,12 +73,9 @@
   break-after: avoid;
   margin: 0 0 0.4rem;
   padding-bottom: 0.2rem;
-  border-bottom: 1px solid #1b1914;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  border-bottom: 1px solid #0f2f2b;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .job { margin: 0 0 0.55rem; }
@@ -100,9 +97,8 @@
 .job .when {
   margin: 0;
   flex: none;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: #3f3a33;
+  font-size: 0.85rem;
+  color: #44605a;
   text-align: right;
 }
 
@@ -147,7 +143,7 @@
     box-shadow: none;
   }
   .job { break-inside: avoid; }
-  a { text-decoration: none; color: #1b1914; }
+  a { text-decoration: none; color: #0f2f2b; }
 }
 
 @page {

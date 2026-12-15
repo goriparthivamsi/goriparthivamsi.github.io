@@ -1,4 +1,4 @@
-/* Theme, mobile menu, in-page navigation, and copy-email. */
+/* Theme, mobile menu, in-page navigation, failover panel, and copy-email. */
 (function () {
   var root = document.documentElement;
   var toggle = document.querySelector("[data-theme-toggle]");
@@ -20,10 +20,8 @@
     if (!toggle) return;
     toggle.setAttribute("aria-pressed", dark ? "true" : "false");
     toggle.setAttribute("aria-label", dark ? "Dark, switch to light mode" : "Light, switch to dark mode");
-    var label = toggle.querySelector("[data-theme-label]");
-    if (label) label.textContent = dark ? "Dark" : "Light";
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#0e1216" : "#ebe4d6");
+    if (meta) meta.setAttribute("content", dark ? "#17453d" : "#bfd8cb");
   }
 
   applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
@@ -158,6 +156,33 @@
     });
   }, { passive: true });
   updateCurrent();
+
+  /* Failover panel: primary -> fault -> standby, then back. CSS draws each state. */
+  var panel = document.querySelector("[data-failover]");
+  if (panel) {
+    var failBtn = panel.querySelector("[data-failover-button]");
+    var failStatus = panel.querySelector("[data-failover-status]");
+    var setPanel = function (state, message) {
+      panel.setAttribute("data-state", state);
+      failStatus.textContent = message;
+    };
+    failBtn.addEventListener("click", function () {
+      var state = panel.getAttribute("data-state");
+      if (state === "fault") return;
+      if (state === "standby") {
+        setPanel("primary", "The primary region is back and serving traffic.");
+        failBtn.textContent = "Take the primary region offline";
+        return;
+      }
+      setPanel("fault", "The primary region is offline. Switching routes.");
+      failBtn.setAttribute("aria-disabled", "true");
+      window.setTimeout(function () {
+        setPanel("standby", "The standby region is serving traffic. No data lost.");
+        failBtn.textContent = "Restore the primary region";
+        failBtn.removeAttribute("aria-disabled");
+      }, 1300);
+    });
+  }
 
   function copyText(text) {
     function legacy() {
