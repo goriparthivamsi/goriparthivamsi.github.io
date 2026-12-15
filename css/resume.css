@@ -28,6 +28,17 @@
 
 .sheet a:hover { color: #1f3fe0; }
 
+.sheet > header {
+  padding: 1.1rem 1.25rem 1.2rem;
+  border-radius: 10px;
+  background: #bfd8cb;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.sheet > header a { text-decoration-color: currentColor; }
+.sheet > header a:hover { color: #0f2f2b; }
+
 .sheet h1 {
   margin: 0;
   font-family: var(--sans);
@@ -132,21 +143,30 @@
   .job .when { text-align: left; }
 }
 
+/* Two letter pages. Kerning and ligatures are off to help text extraction by applicant-tracking systems. */
 @media print {
   .toolbar { display: none !important; }
-  body { background: #fff !important; background-image: none !important; }
+  html {
+    color-scheme: light !important;
+    background: #fff;
+    font-size: 14.2px;
+  }
+  body { background: #fff !important; }
   .sheet {
     width: auto;
-    max-width: none;
     margin: 0;
     padding: 0;
-    box-shadow: none;
+    font-kerning: none;
+    font-variant-ligatures: none;
+    text-rendering: geometricPrecision;
   }
-  .job { break-inside: avoid; }
-  a { text-decoration: none; color: #0f2f2b; }
+  .sheet h1, .sheet h2, .sheet h3 { letter-spacing: 0; }
+  .job, .skill-line, .block li { break-inside: avoid; }
+  .job-head { break-after: avoid; }
+  .sheet a { text-decoration: none; }
 }
 
 @page {
   size: letter;
-  margin: 0.55in 0.62in;
+  margin: 0.5in 0.6in;
 }
