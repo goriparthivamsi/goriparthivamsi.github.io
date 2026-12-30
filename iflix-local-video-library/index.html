@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>iReel — Local Video Cinema for Apple Photos</title>
   <meta name="description" content="iReel transforms your personal Apple Photos videos into a 100% private, on-device cinema across iPhone, iPhone Duo, and Apple TV. Free for 7 days, then $19.99 for life." />
-  <link rel="icon" type="image/png" href="./assets/ireel-icon.png" />
-  <link rel="apple-touch-icon" href="./assets/ireel-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
@@ -137,6 +138,30 @@
       letter-spacing: -0.03em;
       color: #ffffff;
       z-index: 80;
+    }
+
+    .logo-icon {
+      position: relative;
+      display: inline-block;
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      border-radius: 22.37%;
+      overflow: hidden;
+    }
+    .logo-icon img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 22.37%;
+    }
+    .logo-icon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+      pointer-events: none;
     }
 
     .logo-suffix {
@@ -1131,7 +1156,7 @@
 
     <header class="header">
       <a href="./" class="logo appear appear--scale" style="--d:0.06s" aria-label="iReel">
-        <img src="./assets/ireel-icon.png" alt="" width="28" height="28" style="border-radius:7px;border:1px solid rgba(255,255,255,0.18);display:block;" />
+        <span class="logo-icon"><img src="./assets/ireel-icon-512.png" alt="" width="28" height="28" /></span>
         <span>iReel <span class="logo-suffix">Cinema</span></span>
       </a>
 
