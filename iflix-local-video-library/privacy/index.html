@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Privacy Policy — iFlix Local Video Library</title>
+  <meta name="description" content="Privacy Policy for iFlix Local Video Library. 100% private and on-device with zero data collection, zero analytics, and zero third-party SDKs." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%23000' stroke='%23fff' stroke-width='1.5'/%3E%3Cpolygon points='10,8 17,12 10,16' fill='%23fff'/%3E%3Ccircle cx='6.5' cy='6.5' r='1.3' fill='%23e50914'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    html, body { background: #000000 !important; color: #ffffff; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --text: #ffffff;
+      --muted: #9a9a9a;
+      --accent: #e50914;
+      --border: rgba(255, 255, 255, 0.16);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --header-y: 22px;
+      --header-x: clamp(18px, 3.5vw, 56px);
+      --container: 880px;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+      line-height: 1.65;
+    }
+
+    ::selection { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 3px;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .header {
+      position: relative;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: var(--header-y) var(--header-x) 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: start;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      z-index: 80;
+    }
+    .logo-suffix { font-weight: 400; color: var(--muted); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-self: center;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 7px;
+      border: 1px solid rgba(198, 198, 198, 0.42);
+      background: linear-gradient(105deg, #050505 0%, #242424 48%, #424242 100%);
+      color: #f3f3f3;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-current="page"] {
+      border-color: rgba(235, 235, 235, 0.85);
+      background: linear-gradient(105deg, #111111 0%, #363636 45%, #5c5c5c 100%);
+      box-shadow: 0 0 18px rgba(200, 210, 230, 0.16);
+    }
+
+    .header-cta { justify-self: end; z-index: 80; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .btn-solid {
+      background: linear-gradient(180deg, #ffffff 0%, #e7e7e7 48%, #cfcfcf 100%);
+      color: #111111;
+      border: 1px solid #ffffff;
+    }
+
+    .burger {
+      display: none;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(8, 8, 8, 0.65);
+      cursor: pointer;
+      z-index: 80;
+    }
+    .burger-lines { display: flex; flex-direction: column; gap: 5px; }
+    .burger-lines span {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: #ffffff;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    body.menu-open { overflow: hidden; }
+    body.menu-open .burger-lines span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    body.menu-open .burger-lines span:nth-child(2) { opacity: 0; }
+    body.menu-open .burger-lines span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .menu-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(8, 8, 8, 0.55);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    body.menu-open .menu-backdrop {
+      opacity: 1;
+      visibility: visible;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+
+    .page-hero {
+      padding: clamp(64px, 9vw, 112px) var(--header-x) clamp(36px, 5vw, 56px);
+      background: radial-gradient(ellipse at top, rgba(255, 255, 255, 0.055), transparent 62%);
+    }
+
+    .container { max-width: var(--container); margin: 0 auto; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .page-hero h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .page-hero h1 em {
+      font-family: "Instrument Serif", "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+      color: var(--muted);
+    }
+
+    .meta-line {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* At-a-glance summary strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 56px;
+    }
+
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .summary-val {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .summary-label {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Policy Prose */
+    .policy {
+      padding: 24px var(--header-x) clamp(72px, 9vw, 112px);
+    }
+
+    .policy-block {
+      padding: 28px 0;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .policy-block h2 {
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .policy-block p {
+      color: #b4b4b4;
+      font-size: 15.5px;
+      margin-bottom: 12px;
+      max-width: 72ch;
+    }
+
+    .policy-block p:last-child { margin-bottom: 0; }
+
+    .policy-block ul {
+      margin: 10px 0 4px 20px;
+      color: #b4b4b4;
+      font-size: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 70ch;
+    }
+
+    .policy-block a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 36px var(--header-x) max(36px, env(safe-area-inset-bottom));
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; }
+    .footer-links a:hover { color: #ffffff; }
+
+    @media (max-width: 900px) {
+      .header { grid-template-columns: 1fr auto auto; gap: 10px; }
+      .burger { display: grid; }
+      .menu-backdrop { display: block; }
+      .nav {
+        position: fixed;
+        inset: 0;
+        z-index: 45;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 96px 24px 36px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.28s ease, visibility 0.28s ease;
+      }
+      body.menu-open .nav { opacity: 1; visibility: visible; pointer-events: auto; }
+      .nav-link { width: 100%; max-width: 340px; height: 54px; font-size: 18px; border-radius: 10px; }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .header { grid-template-columns: 1fr auto; }
+      .header-cta { display: none; }
+    }
+  </style>
+</head>
+<body style="background:#000;color:#fff">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="menu-backdrop" id="menu-backdrop"></div>
+
+  <header class="header">
+    <a href="../" class="logo" aria-label="iFlix Local Video Library">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#0d0d0d" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+        <polygon points="10,7.8 17.2,12 10,16.2" fill="#ffffff"/>
+        <circle cx="6.3" cy="6.3" r="1.4" fill="#e50914"/>
+      </svg>
+      <span>iFlix <span class="logo-suffix">Local</span></span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../" class="nav-link">Product</a>
+      <a href="../#platforms" class="nav-link">Platforms</a>
+      <a href="../support/" class="nav-link">Support</a>
+      <a href="./" class="nav-link" aria-current="page">Privacy</a>
+    </nav>
+
+    <a href="../support/" class="btn btn-solid header-cta">Get Support</a>
+
+    <button class="burger" id="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Privacy Policy</span>
+        </div>
+        <h1>Zero collection. <em>100% on-device.</em></h1>
+        <p class="meta-line">Effective Date: December 29, 2026 · Applies to iFlix Local Video Library for iOS and tvOS</p>
+      </div>
+    </section>
+
+    <section class="policy">
+      <div class="container">
+        <div class="summary-grid" aria-label="Privacy summary">
+          <div class="summary-box">
+            <div class="summary-val">Zero</div>
+            <div class="summary-label">Personal data collected</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-val">0 SDKs</div>
+            <div class="summary-label">No ads or analytics</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-val">Local</div>
+            <div class="summary-label">SwiftData storage only</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-val">No Login</div>
+            <div class="summary-label">No accounts required</div>
+          </div>
+        </div>
+
+        <article class="policy-block">
+          <h2>1. Overview</h2>
+          <p>
+            iFlix Local Video Library ("iFlix", "the App") is built to be completely private. We do not operate backend servers that receive your videos, photos, metadata, or usage activity. We do not collect, store, sell, or share any personal data.
+          </p>
+        </article>
+
+        <article class="policy-block">
+          <h2>2. Apple Photos &amp; Video Access</h2>
+          <p>
+            With your explicit permission, the App uses Apple's PhotoKit framework solely to read video assets (<code>PHAssetMediaType.video</code>) from your Apple Photos library so they can be displayed and played inside the App.
+          </p>
+          <ul>
+            <li>Still photos, screenshots, and Live Photos are excluded by design.</li>
+            <li>Videos are never copied to, uploaded to, or processed on any external server operated by us.</li>
+            <li>If you tap the Favorite button inside the App, PhotoKit updates the Favorite status on that asset in your Apple Photos library only after your confirmation.</li>
+            <li>You can revoke or limit Photo Library access at any time in Apple Settings → Privacy &amp; Security → Photos.</li>
+          </ul>
+        </article>
+
+        <article class="policy-block">
+          <h2>3. On-Device Metadata &amp; Preferences</h2>
+          <p>
+            App preferences (such as shelf stacking mode, trailer preview style, and screen recording visibility) and local metadata (such as custom titles, My List selections, playback resume timestamps, and cached place labels) are stored exclusively on your device using Apple's SwiftData and UserDefaults. Uninstalling the App removes this local database.
+          </p>
+        </article>
+
+        <article class="policy-block">
+          <h2>4. Location Metadata in Videos</h2>
+          <p>
+            iFlix does not track your live GPS location. To organize your videos into location-based shelves (such as "Shot in Tokyo"), the App reads GPS coordinates already embedded in your video assets and clusters them on-device. Place names are resolved using Apple's system geocoding service (<code>CLGeocoder</code>) and cached locally on your device.
+          </p>
+        </article>
+
+        <article class="policy-block">
+          <h2>5. iCloud Photos</h2>
+          <p>
+            If you use Apple's iCloud Photos with "Optimize Storage", PhotoKit may stream your videos directly from Apple's iCloud servers for preview and playback. That transfer occurs strictly between your device and Apple under Apple's Privacy Policy—we never have access to your iCloud account or media.
+          </p>
+        </article>
+
+        <article class="policy-block">
+          <h2>6. Analytics, Tracking &amp; Third Parties</h2>
+          <p>
+            iFlix contains no third-party advertising networks, analytics trackers, crash-reporting SDKs, or cross-app tracking identifiers. We do not track you across apps or websites.
+          </p>
+        </article>
+
+        <article class="policy-block">
+          <h2>7. Children's Privacy</h2>
+          <p>
+            Because iFlix does not collect any personal information from any user, it does not knowingly collect personal information from children under 13 (or the applicable age in your jurisdiction).
+          </p>
+        </article>
+
+        <article class="policy-block">
+          <h2>8. Policy Updates &amp; Contact</h2>
+          <p>
+            If we ever update this Privacy Policy, we will post the revised version on this page with an updated effective date. If you have questions about this policy, please contact us via <a href="https://github.com/goriparthivamsi/iflix-local-video-library/issues">GitHub Issues</a> or visit our <a href="../support/">Support page</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 iFlix Local Video Library.</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Product</a>
+        <a href="../support/">Support</a>
+        <a href="./">Privacy Policy</a>
+        <a href="https://github.com/goriparthivamsi/iflix-local-video-library">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var burger = document.getElementById("burger");
+      var nav = document.getElementById("site-nav");
+      var backdrop = document.getElementById("menu-backdrop");
+      function setMenu(open) {
+        document.body.classList.toggle("menu-open", open);
+        if (burger) {
+          burger.setAttribute("aria-expanded", String(open));
+          burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        }
+      }
+      if (burger) burger.addEventListener("click", function () { setMenu(!document.body.classList.contains("menu-open")); });
+      if (backdrop) backdrop.addEventListener("click", function () { setMenu(false); });
+      if (nav) nav.querySelectorAll("a").forEach(function (l) { l.addEventListener("click", function () { setMenu(false); }); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+      window.matchMedia("(min-width: 901px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
+    })();
+  </script>
+</body>
+</html>

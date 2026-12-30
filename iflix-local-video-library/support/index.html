@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Support — iFlix Local Video Library</title>
+  <meta name="description" content="Help, frequently asked questions, troubleshooting, and contact information for iFlix Local Video Library on iPhone, iPhone Duo, and Apple TV." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%23000' stroke='%23fff' stroke-width='1.5'/%3E%3Cpolygon points='10,8 17,12 10,16' fill='%23fff'/%3E%3Ccircle cx='6.5' cy='6.5' r='1.3' fill='%23e50914'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    html, body { background: #000000 !important; color: #ffffff; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --text: #ffffff;
+      --muted: #9a9a9a;
+      --accent: #e50914;
+      --border: rgba(255, 255, 255, 0.16);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --header-y: 22px;
+      --header-x: clamp(18px, 3.5vw, 56px);
+      --container: 960px;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+      line-height: 1.6;
+    }
+
+    ::selection { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 3px;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .header {
+      position: relative;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: var(--header-y) var(--header-x) 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: start;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      z-index: 80;
+    }
+    .logo-suffix { font-weight: 400; color: var(--muted); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-self: center;
+    }
+
+    .nav-link {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 7px;
+      border: 1px solid rgba(198, 198, 198, 0.42);
+      background: linear-gradient(105deg, #050505 0%, #242424 48%, #424242 100%);
+      color: #f3f3f3;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-current="page"] {
+      border-color: rgba(235, 235, 235, 0.85);
+      background: linear-gradient(105deg, #111111 0%, #363636 45%, #5c5c5c 100%);
+      box-shadow: 0 0 18px rgba(200, 210, 230, 0.16);
+    }
+
+    .header-cta { justify-self: end; z-index: 80; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-solid {
+      background: linear-gradient(180deg, #ffffff 0%, #e7e7e7 48%, #cfcfcf 100%);
+      color: #111111;
+      border: 1px solid #ffffff;
+    }
+    .btn-solid:hover {
+      box-shadow: 0 0 22px rgba(186, 208, 255, 0.32);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      border: 1px solid rgba(198, 198, 198, 0.45);
+    }
+    .btn-ghost:hover {
+      border-color: rgba(235, 235, 235, 0.85);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .burger {
+      display: none;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(8, 8, 8, 0.65);
+      cursor: pointer;
+      z-index: 80;
+    }
+    .burger-lines { display: flex; flex-direction: column; gap: 5px; }
+    .burger-lines span {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: #ffffff;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    body.menu-open { overflow: hidden; }
+    body.menu-open .burger-lines span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    body.menu-open .burger-lines span:nth-child(2) { opacity: 0; }
+    body.menu-open .burger-lines span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .menu-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(8, 8, 8, 0.55);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    body.menu-open .menu-backdrop {
+      opacity: 1;
+      visibility: visible;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+
+    /* Page Hero */
+    .page-hero {
+      padding: clamp(64px, 9vw, 112px) var(--header-x) clamp(40px, 5vw, 64px);
+      background: radial-gradient(ellipse at top, rgba(255, 255, 255, 0.055), transparent 62%);
+    }
+
+    .container { max-width: var(--container); margin: 0 auto; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .page-hero h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .page-hero h1 em {
+      font-family: "Instrument Serif", "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+      color: var(--muted);
+    }
+
+    .page-lede {
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    /* Quick help cards */
+    .section {
+      padding: 40px var(--header-x) clamp(72px, 8vw, 112px);
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 64px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-card h2 {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .info-card a.inline-link {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-card a.inline-link:hover { text-decoration: underline; }
+
+    /* FAQ Accordion */
+    .section-heading {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      margin-bottom: 24px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    details.faq-item {
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 22px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+
+    details.faq-item summary .plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    details.faq-item[open] summary .plus {
+      transform: rotate(45deg);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .faq-body {
+      padding: 0 4px 24px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 72ch;
+    }
+
+    .faq-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #e2e2e2;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Contact Panel */
+    .contact-panel {
+      margin-top: 64px;
+      padding: clamp(28px, 4vw, 44px);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(500px circle at 50% 0%, rgba(255, 255, 255, 0.09), transparent 70%),
+        #070707;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-panel h2 {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 480px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 36px var(--header-x) max(36px, env(safe-area-inset-bottom));
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; }
+    .footer-links a:hover { color: #ffffff; }
+
+    @media (max-width: 900px) {
+      .header { grid-template-columns: 1fr auto auto; gap: 10px; }
+      .burger { display: grid; }
+      .menu-backdrop { display: block; }
+      .nav {
+        position: fixed;
+        inset: 0;
+        z-index: 45;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 96px 24px 36px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.28s ease, visibility 0.28s ease;
+      }
+      body.menu-open .nav { opacity: 1; visibility: visible; pointer-events: auto; }
+      .nav-link { width: 100%; max-width: 340px; height: 54px; font-size: 18px; border-radius: 10px; }
+      .support-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .header { grid-template-columns: 1fr auto; }
+      .header-cta { display: none; }
+    }
+  </style>
+</head>
+<body style="background:#000;color:#fff">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="menu-backdrop" id="menu-backdrop"></div>
+
+  <header class="header">
+    <a href="../" class="logo" aria-label="iFlix Local Video Library">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#0d0d0d" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+        <polygon points="10,7.8 17.2,12 10,16.2" fill="#ffffff"/>
+        <circle cx="6.3" cy="6.3" r="1.4" fill="#e50914"/>
+      </svg>
+      <span>iFlix <span class="logo-suffix">Local</span></span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../" class="nav-link">Product</a>
+      <a href="../#platforms" class="nav-link">Platforms</a>
+      <a href="./" class="nav-link" aria-current="page">Support</a>
+      <a href="../privacy/" class="nav-link">Privacy</a>
+    </nav>
+
+    <a href="https://github.com/goriparthivamsi/iflix-local-video-library/issues/new" class="btn btn-solid header-cta">
+      Report an Issue
+    </a>
+
+    <button class="burger" id="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Support &amp; Troubleshooting</span>
+        </div>
+        <h1>Help for <em>iFlix Local</em></h1>
+        <p class="page-lede">
+          Answers for Photo Library permissions, iCloud streaming, shelf organization, iPhone Duo Tabletop Mode, and Apple TV setup.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="support-grid">
+          <article class="info-card">
+            <h2>System Requirements</h2>
+            <p>Requires iOS 17.0 or later (iPhone &amp; iPhone Duo) or tvOS 17.0 or later (Apple TV). All processing runs natively on-device.</p>
+          </article>
+
+          <article class="info-card">
+            <h2>Bug Reports &amp; Feedback</h2>
+            <p>Found a playback glitch, layout issue, or have a feature request? Open an issue directly on GitHub with your device and OS version.</p>
+            <a class="inline-link" href="https://github.com/goriparthivamsi/iflix-local-video-library/issues/new">Open GitHub Issue →</a>
+          </article>
+
+          <article class="info-card">
+            <h2>Privacy Questions</h2>
+            <p>iFlix never uploads videos, collects analytics, or requires an account. Review our full on-device data handling policy.</p>
+            <a class="inline-link" href="../privacy/">Read Privacy Policy →</a>
+          </article>
+        </div>
+
+        <h2 class="section-heading">Frequently Asked Questions</h2>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>Why aren't my videos appearing after launching the app?</span>
+              <span class="plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Make sure iFlix has permission to read your Apple Photos library. Open the iOS <strong>Settings</strong> app → <strong>Privacy &amp; Security</strong> → <strong>Photos</strong> → <strong>iFlix Local Video Library</strong> and select <strong>Full Access</strong> (or <strong>Limited Access</strong> with specific videos selected). Remember that iFlix strictly filters for video assets (<code>PHAssetMediaType.video</code>)—still photos, screenshots, and Live Photos are intentionally never shown.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Where did my iPhone screen recordings go?</span>
+              <span class="plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              To keep your cinema shelves clean, iFlix automatically detects and hides iOS ReplayKit screen recordings (<code>RPReplay_</code>) by default while preserving short 3–5 second camera clips. If you want to include screen recordings in your library, open <strong>Settings</strong> inside iFlix and turn off <strong>Hide Screen Recordings</strong>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How does iFlix handle "Optimize iPhone Storage" / iCloud Photos?</span>
+              <span class="plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              When a video is offloaded to iCloud Photos, iFlix requests a lightweight fast proxy stream for instant trailer previews so you don't wait for a multi-gigabyte 4K download. When you tap <strong>Play</strong>, iFlix upgrades to full high-quality playback directly through Apple's PhotoKit. An active internet connection is required for offloaded iCloud clips.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How do I switch between GPS Location shelves and Date shelves?</span>
+              <span class="plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Use the <strong>Stack By</strong> toggle at the top of the Home feed to switch anytime between <strong>Location (GPS)</strong>—which groups nearby clips into trip clusters like <em>Shot in Tokyo</em>—and <strong>Date</strong>—which arranges your library chronologically by month and year. Your choice is saved automatically across launches.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How do Trailer Preview modes work?</span>
+              <span class="plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Tapping any video card opens the Preview Detail Sheet instead of jumping directly into full playback. In <strong>Settings</strong>, you can choose between <strong>Opening Hook</strong> (loops the first 8 seconds) or <strong>Smart Highlight Cut</strong> (builds a 3-moment highlight reel from 15%, 48%, and 78% into longer videos). Clips shorter than 8 seconds loop cleanly in full.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How does iPhone Duo Half-Open Tabletop Mode work?</span>
+              <span class="plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              When iPhone Duo is set half-open between 75° and 135° with the hinge horizontal, iFlix moves video playback cleanly into the upper half with zero overlapping buttons, while the lower half becomes a tactile Control Deck (Prev, −10s, Play/Pause, +10s, Next, scrubber, speed, AirPlay, and Up Next). Rotating flat or folded into landscape enters full-screen cinema mode seamlessly.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Does renaming a video or adding it to My List modify Apple Photos?</span>
+              <span class="plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              No. Custom titles, My List entries, resume timestamps, and cached city labels are stored locally inside iFlix's private SwiftData database and never alter your Apple Photos files. Only explicitly tapping the <strong>Favorite</strong> heart button updates the favorite status in Apple Photos (with iOS confirmation).
+            </div>
+          </details>
+        </div>
+
+        <div class="contact-panel">
+          <div>
+            <h2>Still need help?</h2>
+            <p>
+              Reach out through our GitHub repository for direct technical support, bug reports, or Apple TV / iPhone Duo feedback.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a href="https://github.com/goriparthivamsi/iflix-local-video-library/issues/new" class="btn btn-solid">Submit Support Ticket</a>
+            <a href="https://github.com/goriparthivamsi/iflix-local-video-library" class="btn btn-ghost">View Repository</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 iFlix Local Video Library.</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Product</a>
+        <a href="./">Support</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="https://github.com/goriparthivamsi/iflix-local-video-library">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var burger = document.getElementById("burger");
+      var nav = document.getElementById("site-nav");
+      var backdrop = document.getElementById("menu-backdrop");
+      function setMenu(open) {
+        document.body.classList.toggle("menu-open", open);
+        if (burger) {
+          burger.setAttribute("aria-expanded", String(open));
+          burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        }
+      }
+      if (burger) burger.addEventListener("click", function () { setMenu(!document.body.classList.contains("menu-open")); });
+      if (backdrop) backdrop.addEventListener("click", function () { setMenu(false); });
+      if (nav) nav.querySelectorAll("a").forEach(function (l) { l.addEventListener("click", function () { setMenu(false); }); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+      window.matchMedia("(min-width: 901px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
+    })();
+  </script>
+</body>
+</html>

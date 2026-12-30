@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iFlix Local Video Library — iPhone & iPhone Duo Interactive Prototype</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .phone-shell {
+      background: #0b0b0e;
+      color: #f4f4f6;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255,255,255,0.08);
+    }
+
+    /* 3D Perspective for iPhone Duo Half-Open Tabletop Posture */
+    .duo-stage {
+      perspective: 1100px;
+    }
+    .duo-top-pane {
+      transform-origin: bottom center;
+      transform: rotateX(-6deg);
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.45);
+    }
+    .duo-bottom-pane {
+      transform-origin: top center;
+      transform: rotateX(12deg);
+      box-shadow: 0 24px 44px rgba(0,0,0,0.55);
+    }
+    .duo-hinge {
+      background: linear-gradient(180deg, #1b1b20 0%, #3a3a44 45%, #111115 55%, #2a2a33 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.7);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-animate { animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .fade-animate { animation: fadeIn 0.2s ease-out forwards; }
+
+    @keyframes skipPop {
+      0% { opacity: 0; transform: scale(0.8); }
+      25% { opacity: 1; transform: scale(1.05); }
+      80% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.95); }
+    }
+    .skip-toast { animation: skipPop 0.75s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-6 lg:py-8">
+    <!-- Top Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#e50914] text-white font-black text-sm tracking-tighter">C</span>
+          <h1 class="text-xl font-bold tracking-tight">iFlix Local Video Library — iPhone &amp; iPhone Duo Prototype</h1>
+        </div>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1">
+          Switch between <strong>Half-Open Tabletop (110°)</strong>, <strong>Unfolded (180°)</strong>, and <strong>Standard Folded</strong> postures live without interrupting video playback.
+        </p>
+      </div>
+
+      <!-- Posture Pill Switcher -->
+      <div class="flex items-center gap-1 p-1 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <button data-posture="folded" class="posture-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+          Folded (Phone)
+        </button>
+        <button data-posture="tabletop" class="posture-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+          iPhone Duo Half-Open (110°)
+        </button>
+        <button data-posture="unfolded" class="posture-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+          Unfolded Flat (180°)
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left / Center: Adaptive Device Simulator -->
+      <div class="lg:col-span-7 flex flex-col items-center">
+        <!-- Quick Context Bar above Device -->
+        <div class="w-full max-w-[640px] flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[var(--muted-foreground)]">Quick View:</span>
+            <button id="jump-home" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[#e50914] transition cursor-pointer font-medium">Home Feed</button>
+            <button id="jump-preview" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[#e50914] transition cursor-pointer font-medium">Trailer Preview</button>
+            <button id="jump-player" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[#e50914] transition cursor-pointer font-medium">Cinema Player</button>
+            <button id="rotate-landscape-btn" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[#e50914] transition cursor-pointer font-semibold">↻ Rotate Landscape</button>
+          </div>
+          <span id="posture-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e50914]/15 text-[#e50914]">Tabletop Flex Mode</span>
+        </div>
+
+        <!-- Dynamic Device Mount -->
+        <div id="device-stage" class="w-full flex justify-center">
+          <!-- Rendered dynamically by renderDevice() -->
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Design Controls & Engine Inspector -->
+      <div class="lg:col-span-5 space-y-4">
+        <!-- Hinge Angle & Posture Control Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-semibold">iPhone Duo Hinge Simulator</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Drag the hinge angle to test automatic posture transitions.</p>
+            </div>
+            <span id="hinge-angle-readout" class="font-mono text-sm font-bold text-[#e50914]">110°</span>
+          </div>
+
+          <div class="space-y-1.5">
+            <input id="hinge-slider" type="range" min="0" max="180" value="110" class="w-full accent-[#e50914] cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-[var(--muted-foreground)] font-mono">
+              <span>0° Folded</span>
+              <span>75°–135° Tabletop</span>
+              <span>180° Flat</span>
+            </div>
+          </div>
+
+          <!-- Shelf Stacking Mode (GPS Location vs Date) -->
+          <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+            <label class="text-xs font-medium text-[var(--muted-foreground)]">Stack Shelves By (Netflix Genres)</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="stack-location" class="px-3 py-2 rounded-lg text-xs font-medium border transition text-left cursor-pointer">
+                <div class="font-semibold">📍 GPS Location</div>
+                <div class="opacity-75 mt-0.5">Shot in Japan, Coast…</div>
+              </button>
+              <button id="stack-date" class="px-3 py-2 rounded-lg text-xs font-medium border transition text-left cursor-pointer">
+                <div class="font-semibold">📅 Date / Month</div>
+                <div class="opacity-75 mt-0.5">Dec 2026, Nov 2026…</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Trailer Mode -->
+          <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+            <label class="text-xs font-medium text-[var(--muted-foreground)]">Trailer Preview Strategy</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="mode-first8" class="px-3 py-2 rounded-lg text-xs font-medium border transition text-left cursor-pointer">
+                <div class="font-semibold">First 8 Seconds</div>
+                <div class="opacity-75 mt-0.5">Instant opening loop</div>
+              </button>
+              <button id="mode-montage" class="px-3 py-2 rounded-lg text-xs font-medium border transition text-left cursor-pointer">
+                <div class="font-semibold">Smart Highlight Cut</div>
+                <div class="opacity-75 mt-0.5">3× best moments montage</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Poster Layout -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-medium text-[var(--muted-foreground)]">Shelf Card Aspect Ratio</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="card-poster" class="px-3 py-2 rounded-lg text-xs font-medium border transition text-left cursor-pointer">
+                <div class="font-semibold">2:3 Movie Posters</div>
+                <div class="opacity-75 mt-0.5">Vision saliency crop</div>
+              </button>
+              <button id="card-wide" class="px-3 py-2 rounded-lg text-xs font-medium border transition text-left cursor-pointer">
+                <div class="font-semibold">16:9 Cinema Stills</div>
+                <div class="opacity-75 mt-0.5">Widescreen landscape</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Toggles -->
+          <div class="space-y-2.5 pt-2 border-t border-[var(--border)]">
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <div class="text-xs font-medium">Auto-Play Hero Trailer on Home</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Loops muted spotlight clip automatically</div>
+              </div>
+              <input id="toggle-hero-autoplay" type="checkbox" checked class="w-4 h-4 accent-[#e50914]" />
+            </label>
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <div class="text-xs font-medium">Simulate iCloud Streaming Proxy</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Shows brief buffer ring on offloaded 4K videos</div>
+              </div>
+              <input id="toggle-icloud" type="checkbox" class="w-4 h-4 accent-[#e50914]" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Live Engine Telemetry Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">Live iOS Engine Inspector</h2>
+            <span id="engine-pill" class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-500">Tabletop Active</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Device Posture</div>
+              <div id="tel-posture" class="font-mono font-semibold mt-0.5">.tabletop (110°)</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Active Decoder</div>
+              <div id="tel-decoder" class="font-mono font-semibold mt-0.5">Full AVPlayer (Top)</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Hinge Safe Zone</div>
+              <div id="tel-hinge" class="font-mono font-semibold mt-0.5">12pt Split Guard</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Audio Session</div>
+              <div id="tel-audio" class="font-mono font-semibold mt-0.5">.playback (Active)</div>
+            </div>
+          </div>
+          <div id="tel-log" class="text-xs text-[var(--muted-foreground)] font-mono p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] leading-relaxed">
+            iPhone Duo half-open detected → Top: unobstructed video, Bottom: tactile Control Deck
+          </div>
+        </div>
+
+        <!-- Walkthrough Hints -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2.5">
+          <h2 class="text-sm font-semibold">Try the iPhone Duo Experience</h2>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
+            <li><strong>Half-Open Player:</strong> Notice zero controls obstructing the top video screen—use the bottom deck for <strong>-10s / +10s</strong>, <strong>Prev / Next</strong>, <strong>Play/Pause</strong>, speed, volume, and <strong>Up Next</strong>.</li>
+            <li><strong>Switch to "Trailer Preview"</strong> while Half-Open: the top screen loops the trailer cleanly while the bottom half shows metadata, Play Full, and related trip clips.</li>
+            <li><strong>Drag the Hinge Slider</strong> from <code>110°</code> to <code>180°</code> or <code>0°</code> mid-playback to watch the player hand off seamlessly without resetting your timestamp.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // Mock Local Photos Library (simulating PHAsset + SwiftData records)
+    // ------------------------------------------------------------------
+    const VIDEOS = [
+      {
+        id: "vid-1",
+        title: "Big Sur — Golden Coast Drive",
+        location: "Big Sur, CA",
+        trip: "California Coast",
+        date: "Oct 18, 2026",
+        durationSec: 258,
+        progressSec: 96,
+        format: "4K",
+        fps: "60fps",
+        hdr: true,
+        cinematic: true,
+        slowMo: false,
+        favorite: true,
+        inMyList: true,
+        iCloudOnly: false,
+        camera: "iPhone Duo Pro",
+        theme: "sunset-coast",
+        summary: "Coastal highway curve at sunset with ocean mist rolling over Bixby Bridge. Captured in 4K Dolby Vision HDR.",
+        highlights: [0, 82, 194]
+      },
+      {
+        id: "vid-2",
+        title: "Shinjuku Neon Rain Walk",
+        location: "Tokyo, Japan",
+        trip: "Japan Autumn",
+        date: "Nov 4, 2026",
+        durationSec: 412,
+        progressSec: 64,
+        format: "4K",
+        fps: "30fps",
+        hdr: true,
+        cinematic: true,
+        slowMo: false,
+        favorite: true,
+        inMyList: false,
+        iCloudOnly: true,
+        camera: "iPhone Duo Pro",
+        theme: "tokyo-neon",
+        summary: "Late-night stroll through lantern alleys and rain-slicked reflections in Shinjuku.",
+        highlights: [4, 145, 310]
+      },
+      {
+        id: "vid-3",
+        title: "Powder Run — Whistler Peak",
+        location: "Whistler, BC",
+        trip: "Winter Ski",
+        date: "Dec 12, 2026",
+        durationSec: 185,
+        progressSec: 112,
+        format: "4K",
+        fps: "120fps",
+        hdr: true,
+        cinematic: false,
+        slowMo: true,
+        favorite: true,
+        inMyList: true,
+        iCloudOnly: false,
+        camera: "iPhone Duo Pro",
+        theme: "alpine-snow",
+        summary: "Fresh morning powder descent down Symphony Bowl with crisp slow-motion spray.",
+        highlights: [2, 65, 140]
+      },
+      {
+        id: "vid-4",
+        title: "Kyoto Bamboo Dawn",
+        location: "Kyoto, Japan",
+        trip: "Japan Autumn",
+        date: "Nov 7, 2026",
+        durationSec: 142,
+        progressSec: 0,
+        format: "4K",
+        fps: "60fps",
+        hdr: true,
+        cinematic: true,
+        slowMo: false,
+        favorite: false,
+        inMyList: false,
+        iCloudOnly: false,
+        camera: "iPhone Duo Pro",
+        theme: "bamboo-forest",
+        summary: "Early morning sunlight filtering through Arashiyama bamboo groves before the crowds arrived.",
+        highlights: [0, 48, 102]
+      },
+      {
+        id: "vid-5",
+        title: "Rooftop Sparklers & Midnight",
+        location: "Brooklyn, NY",
+        trip: "Summer Nights",
+        date: "Jul 4, 2026",
+        durationSec: 94,
+        progressSec: 0,
+        format: "4K",
+        fps: "120fps",
+        hdr: true,
+        cinematic: false,
+        slowMo: true,
+        favorite: true,
+        inMyList: false,
+        iCloudOnly: false,
+        camera: "iPhone Duo Pro",
+        theme: "sparklers",
+        summary: "Warm summer rooftop celebration with golden sparklers and city skyline fireworks.",
+        highlights: [1, 34, 71]
+      },
+      {
+        id: "vid-6",
+        title: "Monterey Tidepool Drift",
+        location: "Monterey, CA",
+        trip: "California Coast",
+        date: "Oct 19, 2026",
+        durationSec: 128,
+        progressSec: 0,
+        format: "4K",
+        fps: "60fps",
+        hdr: false,
+        cinematic: false,
+        slowMo: false,
+        favorite: false,
+        inMyList: false,
+        iCloudOnly: true,
+        camera: "iPhone Duo Pro",
+        theme: "ocean-teal",
+        summary: "Crystal-clear Pacific swells crashing across rocky tidepools in late afternoon sun.",
+        highlights: [0, 44, 98]
+      },
+      {
+        id: "vid-7",
+        title: "Campfire Under Perseids",
+        location: "Joshua Tree, CA",
+        trip: "Desert Weekend",
+        date: "Aug 13, 2026",
+        durationSec: 326,
+        progressSec: 45,
+        format: "4K",
+        fps: "24fps",
+        hdr: true,
+        cinematic: true,
+        slowMo: false,
+        favorite: true,
+        inMyList: false,
+        iCloudOnly: false,
+        camera: "iPhone Duo Pro",
+        theme: "desert-night",
+        summary: "Crackling embers beneath a deep indigo desert sky and drifting shooting stars.",
+        highlights: [3, 120, 260]
+      },
+      {
+        id: "vid-8",
+        title: "Shibuya Crossing Timelapse",
+        location: "Tokyo, Japan",
+        trip: "Japan Autumn",
+        date: "Nov 5, 2026",
+        durationSec: 46,
+        progressSec: 0,
+        format: "4K",
+        fps: "60fps",
+        hdr: true,
+        cinematic: false,
+        slowMo: false,
+        favorite: false,
+        inMyList: false,
+        iCloudOnly: false,
+        camera: "iPhone Duo Pro",
+        theme: "tokyo-cross",
+        summary: "Dusk-to-night vantage above the world's busiest pedestrian scramble.",
+        highlights: [0, 15, 31]
+      },
+      {
+        id: "vid-9",
+        title: "Golden Retriever Beach Sprint",
+        location: "Carmel, CA",
+        trip: "California Coast",
+        date: "Oct 20, 2026",
+        durationSec: 63,
+        progressSec: 0,
+        format: "1080p",
+        fps: "240fps",
+        hdr: false,
+        cinematic: false,
+        slowMo: true,
+        favorite: true,
+        inMyList: false,
+        iCloudOnly: false,
+        camera: "iPhone Duo Pro",
+        theme: "golden-beach",
+        summary: "Ultra slow-motion splash through shallow waves with sparkling sand spray.",
+        highlights: [0, 22, 44]
+      },
+      {
+        id: "vid-10",
+        title: "Espresso Pour & Rainy Morning",
+        location: "Seattle, WA",
+        trip: "Home Reels",
+        date: "Dec 22, 2026",
+        durationSec: 38,
+        progressSec: 0,
+        format: "4K",
+        fps: "60fps",
+        hdr: true,
+        cinematic: true,
+        slowMo: false,
+        favorite: false,
+        inMyList: false,
+        iCloudOnly: false,
+        camera: "iPhone Duo Pro",
+        theme: "coffee-warm",
+        summary: "Cozy window rain droplets and rich crema pull in shallow depth-of-field.",
+        highlights: [0, 12, 26]
+      }
+    ];
+
+    // ------------------------------------------------------------------
+    // App State — boots straight into iPhone Duo Half-Open Cinema Player
+    // so the user immediately sees the requested half-open experience!
+    // ------------------------------------------------------------------
+    const state = {
+      posture: "tabletop", // folded | tabletop | unfolded
+      hingeAngle: 110,
+      isLandscape: false,
+      landscapeHudVisible: true,
+      stackBy: "location", // location | date
+      activeTab: "home", // home | browse | mylist
+      activeChip: "All",
+      searchQuery: "",
+      heroVideoId: "vid-2",
+      heroMuted: true,
+      heroAutoplay: true,
+      simulateICloud: false,
+      trailerMode: "first8", // first8 | montage
+      cardStyle: "poster", // poster | wide
+      selectedVideoId: null,
+      previewMuted: true,
+      previewBuffering: false,
+      previewTime: 0,
+      editingTitle: false,
+      fullPlayerVideoId: "vid-2", // starts playing Shinjuku Neon Rain Walk in Half-Open Tabletop!
+      fullPlayerPlaying: true,
+      fullPlayerTime: 64,
+      fullPlayerSpeed: 1,
+      fullPlayerMuted: false,
+      fullPlayerVolume: 78,
+      skipToastText: "",
+      skipToastTimer: null,
+      animFrameTime: 0
+    };
+
+    const PREVIEW_DURATION = 8.0;
+
+    // ------------------------------------------------------------------
+    // Procedural Cinema Canvas Renderer
+    // ------------------------------------------------------------------
+    function drawScene(ctx, w, h, theme, t, isStaticPoster = false) {
+      const time = isStaticPoster ? 2.4 : t;
+      ctx.save();
+
+      if (theme === "sunset-coast") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#1c1338");
+        g.addColorStop(0.45, "#a8385d");
+        g.addColorStop(0.7, "#f07b3f");
+        g.addColorStop(1, "#101b33");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        const sunX = w * 0.62 + Math.sin(time * 0.4) * 8;
+        const sunY = h * 0.48;
+        const sunG = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, w * 0.28);
+        sunG.addColorStop(0, "rgba(255,244,195,0.95)");
+        sunG.addColorStop(0.35, "rgba(255,155,75,0.55)");
+        sunG.addColorStop(1, "rgba(255,120,60,0)");
+        ctx.fillStyle = sunG;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = "rgba(18, 25, 48, 0.72)";
+        ctx.fillRect(0, h * 0.62, w, h * 0.38);
+        for (let i = 0; i < 16; i++) {
+          const y = h * 0.64 + i * (h * 0.024);
+          const offset = Math.sin(time * 2.2 + i * 0.8) * 14;
+          ctx.fillStyle = `rgba(255, 195, 120, ${0.42 - i * 0.02})`;
+          ctx.fillRect(sunX - 36 + offset - i * 1.5, y, 72 + i * 3, 2);
+        }
+
+        ctx.fillStyle = "#0b0d17";
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        ctx.lineTo(0, h * 0.52);
+        ctx.quadraticCurveTo(w * 0.24, h * 0.56, w * 0.42, h * 0.78);
+        ctx.lineTo(w * 0.48, h);
+        ctx.closePath();
+        ctx.fill();
+      } else if (theme === "tokyo-neon") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#090b1a");
+        g.addColorStop(0.6, "#1a1033");
+        g.addColorStop(1, "#09080f");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        const signs = [
+          { x: 0.12, y: 0.18, cw: 0.14, ch: 0.34, c: "#ff2e63" },
+          { x: 0.30, y: 0.24, cw: 0.11, ch: 0.24, c: "#08d9d6" },
+          { x: 0.66, y: 0.14, cw: 0.16, ch: 0.36, c: "#ff9a00" },
+          { x: 0.84, y: 0.28, cw: 0.10, ch: 0.22, c: "#e50914" },
+          { x: 0.48, y: 0.32, cw: 0.12, ch: 0.16, c: "#b5179e" }
+        ];
+        signs.forEach((s, idx) => {
+          const pulse = 0.75 + 0.25 * Math.sin(time * 3.1 + idx * 1.4);
+          ctx.save();
+          ctx.globalAlpha = pulse;
+          ctx.shadowColor = s.c;
+          ctx.shadowBlur = 18;
+          ctx.fillStyle = s.c;
+          ctx.fillRect(w * s.x, h * s.y, w * s.cw, h * s.ch);
+          ctx.globalAlpha = pulse * 0.25;
+          ctx.fillRect(w * s.x - 4, h * 0.68, w * s.cw + 8, h * 0.3);
+          ctx.restore();
+        });
+
+        ctx.strokeStyle = "rgba(210, 235, 255, 0.32)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 36; i++) {
+          const rx = ((i * 53 + time * 40) % (w + 40)) - 20;
+          const ry = ((i * 37 + time * 260) % (h + 40)) - 20;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - 4, ry + 16);
+          ctx.stroke();
+        }
+      } else if (theme === "alpine-snow") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#1c4e80");
+        g.addColorStop(0.5, "#6eb5ff");
+        g.addColorStop(1, "#eaf4ff");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = "#2b4d70";
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.68);
+        ctx.lineTo(w * 0.28, h * 0.28);
+        ctx.lineTo(w * 0.56, h * 0.58);
+        ctx.lineTo(w * 0.82, h * 0.22);
+        ctx.lineTo(w, h * 0.55);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.fill();
+
+        ctx.fillStyle = "#f0f7ff";
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.64);
+        ctx.quadraticCurveTo(w * 0.5, h * 0.54, w, h * 0.72);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        for (let i = 0; i < 42; i++) {
+          const sx = ((i * 47 + time * (38 + (i % 5) * 12)) % (w + 10));
+          const sy = ((i * 31 + time * (22 + (i % 4) * 10)) % (h + 10));
+          ctx.beginPath();
+          ctx.arc(sx, sy, 1.2 + (i % 3) * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (theme === "bamboo-forest") {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, "#0c2b1e");
+        g.addColorStop(0.5, "#1f5c3e");
+        g.addColorStop(1, "#0a1f16");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        const beamX = w * 0.55 + Math.sin(time * 0.7) * 10;
+        const bg = ctx.createLinearGradient(beamX, 0, beamX - 40, h);
+        bg.addColorStop(0, "rgba(230, 255, 190, 0.35)");
+        bg.addColorStop(1, "rgba(230, 255, 190, 0)");
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.moveTo(beamX - 20, 0);
+        ctx.lineTo(beamX + 45, 0);
+        ctx.lineTo(beamX - 10, h);
+        ctx.lineTo(beamX - 95, h);
+        ctx.fill();
+
+        for (let i = 0; i < 11; i++) {
+          const bx = (w / 10) * i + 6;
+          const sway = Math.sin(time * 1.1 + i) * 4;
+          ctx.strokeStyle = i % 2 === 0 ? "#3f8f5b" : "#1a472e";
+          ctx.lineWidth = i % 3 === 0 ? 7 : 4;
+          ctx.beginPath();
+          ctx.moveTo(bx, h);
+          ctx.quadraticCurveTo(bx + sway, h * 0.5, bx + sway * 1.5, 0);
+          ctx.stroke();
+        }
+      } else if (theme === "sparklers") {
+        ctx.fillStyle = "#090a14";
+        ctx.fillRect(0, 0, w, h);
+        const cx = w * 0.5 + Math.sin(time * 1.8) * 24;
+        const cy = h * 0.45 + Math.cos(time * 1.5) * 14;
+        const glow = ctx.createRadialGradient(cx, cy, 2, cx, cy, w * 0.35);
+        glow.addColorStop(0, "rgba(255,250,220,0.95)");
+        glow.addColorStop(0.3, "rgba(255,170,50,0.55)");
+        glow.addColorStop(1, "rgba(255,80,20,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        for (let i = 0; i < 28; i++) {
+          const angle = (i / 28) * Math.PI * 2 + time * 1.6;
+          const len = 18 + ((i * 19 + time * 90) % 58);
+          ctx.strokeStyle = i % 2 === 0 ? "#ffd166" : "#ff9f1c";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(angle) * 8, cy + Math.sin(angle) * 8);
+          ctx.lineTo(cx + Math.cos(angle) * len, cy + Math.sin(angle) * len);
+          ctx.stroke();
+        }
+      } else if (theme === "ocean-teal") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#0b3c49");
+        g.addColorStop(0.55, "#197278");
+        g.addColorStop(1, "#09232b");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 6; i++) {
+          const y = h * (0.25 + i * 0.13);
+          ctx.strokeStyle = `rgba(210, 250, 255, ${0.4 - i * 0.04})`;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 12) {
+            const wy = y + Math.sin(x * 0.04 + time * 2.4 + i) * 7;
+            if (x === 0) ctx.moveTo(x, wy);
+            else ctx.lineTo(x, wy);
+          }
+          ctx.stroke();
+        }
+      } else if (theme === "desert-night") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#070b21");
+        g.addColorStop(0.65, "#182147");
+        g.addColorStop(1, "#2a1610");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        for (let i = 0; i < 34; i++) {
+          const sx = (i * 67) % w;
+          const sy = (i * 29) % (h * 0.62);
+          const tw = 0.4 + 0.6 * Math.abs(Math.sin(time * 2 + i));
+          ctx.fillStyle = `rgba(255,255,255,${tw})`;
+          ctx.fillRect(sx, sy, 1.8, 1.8);
+        }
+        const stProg = (time * 0.7) % 1;
+        ctx.strokeStyle = "rgba(255,255,255,0.85)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(w * (0.2 + stProg * 0.6), h * (0.1 + stProg * 0.25));
+        ctx.lineTo(w * (0.12 + stProg * 0.6), h * (0.06 + stProg * 0.25));
+        ctx.stroke();
+
+        const fg = ctx.createRadialGradient(w * 0.5, h * 0.88, 3, w * 0.5, h * 0.88, w * 0.4);
+        fg.addColorStop(0, "rgba(255, 190, 90, 0.95)");
+        fg.addColorStop(0.45, "rgba(235, 85, 25, 0.45)");
+        fg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = fg;
+        ctx.fillRect(0, 0, w, h);
+      } else if (theme === "tokyo-cross") {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, "#121024");
+        g.addColorStop(0.5, "#2b1c48");
+        g.addColorStop(1, "#0f192b");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 14; i++) {
+          const y = h * (0.25 + (i % 7) * 0.1);
+          const x = ((time * (140 + i * 18) + i * 70) % (w + 90)) - 90;
+          ctx.fillStyle = i % 2 === 0 ? "rgba(255, 65, 90, 0.75)" : "rgba(255, 225, 130, 0.75)";
+          ctx.fillRect(x, y, 52, 3);
+        }
+      } else if (theme === "golden-beach") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#66b3ff");
+        g.addColorStop(0.5, "#ffd28a");
+        g.addColorStop(1, "#d99b52");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 20; i++) {
+          const bx = ((i * 41 + time * 55) % w);
+          const by = h * 0.55 + Math.sin(time * 3 + i) * 16;
+          ctx.fillStyle = "rgba(255,255,255,0.65)";
+          ctx.beginPath();
+          ctx.arc(bx, by, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#241610");
+        g.addColorStop(0.55, "#6b3e26");
+        g.addColorStop(1, "#1a0f0a");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 4; i++) {
+          ctx.strokeStyle = "rgba(255, 235, 215, 0.25)";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          const sx = w * (0.35 + i * 0.1);
+          ctx.moveTo(sx, h * 0.75);
+          ctx.bezierCurveTo(
+            sx + Math.sin(time * 2 + i) * 14, h * 0.55,
+            sx - Math.cos(time * 1.8 + i) * 14, h * 0.35,
+            sx + Math.sin(time + i) * 10, h * 0.15
+          );
+          ctx.stroke();
+        }
+      }
+
+      const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.25, w * 0.5, h * 0.5, Math.max(w, h) * 0.78);
+      vig.addColorStop(0, "rgba(0,0,0,0)");
+      vig.addColorStop(1, "rgba(0,0,0,0.42)");
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.restore();
+    }
+
+    function fmtDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function fmtHumanDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m > 0 ? `${m}m ${s}s` : `${s}s`;
+    }
+
+    function getVideo(id) {
+      return VIDEOS.find(v => v.id === id);
+    }
+
+    function getAdjacentVideo(id, delta) {
+      const idx = VIDEOS.findIndex(v => v.id === id);
+      const nextIdx = (idx + delta + VIDEOS.length) % VIDEOS.length;
+      return VIDEOS[nextIdx];
+    }
+
+    function triggerSkipToast(label) {
+      state.skipToastText = label;
+      const el = document.getElementById("video-skip-toast");
+      if (el) {
+        el.textContent = label;
+        el.classList.remove("hidden", "skip-toast");
+        void el.offsetWidth;
+        el.classList.add("skip-toast");
+      }
+      clearTimeout(state.skipToastTimer);
+      state.skipToastTimer = setTimeout(() => {
+        state.skipToastText = "";
+        const t = document.getElementById("video-skip-toast");
+        if (t) t.classList.add("hidden");
+      }, 750);
+    }
+
+    // ------------------------------------------------------------------
+    // Telemetry & Controls Sync
+    // ------------------------------------------------------------------
+    function updateTelemetry(logMsg) {
+      const pill = document.getElementById("engine-pill");
+      const telPosture = document.getElementById("tel-posture");
+      const telDecoder = document.getElementById("tel-decoder");
+      const telHinge = document.getElementById("tel-hinge");
+      const telAudio = document.getElementById("tel-audio");
+      const telLog = document.getElementById("tel-log");
+      const badge = document.getElementById("posture-badge");
+
+      const pLabel = state.isLandscape
+        ? ".landscape (Full-Screen)"
+        : state.posture === "tabletop"
+          ? `.tabletop (${state.hingeAngle}°)`
+          : state.posture === "unfolded"
+            ? `.unfolded (${state.hingeAngle}°)`
+            : `.folded (${state.hingeAngle}°)`;
+
+      telPosture.textContent = pLabel;
+      telHinge.textContent = state.isLandscape ? "Edge-to-Edge Cinema" : state.posture === "tabletop" ? "12pt Split Guard" : state.posture === "unfolded" ? "Flat Continuous" : "Cover Display";
+      badge.textContent = state.isLandscape
+        ? "Landscape Full-Screen"
+        : state.posture === "tabletop"
+          ? `Tabletop Flex Mode (${state.hingeAngle}°)`
+          : state.posture === "unfolded"
+            ? `Unfolded Cinema (${state.hingeAngle}°)`
+            : "Standard Phone";
+
+      if (state.fullPlayerVideoId) {
+        telDecoder.textContent = state.isLandscape
+          ? (state.fullPlayerPlaying ? "Landscape AVPlayer (Full)" : "Landscape AVPlayer (Paused)")
+          : state.posture === "tabletop"
+            ? (state.fullPlayerPlaying ? "Top Display (Pure Video)" : "Top Display (Paused)")
+            : (state.fullPlayerPlaying ? "Full AVPlayer (Active)" : "Full AVPlayer (Paused)");
+        telAudio.textContent = state.fullPlayerMuted ? ".playback (Muted)" : `.playback (${state.fullPlayerVolume}%)`;
+        pill.textContent = state.isLandscape ? "Landscape Cinema" : state.posture === "tabletop" ? "Tabletop Deck Active" : "Full Playback";
+      } else if (state.selectedVideoId) {
+        telDecoder.textContent = state.posture === "tabletop" ? "Top Trailer Looper" : "Sheet Trailer Looper";
+        telAudio.textContent = state.previewMuted ? ".ambient (Muted)" : ".playback (Unmuted)";
+        pill.textContent = "Trailer Looping";
+      } else {
+        const heroPlaying = state.activeTab === "home" && state.heroAutoplay;
+        telDecoder.textContent = heroPlaying ? "Hero Trailer (1 max)" : "Idle (0 decoders)";
+        telAudio.textContent = state.heroMuted ? ".ambient (Muted)" : ".playback (Unmuted)";
+        pill.textContent = heroPlaying ? "AVPlayerLooper Active" : "Power Saving";
+      }
+
+      if (logMsg) telLog.textContent = logMsg;
+    }
+
+    function syncControlButtons() {
+      const activeCls = "border-[#e50914] bg-[#e50914]/10 text-[var(--foreground)]";
+      const idleCls = "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]";
+
+      const rotBtn = document.getElementById("rotate-landscape-btn");
+      if (rotBtn) {
+        rotBtn.textContent = state.isLandscape ? "↻ Rotate Portrait" : "↻ Rotate Landscape";
+        rotBtn.className = `px-2.5 py-1 rounded-md border transition cursor-pointer font-semibold ${
+          state.isLandscape
+            ? "border-[#e50914] bg-[#e50914] text-white"
+            : "border-[var(--border)] bg-[var(--card)] hover:border-[#e50914]"
+        }`;
+      }
+
+      document.getElementById("stack-location").className =
+        `px-3 py-2 rounded-lg text-xs font-medium border transition text-left cursor-pointer ${state.stackBy === "location" ? activeCls : idleCls}`;
+      document.getElementById("stack-date").className =
+        `px-3 py-2 rounded-lg text-xs font-medium border transition text-left cursor-pointer ${state.stackBy === "date" ? activeCls : idleCls}`;
+      document.getElementById("mode-first8").className =
+        `px-3 py-2 rounded-lg text-xs font-medium border transition text-left cursor-pointer ${state.trailerMode === "first8" ? activeCls : idleCls}`;
+      document.getElementById("mode-montage").className =
+        `px-3 py-2 rounded-lg text-xs font-medium border transition text-left cursor-pointer ${state.trailerMode === "montage" ? activeCls : idleCls}`;
+      document.getElementById("card-poster").className =
+        `px-3 py-2 rounded-lg text-xs font-medium border transition text-left cursor-pointer ${state.cardStyle === "poster" ? activeCls : idleCls}`;
+      document.getElementById("card-wide").className =
+        `px-3 py-2 rounded-lg text-xs font-medium border transition text-left cursor-pointer ${state.cardStyle === "wide" ? activeCls : idleCls}`;
+
+      document.querySelectorAll(".posture-btn").forEach(btn => {
+        const active = btn.dataset.posture === state.posture;
+        btn.className = `posture-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+          active ? "bg-[#e50914] text-white shadow-sm" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+        }`;
+      });
+
+      document.getElementById("hinge-slider").value = state.hingeAngle;
+      document.getElementById("hinge-angle-readout").textContent = `${state.hingeAngle}°`;
+    }
+
+    // ------------------------------------------------------------------
+    // Shared Card & Shelf Renderers
+    // ------------------------------------------------------------------
+    function filterVideosByChip(list) {
+      if (state.activeChip === "All") return list;
+      if (state.activeChip === "Trips") return list.filter(v => v.trip !== "Home Reels");
+      if (state.activeChip === "4K HDR") return list.filter(v => v.format === "4K" && v.hdr);
+      if (state.activeChip === "Favorites") return list.filter(v => v.favorite);
+      if (state.activeChip === "Slow-Mo") return list.filter(v => v.slowMo);
+      return list;
+    }
+
+    function buildStackedShelves(list) {
+      if (state.stackBy === "date") {
+        const buckets = [
+          { title: "December 2026", subtitle: "Recent • Sorted by Date", match: v => v.date.startsWith("Dec") },
+          { title: "November 2026", subtitle: "Autumn • Sorted by Date", match: v => v.date.startsWith("Nov") },
+          { title: "October 2026", subtitle: "Autumn • Sorted by Date", match: v => v.date.startsWith("Oct") },
+          { title: "Summer 2026 (Jul – Aug)", subtitle: "Throwbacks • Sorted by Date", match: v => v.date.startsWith("Jul") || v.date.startsWith("Aug") }
+        ];
+        return buckets
+          .map(b => ({ title: b.title, subtitle: b.subtitle, items: list.filter(b.match) }))
+          .filter(s => s.items.length > 0);
+      } else {
+        const buckets = [
+          { title: "Shot in Japan", subtitle: "Tokyo & Kyoto • GPS Cluster", match: v => v.location.includes("Japan") },
+          { title: "California Coast", subtitle: "Big Sur, Monterey & Carmel • GPS", match: v => v.trip === "California Coast" },
+          { title: "Mountains & Pacific NW", subtitle: "Whistler & Seattle • GPS", match: v => v.location.includes("Whistler") || v.location.includes("Seattle") },
+          { title: "New York & Desert Skies", subtitle: "Brooklyn & Joshua Tree • GPS", match: v => v.location.includes("Brooklyn") || v.location.includes("Joshua Tree") }
+        ];
+        return buckets
+          .map(b => ({ title: b.title, subtitle: b.subtitle, items: list.filter(b.match) }))
+          .filter(s => s.items.length > 0);
+      }
+    }
+
+    function renderStackTogglePill() {
+      return `
+        <div class="inline-flex items-center p-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] shrink-0">
+          <button data-set-stack="location" class="px-2 py-0.5 rounded-full font-semibold transition cursor-pointer ${
+            state.stackBy === "location" ? "bg-[#e50914] text-white" : "text-neutral-300"
+          }">📍 GPS</button>
+          <button data-set-stack="date" class="px-2 py-0.5 rounded-full font-semibold transition cursor-pointer ${
+            state.stackBy === "date" ? "bg-[#e50914] text-white" : "text-neutral-300"
+          }">📅 Date</button>
+        </div>
+      `;
+    }
+
+    function renderShelfCard(v, options = {}) {
+      const compact = options.compact;
+      const wide = options.forceWide || state.cardStyle === "wide";
+      const wCls = compact ? (wide ? "w-[138px]" : "w-[92px]") : (wide ? "w-[168px]" : "w-[112px]");
+      const hCls = compact ? (wide ? "h-[78px]" : "h-[132px]") : (wide ? "h-[96px]" : "h-[162px]");
+      const pct = v.progressSec > 0 ? Math.min(100, Math.round((v.progressSec / v.durationSec) * 100)) : 0;
+
+      return `
+        <button data-open-preview="${v.id}" class="shrink-0 ${wCls} text-left group focus:outline-none cursor-pointer">
+          <div class="relative ${wCls} ${hCls} rounded-lg overflow-hidden bg-neutral-900 border border-white/10 group-active:scale-95 transition">
+            <canvas class="static-poster w-full h-full block" data-theme="${v.theme}" width="${wide ? 220 : 150}" height="${wide ? 126 : 216}"></canvas>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+            <div class="absolute top-1.5 left-1.5 flex items-center gap-1">
+              <span class="px-1 py-0.5 rounded bg-black/65 text-[9px] font-bold tracking-wide text-white">${v.format}</span>
+              ${v.slowMo ? `<span class="px-1 py-0.5 rounded bg-amber-500/85 text-[9px] font-bold text-black">SLO</span>` : ""}
+            </div>
+            ${v.iCloudOnly && state.simulateICloud ? `
+              <div class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-black/60 flex items-center justify-center">
+                <svg class="w-2.5 h-2.5 text-sky-300" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+              </div>
+            ` : ""}
+            <div class="absolute bottom-1.5 inset-x-1.5">
+              <div class="text-[10px] font-bold leading-tight text-white line-clamp-2 drop-shadow">${v.title}</div>
+              <div class="text-[9px] text-neutral-300 mt-0.5">${v.location.split(",")[0]} • ${fmtDuration(v.durationSec)}</div>
+            </div>
+            ${options.showProgress && pct > 0 ? `
+              <div class="absolute bottom-0 inset-x-0 h-[3px] bg-white/25">
+                <div class="h-full bg-[#e50914]" style="width:${pct}%"></div>
+              </div>
+            ` : ""}
+          </div>
+        </button>
+      `;
+    }
+
+    function paintStaticPosters() {
+      document.querySelectorAll("canvas.static-poster").forEach(c => {
+        const ctx = c.getContext("2d");
+        drawScene(ctx, c.width, c.height, c.dataset.theme, 2.4, true);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 1. iPhone Duo HALF-OPEN (TABLETOP) RENDERER
+    // ------------------------------------------------------------------
+    function renderTabletopDevice() {
+      let topHtml = "";
+      let bottomHtml = "";
+
+      if (state.fullPlayerVideoId) {
+        const v = getVideo(state.fullPlayerVideoId);
+        const upNext = [getAdjacentVideo(v.id, 1), getAdjacentVideo(v.id, 2), getAdjacentVideo(v.id, 3)];
+
+        // TOP HALF: PURE, UNOBSTRUCTED CINEMA DISPLAY (Zero overlay buttons!)
+        topHtml = `
+          <div class="relative w-full h-full bg-black overflow-hidden">
+            <canvas id="active-video-canvas" class="w-full h-full block" width="500" height="295"></canvas>
+            <!-- Subtle non-intrusive status strip at very top -->
+            <div class="absolute top-2.5 inset-x-4 flex items-center justify-between pointer-events-none">
+              <div class="px-2 py-0.5 rounded-full bg-black/45 backdrop-blur-sm text-[10px] font-semibold text-white/90 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full ${state.fullPlayerPlaying ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}"></span>
+                <span>${v.title}</span>
+              </div>
+              <div class="px-2 py-0.5 rounded-full bg-black/45 backdrop-blur-sm text-[10px] font-mono text-white/80">
+                ${v.format}${v.hdr ? " HDR" : ""} • ${state.fullPlayerSpeed}x
+              </div>
+            </div>
+            <!-- Skip visual feedback toast (only appears momentarily when tapping -10s / +10s) -->
+            <div id="video-skip-toast" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
+              <span class="px-4 py-2 rounded-full bg-black/70 border border-white/15 text-white font-bold text-sm"></span>
+            </div>
+            <!-- Ultra-thin progress hairline hugging the hinge -->
+            <div class="absolute bottom-0 inset-x-0 h-[2px] bg-white/15">
+              <div id="top-hairline-progress" class="h-full bg-[#e50914]" style="width:${(state.fullPlayerTime / v.durationSec) * 100}%"></div>
+            </div>
+          </div>
+        `;
+
+        // BOTTOM HALF: DEDICATED TACTILE CINEMA CONTROL DECK
+        bottomHtml = `
+          <div class="h-full bg-[#111115] px-5 pt-3.5 pb-4 flex flex-col justify-between">
+            <!-- Top Row: Back to Library + Title + Speed & Mute -->
+            <div class="flex items-center justify-between gap-2">
+              <button id="deck-back-btn" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-white cursor-pointer">
+                ← Library
+              </button>
+              <div class="text-center min-w-0 flex-1">
+                <div class="text-xs font-bold text-white truncate">${v.title}</div>
+                <div class="text-[10px] text-neutral-400">${v.location} • ${v.trip}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="deck-speed-btn" class="px-2 py-1 rounded-md bg-white/10 hover:bg-white/15 text-[11px] font-mono font-bold text-white cursor-pointer">${state.fullPlayerSpeed}x</button>
+                <button id="deck-mute-btn" class="w-7 h-7 rounded-md bg-white/10 hover:bg-white/15 flex items-center justify-center text-white cursor-pointer">
+                  ${state.fullPlayerMuted ? "🔇" : "🔊"}
+                </button>
+              </div>
+            </div>
+
+            <!-- Precision Timeline Scrubber -->
+            <div class="space-y-1">
+              <input id="deck-scrubber" type="range" min="0" max="${v.durationSec}" value="${Math.floor(state.fullPlayerTime)}"
+                class="w-full accent-[#e50914] cursor-pointer h-1.5" />
+              <div class="flex items-center justify-between text-[11px] font-mono text-neutral-400">
+                <span id="deck-time-now">${fmtDuration(state.fullPlayerTime)}</span>
+                <span class="text-[10px] text-neutral-500 uppercase tracking-wider">Tabletop Control Deck</span>
+                <span id="deck-time-rem">-${fmtDuration(Math.max(0, v.durationSec - state.fullPlayerTime))}</span>
+              </div>
+            </div>
+
+            <!-- Giant Ergonomic Transport Controls: Prev | -10s | Play/Pause | +10s | Next -->
+            <div class="flex items-center justify-center gap-3.5 py-1">
+              <button id="deck-prev-btn" title="Previous Video" class="w-11 h-11 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/10 text-white flex flex-col items-center justify-center active:scale-95 transition cursor-pointer">
+                <span class="text-sm leading-none">⏮</span>
+                <span class="text-[9px] text-neutral-400 mt-0.5">Prev</span>
+              </button>
+              <button id="deck-rew10-btn" title="Rewind 10 seconds" class="w-13 h-13 px-3 py-2 rounded-2xl bg-white/[0.1] hover:bg-white/20 border border-white/10 text-white flex flex-col items-center justify-center active:scale-95 transition cursor-pointer">
+                <span class="text-sm font-bold leading-none">↺ 10s</span>
+                <span class="text-[9px] text-neutral-400 mt-0.5">Rewind</span>
+              </button>
+              <button id="deck-playpause-btn" title="Play / Pause" class="w-16 h-16 rounded-full bg-white text-black text-2xl font-bold flex items-center justify-center shadow-lg active:scale-95 transition cursor-pointer">
+                ${state.fullPlayerPlaying ? "❚❚" : "▶"}
+              </button>
+              <button id="deck-fwd10-btn" title="Forward 10 seconds" class="w-13 h-13 px-3 py-2 rounded-2xl bg-white/[0.1] hover:bg-white/20 border border-white/10 text-white flex flex-col items-center justify-center active:scale-95 transition cursor-pointer">
+                <span class="text-sm font-bold leading-none">10s ↻</span>
+                <span class="text-[9px] text-neutral-400 mt-0.5">Forward</span>
+              </button>
+              <button id="deck-next-btn" title="Next Video" class="w-11 h-11 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/10 text-white flex flex-col items-center justify-center active:scale-95 transition cursor-pointer">
+                <span class="text-sm leading-none">⏭</span>
+                <span class="text-[9px] text-neutral-400 mt-0.5">Next</span>
+              </button>
+            </div>
+
+            <!-- Volume Slider + Up Next Mini Queue -->
+            <div class="pt-2 border-t border-white/10 space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 shrink-0">Up Next</span>
+                <div class="flex items-center gap-2 w-40">
+                  <span class="text-[10px] text-neutral-400">Vol</span>
+                  <input id="deck-volume" type="range" min="0" max="100" value="${state.fullPlayerMuted ? 0 : state.fullPlayerVolume}" class="w-full accent-white/80 h-1 cursor-pointer" />
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                ${upNext.map(u => `
+                  <button data-play-full="${u.id}" class="flex items-center gap-2 p-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/5 text-left transition cursor-pointer">
+                    <canvas class="static-poster w-10 h-7 rounded object-cover shrink-0" data-theme="${u.theme}" width="64" height="44"></canvas>
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-semibold text-white truncate">${u.title}</div>
+                      <div class="text-[9px] text-neutral-400">${fmtDuration(u.durationSec)}</div>
+                    </div>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.selectedVideoId) {
+        const v = getVideo(state.selectedVideoId);
+        const related = VIDEOS.filter(x => x.id !== v.id && (x.trip === v.trip || x.location === v.location)).slice(0, 3);
+        const fallbackRelated = related.length >= 3 ? related : [...related, ...VIDEOS.filter(x => x.id !== v.id && !related.includes(x))].slice(0, 3);
+
+        // TOP HALF: UNOBSTRUCTED TRAILER PREVIEW STAGE
+        topHtml = `
+          <div class="relative w-full h-full bg-black overflow-hidden">
+            <canvas id="active-video-canvas" class="w-full h-full block" width="500" height="295"></canvas>
+            ${state.previewBuffering ? `
+              <div id="preview-buffer-badge" class="absolute inset-0 bg-black/55 flex flex-col items-center justify-center gap-2">
+                <div class="w-7 h-7 rounded-full border-2 border-white/25 border-t-[#e50914] animate-spin"></div>
+                <span class="text-[11px] font-medium text-white">Streaming iCloud Preview Proxy…</span>
+              </div>
+            ` : ""}
+            <div class="absolute top-3 inset-x-4 flex items-center justify-between pointer-events-none">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-sm text-[10px] font-semibold text-white">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#e50914] animate-pulse"></span>
+                <span id="preview-mode-tag">${state.trailerMode === "first8" ? "TRAILER • FIRST 8s" : "SMART CUT • CLIP 1/3"}</span>
+                <span id="preview-clock" class="font-mono text-neutral-300 ml-1">0:00 / 0:08</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-black/60 text-[10px] text-neutral-200 font-semibold">${v.format}${v.hdr ? " HDR" : ""}</span>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 h-[3px] bg-white/20">
+              <div id="preview-progress-bar" class="h-full bg-[#e50914]" style="width:0%"></div>
+            </div>
+          </div>
+        `;
+
+        // BOTTOM HALF: TRAILER INFO & ACTIONS DECK
+        bottomHtml = `
+          <div class="h-full bg-[#121217] px-5 pt-3.5 pb-4 overflow-y-auto no-scrollbar space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                ${state.editingTitle ? `
+                  <div class="flex items-center gap-2">
+                    <input id="rename-input" type="text" value="${v.title.replace(/"/g, "&quot;")}"
+                      class="flex-1 bg-neutral-800 border border-white/25 rounded px-2 py-1 text-xs font-bold text-white focus:outline-none" />
+                    <button id="save-rename-btn" class="px-2.5 py-1 rounded bg-[#e50914] text-white text-xs font-bold cursor-pointer">Save</button>
+                  </div>
+                ` : `
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-base font-extrabold text-white truncate">${v.title}</h3>
+                    <button id="start-rename-btn" class="p-1 rounded bg-white/10 text-neutral-300 hover:text-white cursor-pointer" title="Rename locally">✎</button>
+                  </div>
+                `}
+                <div class="text-[11px] text-neutral-400 mt-0.5">${v.date} • ${v.location} • ${fmtHumanDuration(v.durationSec)} • ${v.fps}</div>
+              </div>
+              <button id="close-sheet-btn" class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-white cursor-pointer">✕ Home</button>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="flex items-center gap-2">
+              <button id="sheet-play-full-btn" class="flex-1 py-2 rounded-lg bg-white text-black font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition">
+                ▶ ${v.progressSec > 0 ? `Resume (${fmtDuration(v.progressSec)})` : "Play Full Video"}
+              </button>
+              <button id="preview-mute-btn" class="px-3 py-2 rounded-lg bg-white/10 text-white text-xs font-semibold cursor-pointer">${state.previewMuted ? "🔇 Muted" : "🔊 Sound"}</button>
+              <button id="preview-replay-btn" class="px-2.5 py-2 rounded-lg bg-white/10 text-white text-xs font-semibold cursor-pointer">↺</button>
+              <button id="sheet-mylist-btn" class="px-2.5 py-2 rounded-lg bg-white/10 text-white text-xs font-semibold cursor-pointer">${v.inMyList ? "✓ Saved" : "+ List"}</button>
+            </div>
+
+            <p class="text-[11px] text-neutral-300 leading-relaxed">${v.summary}</p>
+
+            <!-- More From Trip -->
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">More From ${v.trip} (Tap to preview on top screen)</div>
+              <div class="grid grid-cols-3 gap-2">
+                ${fallbackRelated.map(rel => `
+                  <button data-switch-preview="${rel.id}" class="flex items-center gap-2 p-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-left cursor-pointer">
+                    <canvas class="static-poster w-10 h-10 rounded object-cover shrink-0" data-theme="${rel.theme}" width="64" height="64"></canvas>
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-bold text-white line-clamp-2 leading-tight">${rel.title}</div>
+                      <div class="text-[9px] text-neutral-400 mt-0.5">${fmtDuration(rel.durationSec)}</div>
+                    </div>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // HOME FEED IN HALF-OPEN TABLETOP MODE:
+        // Top = Hero Spotlight Cinema Monitor, Bottom = Scrollable Netflix Shelves
+        const hero = getVideo(state.heroVideoId) || VIDEOS[0];
+        const filtered = filterVideosByChip(VIDEOS);
+        const chips = ["All", "Trips", "4K HDR", "Favorites", "Slow-Mo"];
+
+        topHtml = `
+          <div class="relative w-full h-full bg-black overflow-hidden">
+            <canvas id="active-video-canvas" class="w-full h-full block" width="500" height="295"></canvas>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/45"></div>
+            <div class="absolute top-3 inset-x-4 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-[#e50914] font-black text-sm tracking-tighter">iFLIX</span>
+                <span class="px-1.5 py-0.5 rounded bg-white/15 text-[9px] font-semibold text-white">DUO TABLETOP</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="hero-shuffle-btn" class="px-2 py-0.5 rounded-full bg-black/55 border border-white/20 text-[10px] text-white cursor-pointer">Next Spotlight</button>
+                <button id="hero-mute-btn" class="w-6 h-6 rounded-full bg-black/55 border border-white/20 text-[10px] text-white flex items-center justify-center cursor-pointer">${state.heroMuted ? "🔇" : "🔊"}</button>
+              </div>
+            </div>
+            <div class="absolute bottom-3 inset-x-4 flex items-end justify-between gap-3">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider text-neutral-300 font-semibold">${hero.trip} • ${hero.format}${hero.hdr ? " HDR" : ""}</div>
+                <h2 class="text-xl font-extrabold text-white leading-tight">${hero.title}</h2>
+                <div class="text-[11px] text-neutral-300">${hero.location} • ${fmtHumanDuration(hero.durationSec)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button data-play-full="${hero.id}" class="px-3.5 py-1.5 rounded-md bg-white text-black font-bold text-xs cursor-pointer">▶ Play</button>
+                <button data-open-preview="${hero.id}" class="px-2.5 py-1.5 rounded-md bg-white/15 text-white font-semibold text-xs cursor-pointer">ⓘ Preview</button>
+              </div>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 h-[2px] bg-white/15">
+              <div id="hero-progress-bar" class="h-full bg-[#e50914]" style="width:0%"></div>
+            </div>
+          </div>
+        `;
+
+        const shelves = buildStackedShelves(filtered);
+        bottomHtml = `
+          <div class="h-full bg-[#0e0e12] px-4 pt-3 pb-4 overflow-y-auto no-scrollbar space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                ${chips.map(c => `
+                  <button data-chip="${c}" class="px-2.5 py-1 rounded-full text-[11px] font-medium shrink-0 cursor-pointer ${
+                    state.activeChip === c ? "bg-white text-black font-semibold" : "bg-white/10 text-neutral-200"
+                  }">${c}</button>
+                `).join("")}
+              </div>
+              ${renderStackTogglePill()}
+            </div>
+
+            ${shelves.map(shelf => `
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <div class="text-xs font-bold text-white">${shelf.title}</div>
+                  <div class="text-[10px] text-neutral-400">${shelf.subtitle}</div>
+                </div>
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                  ${shelf.items.map(v => renderShelfCard(v, { compact: true, showProgress: true })).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="duo-stage w-full max-w-[520px] flex flex-col items-center">
+          <!-- Top Screen Shell (Angled Display) -->
+          <div class="duo-top-pane w-full rounded-t-[26px] rounded-b-[8px] p-[9px] pb-[6px] bg-neutral-900 border-[2px] border-neutral-700/80">
+            <div class="w-full h-[270px] rounded-t-[18px] rounded-b-[4px] overflow-hidden bg-black">
+              ${topHtml}
+            </div>
+          </div>
+
+          <!-- Physical Metallic Hinge Crease -->
+          <div class="duo-hinge w-[96%] h-[18px] rounded-sm flex items-center justify-between px-4 text-[9px] font-mono text-neutral-300/80 tracking-wider select-none z-10">
+            <span>iPHONE DUO HINGE</span>
+            <span>${state.hingeAngle}° TABLETOP • 12pt SAFE ZONE</span>
+          </div>
+
+          <!-- Bottom Screen Shell (Flat Tabletop Deck) -->
+          <div class="duo-bottom-pane w-full rounded-t-[8px] rounded-b-[28px] p-[9px] pt-[6px] bg-neutral-900 border-[2px] border-neutral-700/80">
+            <div class="w-full h-[296px] rounded-t-[4px] rounded-b-[20px] overflow-hidden bg-[#111115]">
+              ${bottomHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------------------------------
+    // 2. iPhone Duo UNFOLDED FLAT (180° Widescreen Tablet) RENDERER
+    // ------------------------------------------------------------------
+    function renderUnfoldedDevice() {
+      let bodyHtml = "";
+
+      if (state.fullPlayerVideoId) {
+        const v = getVideo(state.fullPlayerVideoId);
+        bodyHtml = `
+          <div class="relative w-full h-full bg-black">
+            <canvas id="active-video-canvas" class="w-full h-full block" width="540" height="580"></canvas>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black/85 pointer-events-none"></div>
+            <div class="absolute top-4 inset-x-5 flex items-center justify-between">
+              <button id="deck-back-btn" class="px-3 py-1.5 rounded-full bg-black/60 border border-white/15 text-xs font-semibold text-white cursor-pointer">← Back to Library</button>
+              <div class="text-center">
+                <div class="text-sm font-bold text-white">${v.title}</div>
+                <div class="text-[11px] text-neutral-300">${v.format}${v.hdr ? " HDR" : ""} • ${v.location} • 180° Cinema View</div>
+              </div>
+              <button id="deck-speed-btn" class="px-2.5 py-1.5 rounded-full bg-black/60 border border-white/15 text-xs font-mono text-white cursor-pointer">${state.fullPlayerSpeed}x</button>
+            </div>
+            <div id="video-skip-toast" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
+              <span class="px-4 py-2 rounded-full bg-black/70 border border-white/15 text-white font-bold text-sm"></span>
+            </div>
+            <div class="absolute bottom-5 inset-x-6 space-y-3">
+              <input id="deck-scrubber" type="range" min="0" max="${v.durationSec}" value="${Math.floor(state.fullPlayerTime)}" class="w-full accent-[#e50914] cursor-pointer" />
+              <div class="flex items-center justify-between gap-2">
+                <span id="deck-time-now" class="text-xs font-mono text-neutral-300 w-12">${fmtDuration(state.fullPlayerTime)}</span>
+                <div class="flex items-center gap-3.5">
+                  <button id="deck-prev-btn" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs cursor-pointer">⏮</button>
+                  <button id="deck-rew10-btn" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer">↺ 10s</button>
+                  <button id="deck-playpause-btn" class="w-12 h-12 rounded-full bg-white text-black text-lg font-bold flex items-center justify-center cursor-pointer">${state.fullPlayerPlaying ? "❚❚" : "▶"}</button>
+                  <button id="deck-fwd10-btn" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer">10s ↻</button>
+                  <button id="deck-next-btn" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs cursor-pointer">⏭</button>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <span id="deck-time-rem" class="text-xs font-mono text-neutral-300">-${fmtDuration(Math.max(0, v.durationSec - state.fullPlayerTime))}</span>
+                  <button data-enter-landscape title="Full Screen Landscape" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white active:scale-95 transition cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.selectedVideoId) {
+        // Dual-Pane Unfolded Preview Sheet!
+        const v = getVideo(state.selectedVideoId);
+        const related = VIDEOS.filter(x => x.id !== v.id).slice(0, 4);
+        bodyHtml = `
+          <div class="h-full bg-[#121216] grid grid-cols-12">
+            <!-- Left Pane: Live Trailer -->
+            <div class="col-span-7 relative bg-black flex flex-col justify-center">
+              <canvas id="active-video-canvas" class="w-full h-full block" width="320" height="580"></canvas>
+              <div class="absolute top-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 text-[10px] font-semibold text-white">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#e50914] animate-pulse"></span>
+                <span id="preview-mode-tag">${state.trailerMode === "first8" ? "TRAILER • FIRST 8s" : "SMART CUT"}</span>
+                <span id="preview-clock" class="font-mono text-neutral-300 ml-1">0:00 / 0:08</span>
+              </div>
+              <div class="absolute bottom-4 right-4 flex gap-2">
+                <button id="preview-replay-btn" class="px-2.5 py-1 rounded-full bg-black/65 border border-white/20 text-[11px] text-white cursor-pointer">↺ Replay</button>
+                <button id="preview-mute-btn" class="px-2.5 py-1 rounded-full bg-black/65 border border-white/20 text-[11px] text-white cursor-pointer">${state.previewMuted ? "🔇" : "🔊"}</button>
+                <button data-enter-landscape title="Full Screen Landscape" class="px-2 py-1 rounded-full bg-black/65 border border-white/20 text-white flex items-center justify-center cursor-pointer">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                </button>
+              </div>
+              <div class="absolute bottom-0 inset-x-0 h-[3px] bg-white/20">
+                <div id="preview-progress-bar" class="h-full bg-[#e50914]" style="width:0%"></div>
+              </div>
+            </div>
+            <!-- Right Pane: Details & More Like This -->
+            <div class="col-span-5 p-4 overflow-y-auto no-scrollbar space-y-3 border-l border-white/10">
+              <div class="flex justify-between items-start gap-2">
+                <h3 class="text-base font-extrabold text-white leading-snug">${v.title}</h3>
+                <button id="close-sheet-btn" class="w-6 h-6 rounded-full bg-white/10 text-white text-xs cursor-pointer">✕</button>
+              </div>
+              <div class="text-[11px] text-neutral-400">${v.date} • ${v.format} • ${fmtHumanDuration(v.durationSec)}</div>
+              <button id="sheet-play-full-btn" class="w-full py-2 rounded-lg bg-white text-black font-bold text-xs cursor-pointer">▶ Play Full Video</button>
+              <button id="sheet-mylist-btn" class="w-full py-1.5 rounded-lg bg-white/10 text-white font-semibold text-xs cursor-pointer">${v.inMyList ? "✓ In My List" : "+ Add to My List"}</button>
+              <p class="text-[11px] text-neutral-300 leading-relaxed">${v.summary}</p>
+              <div class="pt-2 border-t border-white/10">
+                <div class="text-[10px] font-bold uppercase text-neutral-400 mb-2">More Like This</div>
+                <div class="grid grid-cols-2 gap-2">
+                  ${related.map(r => `
+                    <button data-switch-preview="${r.id}" class="text-left cursor-pointer">
+                      <div class="relative aspect-video rounded overflow-hidden border border-white/10">
+                        <canvas class="static-poster w-full h-full block" data-theme="${r.theme}" width="100" height="60"></canvas>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute bottom-1 inset-x-1 text-[9px] font-bold text-white truncate">${r.title}</div>
+                      </div>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const hero = getVideo(state.heroVideoId) || VIDEOS[0];
+        const filtered = filterVideosByChip(VIDEOS);
+        const shelves = buildStackedShelves(filtered);
+        bodyHtml = `
+          <div class="h-full overflow-y-auto no-scrollbar bg-[#0b0b0e]">
+            <div class="relative h-[280px] w-full overflow-hidden">
+              <canvas id="active-video-canvas" class="w-full h-full block" width="540" height="280"></canvas>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e] via-black/20 to-black/60"></div>
+              <div class="absolute top-4 inset-x-5 flex items-center justify-between">
+                <span class="text-[#e50914] font-black text-lg tracking-tighter">iFLIX <span class="text-[10px] text-white/60 font-semibold ml-1">DUO 180°</span></span>
+                <div class="flex items-center gap-2">
+                  ${renderStackTogglePill()}
+                  <button id="hero-mute-btn" class="px-2.5 py-1 rounded-full bg-black/60 border border-white/20 text-[11px] text-white cursor-pointer">${state.heroMuted ? "🔇 Muted" : "🔊 Sound"}</button>
+                </div>
+              </div>
+              <div class="absolute bottom-4 inset-x-5 flex items-end justify-between">
+                <div>
+                  <div class="text-[11px] text-neutral-300 font-semibold">${hero.trip} • ${hero.format} HDR</div>
+                  <h2 class="text-2xl font-extrabold text-white">${hero.title}</h2>
+                </div>
+                <div class="flex gap-2">
+                  <button data-play-full="${hero.id}" class="px-4 py-2 rounded-md bg-white text-black font-bold text-xs cursor-pointer">▶ Play</button>
+                  <button data-open-preview="${hero.id}" class="px-3 py-2 rounded-md bg-white/15 text-white font-semibold text-xs cursor-pointer">ⓘ Preview</button>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 space-y-4">
+              ${shelves.map(shelf => `
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-sm font-bold text-white">${shelf.title}</h3>
+                    <span class="text-[11px] text-neutral-400">${shelf.subtitle}</span>
+                  </div>
+                  <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+                    ${shelf.items.map(v => renderShelfCard(v, { showProgress: true })).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="w-full max-w-[540px] rounded-[30px] p-[10px] bg-neutral-900 border-[3px] border-neutral-700/80 shadow-2xl">
+          <div class="phone-shell relative w-full h-[585px] rounded-[22px] overflow-hidden select-none">
+            ${bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------------------------------
+    // 3. STANDARD FOLDED IPHONE RENDERER
+    // ------------------------------------------------------------------
+    function renderFoldedDevice() {
+      const hero = getVideo(state.heroVideoId) || VIDEOS[0];
+      const filtered = filterVideosByChip(VIDEOS);
+      const continueWatching = VIDEOS.filter(v => v.progressSec > 0 && v.progressSec < v.durationSec * 0.92);
+      const chips = ["All", "Trips", "4K HDR", "Favorites", "Slow-Mo"];
+
+      let overlayHtml = "";
+      if (state.fullPlayerVideoId) {
+        const v = getVideo(state.fullPlayerVideoId);
+        overlayHtml = `
+          <div class="absolute inset-0 z-50 bg-black flex flex-col justify-between fade-animate">
+            <canvas id="active-video-canvas" class="absolute inset-0 w-full h-full block" width="368" height="680"></canvas>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-black/85 pointer-events-none"></div>
+            <div class="relative z-10 pt-12 px-4 flex items-center justify-between">
+              <button id="deck-back-btn" class="px-3 py-1 rounded-full bg-black/60 border border-white/15 text-xs font-semibold text-white cursor-pointer">← Back</button>
+              <div class="text-center max-w-[180px]">
+                <div class="text-xs font-bold text-white truncate">${v.title}</div>
+                <div class="text-[10px] text-neutral-300">${v.format} • Folded Mode</div>
+              </div>
+              <button id="deck-speed-btn" class="px-2 py-1 rounded-full bg-black/60 border border-white/15 text-xs font-mono text-white cursor-pointer">${state.fullPlayerSpeed}x</button>
+            </div>
+            <div id="video-skip-toast" class="hidden relative z-10 flex items-center justify-center pointer-events-none">
+              <span class="px-4 py-2 rounded-full bg-black/70 border border-white/15 text-white font-bold text-sm"></span>
+            </div>
+            <div class="relative z-10 flex items-center justify-center gap-6">
+              <button id="deck-rew10-btn" class="w-11 h-11 rounded-full bg-black/55 border border-white/15 text-white text-xs font-bold cursor-pointer">-10s</button>
+              <button id="deck-playpause-btn" class="w-15 h-15 px-5 py-4 rounded-full bg-white text-black text-lg font-bold cursor-pointer">${state.fullPlayerPlaying ? "❚❚" : "▶"}</button>
+              <button id="deck-fwd10-btn" class="w-11 h-11 rounded-full bg-black/55 border border-white/15 text-white text-xs font-bold cursor-pointer">+10s</button>
+            </div>
+            <div class="relative z-10 px-5 pb-8 space-y-2">
+              <input id="deck-scrubber" type="range" min="0" max="${v.durationSec}" value="${Math.floor(state.fullPlayerTime)}" class="w-full accent-[#e50914] cursor-pointer" />
+              <div class="flex items-center justify-between text-[11px] font-mono text-neutral-300">
+                <span id="deck-time-now">${fmtDuration(state.fullPlayerTime)}</span>
+                <div class="flex items-center gap-2">
+                  <span id="deck-time-rem">-${fmtDuration(Math.max(0, v.durationSec - state.fullPlayerTime))}</span>
+                  <button data-enter-landscape title="Full Screen Landscape" class="w-7 h-7 rounded-md bg-white/15 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.selectedVideoId) {
+        const v = getVideo(state.selectedVideoId);
+        const related = VIDEOS.filter(x => x.id !== v.id).slice(0, 3);
+        overlayHtml = `
+          <div id="preview-sheet-backdrop" class="absolute inset-0 z-40 bg-black/75 flex flex-col justify-end">
+            <div class="sheet-animate bg-[#141418] rounded-t-[24px] max-h-[88%] flex flex-col overflow-hidden border-t border-white/10">
+              <div class="relative w-full aspect-video bg-black shrink-0">
+                <canvas id="active-video-canvas" class="w-full h-full block" width="368" height="207"></canvas>
+                <div class="absolute top-3 inset-x-3 flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded bg-black/65 text-[10px] font-semibold text-white">
+                    <span id="preview-mode-tag">${state.trailerMode === "first8" ? "TRAILER • 8s" : "SMART CUT"}</span>
+                    <span id="preview-clock" class="font-mono text-neutral-300 ml-1">0:00 / 0:08</span>
+                  </span>
+                  <button id="close-sheet-btn" class="w-7 h-7 rounded-full bg-black/70 text-white text-xs font-bold cursor-pointer">✕</button>
+                </div>
+                <div class="absolute bottom-2.5 right-2.5 flex gap-1.5">
+                  <button id="preview-replay-btn" class="px-2 py-0.5 rounded-full bg-black/65 text-[10px] text-white cursor-pointer">↺</button>
+                  <button id="preview-mute-btn" class="px-2 py-0.5 rounded-full bg-black/65 text-[10px] text-white cursor-pointer">${state.previewMuted ? "🔇" : "🔊"}</button>
+                </div>
+                <div class="absolute bottom-0 inset-x-0 h-[3px] bg-white/20">
+                  <div id="preview-progress-bar" class="h-full bg-[#e50914]" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="p-4 overflow-y-auto no-scrollbar space-y-3">
+                <h3 class="text-base font-extrabold text-white">${v.title}</h3>
+                <div class="text-[11px] text-neutral-400">${v.date} • ${v.format} • ${fmtHumanDuration(v.durationSec)}</div>
+                <button id="sheet-play-full-btn" class="w-full py-2.5 rounded-md bg-white text-black font-bold text-xs cursor-pointer">▶ Play Full Video</button>
+                <p class="text-xs text-neutral-300">${v.summary}</p>
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                  ${related.map(r => `
+                    <button data-switch-preview="${r.id}" class="text-left cursor-pointer">
+                      <div class="relative aspect-[2/3] rounded overflow-hidden border border-white/10">
+                        <canvas class="static-poster w-full h-full block" data-theme="${r.theme}" width="100" height="150"></canvas>
+                        <div class="absolute bottom-1 inset-x-1 text-[9px] font-bold text-white line-clamp-2">${r.title}</div>
+                      </div>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="w-full max-w-[376px] rounded-[44px] p-[10px] bg-neutral-900 border-[3px] border-neutral-700/80 shadow-2xl">
+          <div class="phone-shell relative w-full h-[680px] rounded-[34px] overflow-hidden flex flex-col select-none">
+            <!-- Status Bar -->
+            <div class="absolute top-0 inset-x-0 z-30 h-10 px-6 flex items-center justify-between text-[11px] font-semibold text-white pointer-events-none">
+              <span>4:55</span>
+              <div class="w-[92px] h-[22px] bg-black rounded-full border border-white/10"></div>
+              <span>5G 100%</span>
+            </div>
+
+            <!-- Scrollable Home -->
+            <div class="flex-1 overflow-y-auto no-scrollbar pb-14 bg-[#0b0b0e]">
+              <div class="relative h-[360px] w-full overflow-hidden">
+                ${!state.fullPlayerVideoId && !state.selectedVideoId
+                  ? `<canvas id="active-video-canvas" class="w-full h-full block" width="356" height="360"></canvas>`
+                  : `<canvas class="static-poster w-full h-full block" data-theme="${hero.theme}" width="356" height="360"></canvas>`
+                }
+                <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-[#0b0b0e]"></div>
+                <div class="absolute top-11 inset-x-4 flex items-center justify-between">
+                  <span class="text-[#e50914] font-black text-base tracking-tighter">iFLIX</span>
+                  <div class="flex items-center gap-1.5">
+                    ${renderStackTogglePill()}
+                    <button id="hero-mute-btn" class="w-7 h-7 rounded-full bg-black/55 border border-white/20 text-xs text-white cursor-pointer">${state.heroMuted ? "🔇" : "🔊"}</button>
+                  </div>
+                </div>
+                <div class="absolute top-20 inset-x-4 flex gap-1.5 overflow-x-auto no-scrollbar">
+                  ${chips.map(c => `
+                    <button data-chip="${c}" class="px-2.5 py-1 rounded-full text-[11px] shrink-0 cursor-pointer ${state.activeChip === c ? "bg-white text-black font-semibold" : "bg-black/45 border border-white/20 text-white"}">${c}</button>
+                  `).join("")}
+                </div>
+                <div class="absolute bottom-3 inset-x-4 text-center">
+                  <div class="text-[10px] text-neutral-300 uppercase font-semibold">${hero.trip} • ${hero.format} HDR</div>
+                  <h2 class="text-xl font-extrabold text-white mt-0.5">${hero.title}</h2>
+                  <div class="grid grid-cols-2 gap-2 mt-3">
+                    <button data-play-full="${hero.id}" class="py-2 rounded-md bg-white text-black text-xs font-bold cursor-pointer">▶ Play</button>
+                    <button data-open-preview="${hero.id}" class="py-2 rounded-md bg-white/15 text-white text-xs font-semibold cursor-pointer">ⓘ Preview</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-4 px-4 pt-2 pb-4">
+                ${continueWatching.length > 0 ? `
+                  <div>
+                    <h3 class="text-xs font-bold text-white mb-1.5">Continue Watching</h3>
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar">
+                      ${continueWatching.map(v => renderShelfCard(v, { forceWide: true, showProgress: true, compact: true })).join("")}
+                    </div>
+                  </div>
+                ` : ""}
+                ${buildStackedShelves(filtered).map(shelf => `
+                  <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                      <h3 class="text-xs font-bold text-white">${shelf.title}</h3>
+                      <span class="text-[10px] text-neutral-400">${shelf.items.length} clips</span>
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar">
+                      ${shelf.items.map(v => renderShelfCard(v, { compact: true })).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            ${overlayHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------------------------------
+    // 4. AUTO-ROTATED FULL-SCREEN LANDSCAPE CINEMA RENDERER
+    // ------------------------------------------------------------------
+    function renderLandscapeDevice() {
+      const vidId = state.fullPlayerVideoId || state.selectedVideoId || state.heroVideoId || VIDEOS[0].id;
+      if (!state.fullPlayerVideoId) {
+        state.fullPlayerVideoId = vidId;
+        state.fullPlayerPlaying = true;
+      }
+      const v = getVideo(vidId);
+      const hudCls = state.landscapeHudVisible ? "opacity-100" : "opacity-0 pointer-events-none";
+
+      return `
+        <div class="w-full max-w-[640px] rounded-[40px] p-[10px] bg-neutral-900 border-[3px] border-neutral-700/80 shadow-2xl fade-animate">
+          <div class="phone-shell relative w-full h-[332px] rounded-[30px] overflow-hidden bg-black select-none">
+            <!-- Dynamic Island rotated to left edge -->
+            <div class="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-[18px] h-[82px] bg-black rounded-full border border-white/10 pointer-events-none"></div>
+
+            <!-- Edge-to-Edge Video Canvas -->
+            <canvas id="active-video-canvas" class="absolute inset-0 w-full h-full block cursor-pointer" width="620" height="332"></canvas>
+
+            <!-- Tap Surface to Toggle HUD -->
+            <div id="landscape-tap-area" class="absolute inset-0 z-10 cursor-pointer"></div>
+
+            <!-- Skip Visual Feedback Toast -->
+            <div id="video-skip-toast" class="hidden absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
+              <span class="px-4 py-2 rounded-full bg-black/75 border border-white/20 text-white font-bold text-sm"></span>
+            </div>
+
+            <!-- Translucent Netflix Landscape HUD -->
+            <div class="absolute inset-0 z-20 flex flex-col justify-between bg-gradient-to-b from-black/75 via-transparent to-black/85 transition-opacity duration-200 pointer-events-none ${hudCls}">
+              <!-- Top HUD Bar -->
+              <div class="px-9 pt-3.5 flex items-center justify-between pointer-events-auto">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <button id="landscape-exit-btn" class="px-3 py-1 rounded-full bg-black/60 border border-white/20 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer">
+                    ↻ Portrait
+                  </button>
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-white truncate">${v.title}</div>
+                    <div class="text-[10px] text-neutral-300">${v.location} • ${v.format}${v.hdr ? " HDR" : ""} • ${v.fps} • Full-Screen Landscape</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="deck-speed-btn" class="px-2.5 py-1 rounded-full bg-black/60 border border-white/20 text-xs font-mono font-bold text-white cursor-pointer">${state.fullPlayerSpeed}x</button>
+                  <button id="deck-mute-btn" class="w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center text-white text-xs cursor-pointer">${state.fullPlayerMuted ? "🔇" : "🔊"}</button>
+                </div>
+              </div>
+
+              <!-- Center Transport Controls -->
+              <div class="flex items-center justify-center gap-7 pointer-events-auto">
+                <button id="deck-prev-btn" title="Previous Video" class="w-10 h-10 rounded-full bg-black/55 border border-white/20 text-white text-sm flex items-center justify-center hover:bg-white/15 cursor-pointer">⏮</button>
+                <button id="deck-rew10-btn" title="Rewind 10s" class="px-3.5 py-2 rounded-full bg-black/55 border border-white/20 text-white text-xs font-bold hover:bg-white/15 cursor-pointer">↺ 10s</button>
+                <button id="deck-playpause-btn" title="Play / Pause" class="w-14 h-14 rounded-full bg-white text-black text-xl font-bold flex items-center justify-center shadow-xl active:scale-95 transition cursor-pointer">${state.fullPlayerPlaying ? "❚❚" : "▶"}</button>
+                <button id="deck-fwd10-btn" title="Forward 10s" class="px-3.5 py-2 rounded-full bg-black/55 border border-white/20 text-white text-xs font-bold hover:bg-white/15 cursor-pointer">10s ↻</button>
+                <button id="deck-next-btn" title="Next Video" class="w-10 h-10 rounded-full bg-black/55 border border-white/20 text-white text-sm flex items-center justify-center hover:bg-white/15 cursor-pointer">⏭</button>
+              </div>
+
+              <!-- Bottom Scrubber Bar -->
+              <div class="px-9 pb-4 space-y-1.5 pointer-events-auto">
+                <input id="deck-scrubber" type="range" min="0" max="${v.durationSec}" value="${Math.floor(state.fullPlayerTime)}"
+                  class="w-full accent-[#e50914] cursor-pointer h-1.5" />
+                <div class="flex items-center justify-between text-[11px] font-mono text-neutral-300">
+                  <span id="deck-time-now">${fmtDuration(state.fullPlayerTime)}</span>
+                  <span class="text-[10px] text-neutral-400 font-sans">Tap video to hide/show controls</span>
+                  <div class="flex items-center gap-2.5">
+                    <span id="deck-time-rem">-${fmtDuration(Math.max(0, v.durationSec - state.fullPlayerTime))}</span>
+                    <button data-exit-landscape title="Exit Full Screen" class="w-7 h-7 rounded-md bg-white/15 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white cursor-pointer">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Home Indicator Bar (auto-hides with HUD) -->
+            <div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 rounded-full bg-white/30 z-30 pointer-events-none transition-opacity ${hudCls}"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------------------------------
+    // Master Render & Event Wiring
+    // ------------------------------------------------------------------
+    function renderDevice() {
+      const stage = document.getElementById("device-stage");
+      if (state.isLandscape) stage.innerHTML = renderLandscapeDevice();
+      else if (state.posture === "tabletop") stage.innerHTML = renderTabletopDevice();
+      else if (state.posture === "unfolded") stage.innerHTML = renderUnfoldedDevice();
+      else stage.innerHTML = renderFoldedDevice();
+
+      paintStaticPosters();
+      bindDeviceEvents();
+      syncControlButtons();
+      updateTelemetry();
+    }
+
+    function openPreview(videoId) {
+      const v = getVideo(videoId);
+      if (!v) return;
+      state.fullPlayerVideoId = null;
+      state.selectedVideoId = videoId;
+      state.previewTime = 0;
+      state.editingTitle = false;
+      state.previewBuffering = state.simulateICloud && v.iCloudOnly;
+      renderDevice();
+      if (state.previewBuffering) {
+        updateTelemetry(`Streaming iCloud fastFormat proxy for "${v.title}"...`);
+        setTimeout(() => {
+          if (state.selectedVideoId === videoId) {
+            state.previewBuffering = false;
+            renderDevice();
+            updateTelemetry(`Trailer ready: looping ${state.trailerMode === "first8" ? "first 8s" : "3× highlight cut"}`);
+          }
+        }, 850);
+      } else {
+        updateTelemetry(`Preview opened → "${v.title}" looping trailer`);
+      }
+    }
+
+    function openFullPlayer(videoId) {
+      const v = getVideo(videoId);
+      if (!v) return;
+      state.fullPlayerVideoId = videoId;
+      state.fullPlayerPlaying = true;
+      state.fullPlayerTime = v.progressSec > 0 ? v.progressSec : 0;
+      renderDevice();
+      updateTelemetry(state.posture === "tabletop"
+        ? `Tabletop Player → "${v.title}" on top screen, Control Deck below`
+        : `Full Player → "${v.title}"`);
+    }
+
+    function closeFullPlayer() {
+      const v = getVideo(state.fullPlayerVideoId);
+      if (v) {
+        const pct = state.fullPlayerTime / v.durationSec;
+        v.progressSec = (pct > 0.04 && pct < 0.92) ? Math.floor(state.fullPlayerTime) : 0;
+      }
+      state.fullPlayerVideoId = null;
+      renderDevice();
+      updateTelemetry(v && v.progressSec > 0
+        ? `Saved resume timestamp (${fmtDuration(v.progressSec)}) → Continue Watching`
+        : "Returned to Library");
+    }
+
+    function bindDeviceEvents() {
+      const root = document.getElementById("device-stage");
+
+      root.querySelectorAll("[data-open-preview]").forEach(el => {
+        el.onclick = () => openPreview(el.dataset.openPreview);
+      });
+      root.querySelectorAll("[data-switch-preview]").forEach(el => {
+        el.onclick = () => openPreview(el.dataset.switchPreview);
+      });
+      root.querySelectorAll("[data-play-full]").forEach(el => {
+        el.onclick = () => openFullPlayer(el.dataset.playFull);
+      });
+      root.querySelectorAll("[data-chip]").forEach(el => {
+        el.onclick = () => {
+          state.activeChip = el.dataset.chip;
+          renderDevice();
+          updateTelemetry(`Filtered shelves → ${state.activeChip}`);
+        };
+      });
+      root.querySelectorAll("[data-set-stack]").forEach(el => {
+        el.onclick = () => {
+          state.stackBy = el.dataset.setStack;
+          renderDevice();
+          updateTelemetry(state.stackBy === "location"
+            ? "ShelfCurator → stacked by GPS Location clusters"
+            : "ShelfCurator → stacked chronologically by Date / Month");
+        };
+      });
+      root.querySelectorAll("[data-enter-landscape]").forEach(el => {
+        el.onclick = () => {
+          state.isLandscape = true;
+          state.landscapeHudVisible = true;
+          if (!state.fullPlayerVideoId) {
+            const targetId = state.selectedVideoId || state.heroVideoId || "vid-2";
+            const v = getVideo(targetId);
+            state.fullPlayerVideoId = targetId;
+            state.fullPlayerPlaying = true;
+            state.fullPlayerTime = v && v.progressSec > 0 ? v.progressSec : 0;
+          }
+          renderDevice();
+          updateTelemetry("Tapped Full-Screen button → entered Landscape Cinema Mode");
+        };
+      });
+      root.querySelectorAll("[data-exit-landscape]").forEach(el => {
+        el.onclick = () => {
+          state.isLandscape = false;
+          renderDevice();
+          updateTelemetry("Exited Landscape Full-Screen → returned to previous posture");
+        };
+      });
+
+      const byId = (id) => document.getElementById(id);
+
+      // Player Deck & Landscape HUD controls
+      if (byId("deck-back-btn")) byId("deck-back-btn").onclick = closeFullPlayer;
+      if (byId("landscape-exit-btn")) {
+        byId("landscape-exit-btn").onclick = () => {
+          state.isLandscape = false;
+          renderDevice();
+          updateTelemetry("Rotated back to Portrait — AVPlayer continuity preserved");
+        };
+      }
+      if (byId("landscape-tap-area")) {
+        byId("landscape-tap-area").onclick = () => {
+          state.landscapeHudVisible = !state.landscapeHudVisible;
+          renderDevice();
+        };
+      }
+      if (byId("deck-playpause-btn")) {
+        byId("deck-playpause-btn").onclick = () => {
+          state.fullPlayerPlaying = !state.fullPlayerPlaying;
+          renderDevice();
+          updateTelemetry(state.fullPlayerPlaying ? "Playback resumed (Haptic .medium)" : "Playback paused (Haptic .medium)");
+        };
+      }
+      if (byId("deck-rew10-btn")) {
+        byId("deck-rew10-btn").onclick = () => {
+          state.fullPlayerTime = Math.max(0, state.fullPlayerTime - 10);
+          triggerSkipToast("↺ -10s");
+          updateTelemetry(`Rewound 10s → ${fmtDuration(state.fullPlayerTime)} (Haptic .light)`);
+        };
+      }
+      if (byId("deck-fwd10-btn")) {
+        byId("deck-fwd10-btn").onclick = () => {
+          const v = getVideo(state.fullPlayerVideoId);
+          state.fullPlayerTime = Math.min(v.durationSec - 1, state.fullPlayerTime + 10);
+          triggerSkipToast("+10s ↻");
+          updateTelemetry(`Forwarded 10s → ${fmtDuration(state.fullPlayerTime)} (Haptic .light)`);
+        };
+      }
+      if (byId("deck-prev-btn")) {
+        byId("deck-prev-btn").onclick = () => {
+          const prev = getAdjacentVideo(state.fullPlayerVideoId, -1);
+          openFullPlayer(prev.id);
+        };
+      }
+      if (byId("deck-next-btn")) {
+        byId("deck-next-btn").onclick = () => {
+          const next = getAdjacentVideo(state.fullPlayerVideoId, 1);
+          openFullPlayer(next.id);
+        };
+      }
+      if (byId("deck-speed-btn")) {
+        byId("deck-speed-btn").onclick = () => {
+          const speeds = [0.5, 1, 1.5, 2];
+          state.fullPlayerSpeed = speeds[(speeds.indexOf(state.fullPlayerSpeed) + 1) % speeds.length];
+          renderDevice();
+          updateTelemetry(`Playback speed → ${state.fullPlayerSpeed}x`);
+        };
+      }
+      if (byId("deck-mute-btn")) {
+        byId("deck-mute-btn").onclick = () => {
+          state.fullPlayerMuted = !state.fullPlayerMuted;
+          renderDevice();
+          updateTelemetry(state.fullPlayerMuted ? "Player muted" : `Volume restored (${state.fullPlayerVolume}%)`);
+        };
+      }
+      if (byId("deck-volume")) {
+        byId("deck-volume").oninput = (e) => {
+          state.fullPlayerVolume = Number(e.target.value);
+          state.fullPlayerMuted = state.fullPlayerVolume === 0;
+          updateTelemetry(`Volume adjusted → ${state.fullPlayerVolume}%`);
+        };
+      }
+      if (byId("deck-scrubber")) {
+        byId("deck-scrubber").oninput = (e) => {
+          state.fullPlayerTime = Number(e.target.value);
+          const v = getVideo(state.fullPlayerVideoId);
+          if (byId("deck-time-now")) byId("deck-time-now").textContent = fmtDuration(state.fullPlayerTime);
+          if (byId("deck-time-rem")) byId("deck-time-rem").textContent = `-${fmtDuration(Math.max(0, v.durationSec - state.fullPlayerTime))}`;
+        };
+      }
+
+      // Preview Sheet controls
+      if (byId("close-sheet-btn")) {
+        byId("close-sheet-btn").onclick = () => {
+          state.selectedVideoId = null;
+          renderDevice();
+          updateTelemetry("Closed preview sheet → returned to Home feed");
+        };
+      }
+      if (byId("sheet-play-full-btn")) {
+        byId("sheet-play-full-btn").onclick = () => openFullPlayer(state.selectedVideoId);
+      }
+      if (byId("preview-mute-btn")) {
+        byId("preview-mute-btn").onclick = () => {
+          state.previewMuted = !state.previewMuted;
+          renderDevice();
+        };
+      }
+      if (byId("preview-replay-btn")) {
+        byId("preview-replay-btn").onclick = () => {
+          state.previewTime = 0;
+          updateTelemetry("Replayed trailer from 0:00");
+        };
+      }
+      if (byId("sheet-mylist-btn")) {
+        byId("sheet-mylist-btn").onclick = () => {
+          const v = getVideo(state.selectedVideoId);
+          v.inMyList = !v.inMyList;
+          renderDevice();
+          updateTelemetry(v.inMyList ? `Saved "${v.title}" to My List` : `Removed "${v.title}" from My List`);
+        };
+      }
+      if (byId("start-rename-btn")) {
+        byId("start-rename-btn").onclick = () => {
+          state.editingTitle = true;
+          renderDevice();
+          const inp = byId("rename-input");
+          if (inp) { inp.focus(); inp.select(); }
+        };
+      }
+      if (byId("save-rename-btn")) {
+        byId("save-rename-btn").onclick = () => {
+          const v = getVideo(state.selectedVideoId);
+          const val = byId("rename-input").value.trim();
+          if (val) v.title = val;
+          state.editingTitle = false;
+          renderDevice();
+          updateTelemetry(`Saved custom title "${v.title}" locally in SwiftData`);
+        };
+      }
+
+      // Home Hero controls
+      if (byId("hero-mute-btn")) {
+        byId("hero-mute-btn").onclick = () => {
+          state.heroMuted = !state.heroMuted;
+          renderDevice();
+        };
+      }
+      if (byId("hero-shuffle-btn")) {
+        byId("hero-shuffle-btn").onclick = () => {
+          const idx = VIDEOS.findIndex(v => v.id === state.heroVideoId);
+          state.heroVideoId = VIDEOS[(idx + 1) % VIDEOS.length].id;
+          state.animFrameTime = 0;
+          renderDevice();
+        };
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // Outer Posture & Inspector Controls
+    // ------------------------------------------------------------------
+    function setPosture(newPosture, explicitAngle) {
+      state.isLandscape = false;
+      state.posture = newPosture;
+      if (explicitAngle !== undefined) {
+        state.hingeAngle = explicitAngle;
+      } else {
+        state.hingeAngle = newPosture === "folded" ? 0 : newPosture === "tabletop" ? 110 : 180;
+      }
+      renderDevice();
+      updateTelemetry(`Posture switched → .${newPosture} (${state.hingeAngle}°) — AVPlayer continuity preserved!`);
+    }
+
+    document.querySelectorAll(".posture-btn").forEach(btn => {
+      btn.onclick = () => setPosture(btn.dataset.posture);
+    });
+
+    document.getElementById("hinge-slider").oninput = (e) => {
+      const deg = Number(e.target.value);
+      state.isLandscape = false;
+      state.hingeAngle = deg;
+      document.getElementById("hinge-angle-readout").textContent = `${deg}°`;
+      const derived = deg < 65 ? "folded" : deg <= 145 ? "tabletop" : "unfolded";
+      if (derived !== state.posture) {
+        setPosture(derived, deg);
+      } else {
+        const hingeText = document.querySelector(".duo-hinge span:last-child");
+        if (hingeText) hingeText.textContent = `${deg}° TABLETOP • 12pt SAFE ZONE`;
+        updateTelemetry();
+      }
+    };
+
+    document.getElementById("jump-home").onclick = () => {
+      state.isLandscape = false;
+      state.fullPlayerVideoId = null;
+      state.selectedVideoId = null;
+      renderDevice();
+      updateTelemetry("Switched to Home Feed");
+    };
+    document.getElementById("jump-preview").onclick = () => {
+      state.isLandscape = false;
+      openPreview(state.fullPlayerVideoId || state.selectedVideoId || "vid-1");
+    };
+    document.getElementById("jump-player").onclick = () => {
+      openFullPlayer(state.selectedVideoId || state.fullPlayerVideoId || "vid-2");
+    };
+    document.getElementById("rotate-landscape-btn").onclick = () => {
+      state.isLandscape = !state.isLandscape;
+      state.landscapeHudVisible = true;
+      if (state.isLandscape && !state.fullPlayerVideoId) {
+        const targetId = state.selectedVideoId || state.heroVideoId || "vid-2";
+        const v = getVideo(targetId);
+        state.fullPlayerVideoId = targetId;
+        state.fullPlayerPlaying = true;
+        state.fullPlayerTime = v && v.progressSec > 0 ? v.progressSec : 0;
+      }
+      renderDevice();
+      updateTelemetry(state.isLandscape
+        ? "Screen rotated → Auto Full-Screen Landscape Cinema Mode!"
+        : "Rotated back to Portrait — AVPlayer continuity preserved");
+    };
+
+    document.getElementById("stack-location").onclick = () => {
+      state.isLandscape = false;
+      state.stackBy = "location";
+      state.fullPlayerVideoId = null;
+      state.selectedVideoId = null;
+      renderDevice();
+      updateTelemetry("ShelfCurator → stacked by GPS Location (Shot in Japan, California Coast…)");
+    };
+    document.getElementById("stack-date").onclick = () => {
+      state.isLandscape = false;
+      state.stackBy = "date";
+      state.fullPlayerVideoId = null;
+      state.selectedVideoId = null;
+      renderDevice();
+      updateTelemetry("ShelfCurator → stacked by Date (December 2026, November 2026…)");
+    };
+
+    document.getElementById("mode-first8").onclick = () => {
+      state.trailerMode = "first8";
+      state.previewTime = 0;
+      renderDevice();
+      updateTelemetry("Trailer mode → First 8 Seconds loop");
+    };
+    document.getElementById("mode-montage").onclick = () => {
+      state.trailerMode = "montage";
+      state.previewTime = 0;
+      renderDevice();
+      updateTelemetry("Trailer mode → Smart 3-Moment Highlight Cut");
+    };
+    document.getElementById("card-poster").onclick = () => {
+      state.cardStyle = "poster";
+      renderDevice();
+    };
+    document.getElementById("card-wide").onclick = () => {
+      state.cardStyle = "wide";
+      renderDevice();
+    };
+    document.getElementById("toggle-hero-autoplay").onchange = (e) => {
+      state.heroAutoplay = e.target.checked;
+      renderDevice();
+    };
+    document.getElementById("toggle-icloud").onchange = (e) => {
+      state.simulateICloud = e.target.checked;
+      renderDevice();
+    };
+
+    // ------------------------------------------------------------------
+    // 60fps Single-Decoder Animation Loop
+    // ------------------------------------------------------------------
+    let lastTs = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+
+      const canvas = document.getElementById("active-video-canvas");
+      if (canvas) {
+        if (state.fullPlayerVideoId) {
+          const v = getVideo(state.fullPlayerVideoId);
+          if (state.fullPlayerPlaying) {
+            state.fullPlayerTime += dt * state.fullPlayerSpeed;
+            if (state.fullPlayerTime >= v.durationSec) state.fullPlayerTime = 0;
+            const scrub = document.getElementById("deck-scrubber");
+            const nowEl = document.getElementById("deck-time-now");
+            const remEl = document.getElementById("deck-time-rem");
+            const hair = document.getElementById("top-hairline-progress");
+            if (scrub) scrub.value = Math.floor(state.fullPlayerTime);
+            if (nowEl) nowEl.textContent = fmtDuration(state.fullPlayerTime);
+            if (remEl) remEl.textContent = `-${fmtDuration(Math.max(0, v.durationSec - state.fullPlayerTime))}`;
+            if (hair) hair.style.width = `${(state.fullPlayerTime / v.durationSec) * 100}%`;
+          }
+          drawScene(canvas.getContext("2d"), canvas.width, canvas.height, v.theme, state.fullPlayerTime, false);
+        } else if (state.selectedVideoId) {
+          const v = getVideo(state.selectedVideoId);
+          if (!state.previewBuffering) {
+            state.previewTime = (state.previewTime + dt) % PREVIEW_DURATION;
+          }
+          let renderT = state.previewTime;
+          let clipIdx = 0;
+          if (state.trailerMode === "montage") {
+            clipIdx = Math.min(2, Math.floor(state.previewTime / (PREVIEW_DURATION / 3)));
+            const localSeg = state.previewTime % (PREVIEW_DURATION / 3);
+            renderT = (v.highlights[clipIdx] || 0) + localSeg * 2.2;
+          }
+          drawScene(canvas.getContext("2d"), canvas.width, canvas.height, v.theme, renderT, state.previewBuffering);
+
+          const bar = document.getElementById("preview-progress-bar");
+          const clk = document.getElementById("preview-clock");
+          const tag = document.getElementById("preview-mode-tag");
+          if (bar) bar.style.width = `${(state.previewTime / PREVIEW_DURATION) * 100}%`;
+          if (clk) clk.textContent = `${fmtDuration(state.previewTime)} / 0:08`;
+          if (tag) tag.textContent = state.trailerMode === "first8" ? "TRAILER • FIRST 8s" : `SMART CUT • CLIP ${clipIdx + 1}/3`;
+        } else {
+          const hero = getVideo(state.heroVideoId);
+          if (state.heroAutoplay) {
+            state.animFrameTime = (state.animFrameTime + dt) % PREVIEW_DURATION;
+          }
+          drawScene(canvas.getContext("2d"), canvas.width, canvas.height, hero.theme, state.animFrameTime, !state.heroAutoplay);
+          const bar = document.getElementById("hero-progress-bar");
+          if (bar) bar.style.width = state.heroAutoplay ? `${(state.animFrameTime / PREVIEW_DURATION) * 100}%` : "0%";
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    // Boot directly into iPhone Duo Half-Open Tabletop Mode!
+    renderDevice();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
