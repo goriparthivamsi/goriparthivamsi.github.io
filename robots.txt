@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://goriparthivamsi.github.io/sitemap.xml
+Sitemap: https://vamsi.onemyra.com/sitemap.xml
