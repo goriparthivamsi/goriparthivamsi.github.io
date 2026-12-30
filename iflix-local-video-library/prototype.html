@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>iFlix Local Video Library — iPhone & iPhone Duo Interactive Prototype</title>
+  <title>iReel Local Video Library — iPhone & iPhone Duo Interactive Prototype</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -16,23 +16,100 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255,255,255,0.08);
     }
 
-    /* 3D Perspective for iPhone Duo Half-Open Tabletop Posture */
-    .duo-stage {
-      perspective: 1100px;
+    /* Sticky scroll unfold-duo showcase */
+    .proto-duo-track {
+      position: relative;
+      height: 420vh;
+      background:
+        radial-gradient(960px 520px at 56% 46%, rgba(229, 9, 20, 0.11) 0%, rgba(229, 9, 20, 0.02) 44%, transparent 72%),
+        #000000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .duo-top-pane {
-      transform-origin: bottom center;
-      transform: rotateX(-6deg);
-      box-shadow: 0 -8px 30px rgba(0,0,0,0.45);
+    .proto-duo-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 24px;
     }
-    .duo-bottom-pane {
-      transform-origin: top center;
-      transform: rotateX(12deg);
-      box-shadow: 0 24px 44px rgba(0,0,0,0.55);
+    .proto-duo-inner {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      height: 100%;
+      display: grid;
+      place-items: center;
     }
-    .duo-hinge {
-      background: linear-gradient(180deg, #1b1b20 0%, #3a3a44 45%, #111115 55%, #2a2a33 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.7);
+    #proto-duo-phone {
+      width: min(1040px, 90vw);
+      height: min(680px, 74vh);
+      --unfold-shadow: 0.42;
+    }
+    .proto-duo-fallback {
+      display: none;
+      width: min(920px, 92vw);
+      height: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .proto-duo-copy {
+      position: absolute;
+      left: 0;
+      bottom: 5vh;
+      max-width: 390px;
+      pointer-events: none;
+    }
+    .proto-duo-kicker {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 11.5px;
+      color: #e50914;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    .proto-duo-title {
+      font-size: clamp(26px, 3.4vw, 42px);
+      line-height: 1.06;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+    .proto-duo-blurb {
+      margin: 0;
+      color: #a3a3a3;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .proto-duo-dots {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .proto-duo-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: height 0.25s ease, background 0.25s ease;
+    }
+    .proto-duo-dots span.on {
+      background: #ffffff;
+      height: 22px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .proto-duo-track { height: auto; }
+      .proto-duo-stage { position: relative; height: auto; padding: 56px 24px; }
+      .proto-duo-inner { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+      #proto-duo-phone, .proto-duo-dots { display: none !important; }
+      .proto-duo-fallback { display: block !important; }
+      .proto-duo-copy { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     }
 
     @keyframes sheetUp {
@@ -55,15 +132,56 @@
     }
     .skip-toast { animation: skipPop 0.75s ease-out forwards; }
   </style>
+  <script type="module" src="assets/duo/unfold.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <section class="proto-duo-track" id="proto-duo-track" aria-label="iPhone Duo posture scroll showcase">
+    <div class="proto-duo-stage">
+      <div class="proto-duo-inner">
+        <unfold-device
+          id="proto-duo-phone"
+          inner="assets/duo/duo-screens/inner-home.png"
+          inner-portrait="assets/duo/duo-screens/inner-home.png"
+          cover="assets/duo/duo-screens/cover.jpg"
+          posture="closed"
+          finish="night-sky"
+          label="iPhone Duo showing iReel">
+        </unfold-device>
+        <img
+          src="assets/duo/06-seated.png"
+          alt="iPhone Duo in Seated posture showing iReel video above the crease and controls below"
+          class="proto-duo-fallback"
+          width="1440"
+          height="900" />
+        <div class="proto-duo-copy">
+          <p class="proto-duo-kicker" id="proto-duo-kicker">Closed</p>
+          <h2 class="proto-duo-title" id="proto-duo-title">Your camera roll, on the cover.</h2>
+          <p class="proto-duo-blurb" id="proto-duo-blurb">iReel opens on the outside screen, the way the phone sits in your hand.</p>
+        </div>
+        <div class="proto-duo-dots" aria-hidden="true">
+          <span class="on"></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <style>
+        #proto-duo-phone, .proto-duo-dots { display: none !important; }
+        .proto-duo-fallback { display: block !important; }
+        .proto-duo-track { height: auto !important; }
+        .proto-duo-stage { position: relative !important; height: auto !important; padding: 56px 24px !important; }
+        .proto-duo-inner { display: flex !important; flex-direction: column; align-items: center; gap: 24px; }
+        .proto-duo-copy { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      </style>
+    </noscript>
+  </section>
+
   <div class="max-w-6xl mx-auto px-4 py-6 lg:py-8">
     <!-- Top Header -->
     <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-[var(--border)]">
       <div>
         <div class="flex items-center gap-2.5">
           <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#e50914] text-white font-black text-sm tracking-tighter">C</span>
-          <h1 class="text-xl font-bold tracking-tight">iFlix Local Video Library — iPhone &amp; iPhone Duo Prototype</h1>
+          <h1 class="text-xl font-bold tracking-tight">iReel Local Video Library — iPhone &amp; iPhone Duo Prototype</h1>
         </div>
         <p class="text-sm text-[var(--muted-foreground)] mt-1">
           Switch between <strong>Half-Open Tabletop (110°)</strong>, <strong>Unfolded (180°)</strong>, and <strong>Standard Folded</strong> postures live without interrupting video playback.
@@ -1187,7 +1305,7 @@
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/45"></div>
             <div class="absolute top-3 inset-x-4 flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <span class="text-[#e50914] font-black text-sm tracking-tighter">iFLIX</span>
+                <span class="text-[#e50914] font-black text-sm tracking-tighter">iREEL</span>
                 <span class="px-1.5 py-0.5 rounded bg-white/15 text-[9px] font-semibold text-white">DUO TABLETOP</span>
               </div>
               <div class="flex items-center gap-1.5">
@@ -1242,25 +1360,16 @@
       }
 
       return `
-        <div class="duo-stage w-full max-w-[520px] flex flex-col items-center">
-          <!-- Top Screen Shell (Angled Display) -->
-          <div class="duo-top-pane w-full rounded-t-[26px] rounded-b-[8px] p-[9px] pb-[6px] bg-neutral-900 border-[2px] border-neutral-700/80">
-            <div class="w-full h-[270px] rounded-t-[18px] rounded-b-[4px] overflow-hidden bg-black">
-              ${topHtml}
-            </div>
+        <div class="w-full max-w-[520px] rounded-[24px] p-2.5 bg-neutral-950 border border-neutral-800 shadow-2xl flex flex-col gap-2">
+          <div class="w-full h-[270px] rounded-[16px] overflow-hidden bg-black">
+            ${topHtml}
           </div>
-
-          <!-- Physical Metallic Hinge Crease -->
-          <div class="duo-hinge w-[96%] h-[18px] rounded-sm flex items-center justify-between px-4 text-[9px] font-mono text-neutral-300/80 tracking-wider select-none z-10">
-            <span>iPHONE DUO HINGE</span>
-            <span>${state.hingeAngle}° TABLETOP • 12pt SAFE ZONE</span>
+          <div class="w-full h-[22px] rounded-md bg-neutral-900 border border-neutral-800 flex items-center justify-between px-3 text-[10px] font-mono text-neutral-400 tracking-wider select-none">
+            <span>SEATED CREASE</span>
+            <span class="proto-hinge-readout">${state.hingeAngle}° SEATED • 12pt SAFE ZONE</span>
           </div>
-
-          <!-- Bottom Screen Shell (Flat Tabletop Deck) -->
-          <div class="duo-bottom-pane w-full rounded-t-[8px] rounded-b-[28px] p-[9px] pt-[6px] bg-neutral-900 border-[2px] border-neutral-700/80">
-            <div class="w-full h-[296px] rounded-t-[4px] rounded-b-[20px] overflow-hidden bg-[#111115]">
-              ${bottomHtml}
-            </div>
+          <div class="w-full h-[296px] rounded-[16px] overflow-hidden bg-[#111115]">
+            ${bottomHtml}
           </div>
         </div>
       `;
@@ -1372,7 +1481,7 @@
               <canvas id="active-video-canvas" class="w-full h-full block" width="540" height="280"></canvas>
               <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0e] via-black/20 to-black/60"></div>
               <div class="absolute top-4 inset-x-5 flex items-center justify-between">
-                <span class="text-[#e50914] font-black text-lg tracking-tighter">iFLIX <span class="text-[10px] text-white/60 font-semibold ml-1">DUO 180°</span></span>
+                <span class="text-[#e50914] font-black text-lg tracking-tighter">iREEL <span class="text-[10px] text-white/60 font-semibold ml-1">DUO 180°</span></span>
                 <div class="flex items-center gap-2">
                   ${renderStackTogglePill()}
                   <button id="hero-mute-btn" class="px-2.5 py-1 rounded-full bg-black/60 border border-white/20 text-[11px] text-white cursor-pointer">${state.heroMuted ? "🔇 Muted" : "🔊 Sound"}</button>
@@ -1524,7 +1633,7 @@
                 }
                 <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-[#0b0b0e]"></div>
                 <div class="absolute top-11 inset-x-4 flex items-center justify-between">
-                  <span class="text-[#e50914] font-black text-base tracking-tighter">iFLIX</span>
+                  <span class="text-[#e50914] font-black text-base tracking-tighter">iREEL</span>
                   <div class="flex items-center gap-1.5">
                     ${renderStackTogglePill()}
                     <button id="hero-mute-btn" class="w-7 h-7 rounded-full bg-black/55 border border-white/20 text-xs text-white cursor-pointer">${state.heroMuted ? "🔇" : "🔊"}</button>
@@ -1947,7 +2056,7 @@
       if (derived !== state.posture) {
         setPosture(derived, deg);
       } else {
-        const hingeText = document.querySelector(".duo-hinge span:last-child");
+        const hingeText = document.querySelector(".proto-hinge-readout");
         if (hingeText) hingeText.textContent = `${deg}° TABLETOP • 12pt SAFE ZONE`;
         updateTelemetry();
       }
@@ -2091,6 +2200,105 @@
     // Boot directly into iPhone Duo Half-Open Tabletop Mode!
     renderDevice();
     requestAnimationFrame(tick);
+  </script>
+  <script type="module">
+    import { POSTURES } from "./assets/duo/unfold.js";
+    POSTURES.seated = { fold: 100, roll: -90, anchor: 0.5, lean: 50, yaw: 336, pitch: 16, glow: 1 };
+
+    const phone = document.getElementById("proto-duo-phone");
+    const track = document.getElementById("proto-duo-track");
+    const kicker = document.getElementById("proto-duo-kicker");
+    const title = document.getElementById("proto-duo-title");
+    const blurb = document.getElementById("proto-duo-blurb");
+    const dots = [...document.querySelectorAll(".proto-duo-dots span")];
+
+    const captions = [
+      ["Closed", "Your camera roll, on the cover.", "iReel opens on the outside screen, the way the phone sits in your hand."],
+      ["Turn", "Turn it over.", "The hinge comes around, and the cover gives way to the inside display."],
+      ["Open", "Open it like a book.", "Both halves open toward you. The library fills the inner screen."],
+      ["Seated", "Set it down half open.", "Video fills the half above the crease. Controls sit on the half below."],
+    ];
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const ease = (t) => t * t * (3 - 2 * t);
+
+    const keys = [
+      { t: 0.00, fold: 0,   yaw: -24,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
+      { t: 0.14, fold: 0,   yaw: -24,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
+      { t: 0.30, fold: 0,   yaw: 156,  pitch: 12, roll: 0,   anchor: 0.5, lean: 90 },
+      { t: 0.42, fold: 0,   yaw: 344,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
+      { t: 0.50, fold: 6,   yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 40 },
+      { t: 0.64, fold: 140, yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 0 },
+      { t: 0.74, fold: 140, yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 0 },
+      { t: 1.00, fold: 100, yaw: 336,  pitch: 16, roll: -90, anchor: 0.5, lean: 50 },
+    ];
+
+    function sample(p) {
+      let i = 0;
+      while (i < keys.length - 2 && p > keys[i + 1].t) i++;
+      const a = keys[i], b = keys[i + 1];
+      const u = ease(clamp((p - a.t) / (b.t - a.t || 1), 0, 1));
+      const out = {};
+      for (const k of ["fold", "yaw", "pitch", "roll", "anchor", "lean"]) out[k] = lerp(a[k], b[k], u);
+      return out;
+    }
+
+    function stageIndex(p) {
+      if (p < 0.24) return 0;
+      if (p < 0.46) return 1;
+      if (p < 0.74) return 2;
+      return 3;
+    }
+
+    const HOME_SRC = "assets/duo/duo-screens/inner-home.png";
+    const SEATED_SRC = "assets/duo/duo-screens/inner-seated.png";
+    let portraitSrc = HOME_SRC;
+
+    function apply(p) {
+      const c = clamp(p, 0, 1);
+      const want = c > 0.80 ? SEATED_SRC : HOME_SRC;
+      if (want !== portraitSrc) {
+        portraitSrc = want;
+        phone.setAttribute("inner-portrait", want);
+      }
+      const s = sample(c);
+      phone.stop();
+      phone.animateTo(
+        { fold: s.fold, yaw: s.yaw, pitch: s.pitch, roll: s.roll, anchor: s.anchor, lean: s.lean },
+        { duration: 0, force: true }
+      );
+      const i = stageIndex(c);
+      kicker.textContent = captions[i][0];
+      title.textContent = captions[i][1];
+      blurb.textContent = captions[i][2];
+      dots.forEach((d, n) => d.classList.toggle("on", n === i));
+    }
+
+    function progress() {
+      const rect = track.getBoundingClientRect();
+      const max = track.offsetHeight - window.innerHeight;
+      if (max <= 0) return 1;
+      return clamp(-rect.top / max, 0, 1);
+    }
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function frame() {
+      if (reduced.matches) {
+        kicker.textContent = captions[3][0];
+        title.textContent = captions[3][1];
+        blurb.textContent = captions[3][2];
+        return;
+      }
+      apply(progress());
+    }
+
+    window.addEventListener("scroll", frame, { passive: true });
+    window.addEventListener("resize", frame);
+    customElements.whenDefined("unfold-device").then(() => {
+      window.__duo = { phone, apply, progress, keys };
+      frame();
+    });
   </script>
 </body>
 </html>
