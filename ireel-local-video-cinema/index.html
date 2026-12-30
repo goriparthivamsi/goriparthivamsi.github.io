@@ -41,7 +41,7 @@
       --container: 1180px;
     }
 
-    html { scroll-behavior: smooth; overflow-x: clip; }
+    html { overflow-x: clip; }
 
     body {
       background: #000000;
@@ -445,7 +445,7 @@
        ====================================================== */
     .duo-scroll-section {
       position: relative;
-      height: 460vh;
+      height: 340vh;
       border-top: 1px solid var(--border-soft);
       background:
         radial-gradient(960px 560px at 56% 46%, rgba(229, 9, 20, 0.11) 0%, rgba(229, 9, 20, 0.025) 42%, transparent 72%),
@@ -1244,7 +1244,7 @@
         <a href="./privacy/" class="nav-link appear appear--soft" style="--d:0.38s">Privacy</a>
       </nav>
 
-      <a href="https://github.com/goriparthivamsi/iflix-local-video-library" class="btn btn-solid header-cta appear appear--scale" style="--d:0.28s">
+      <a href="https://github.com/goriparthivamsi/ireel-local-video-cinema" class="btn btn-solid header-cta appear appear--scale" style="--d:0.28s">
         View on GitHub
       </a>
 
@@ -1314,8 +1314,9 @@
       <div class="duo-stage-wrap">
         <unfold-device
           id="duo-phone"
-          inner="assets/duo/duo-screens/inner-home.png"
-          inner-portrait="assets/duo/duo-screens/inner-home.png"
+          inner="assets/duo/duo-screens/inner-home.webp"
+          inner-portrait="assets/duo/duo-screens/inner-home.webp"
+          inner-portrait-alt="assets/duo/duo-screens/inner-seated.webp"
           cover="assets/duo/duo-screens/cover.jpg"
           posture="closed"
           finish="night-sky"
@@ -1393,8 +1394,8 @@
             <div class="frame-duo-wrap">
               <unfold-device
                 id="duo-card-device"
-                inner="assets/duo/duo-screens/inner-seated.png"
-                inner-portrait="assets/duo/duo-screens/inner-seated.png"
+                inner="assets/duo/duo-screens/inner-seated.webp"
+                inner-portrait="assets/duo/duo-screens/inner-seated.webp"
                 cover="assets/duo/duo-screens/cover.jpg"
                 posture="seated"
                 finish="night-sky"
@@ -1647,7 +1648,7 @@
         <a href="./">Product</a>
         <a href="./support/">Support</a>
         <a href="./privacy/">Privacy Policy</a>
-        <a href="https://github.com/goriparthivamsi/iflix-local-video-library">GitHub</a>
+        <a href="https://github.com/goriparthivamsi/ireel-local-video-cinema">GitHub</a>
       </nav>
     </div>
   </footer>
@@ -1724,41 +1725,49 @@
 
     const lerp = (a, b, t) => a + (b - a) * t;
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-    const ease = (t) => t * t * (3 - 2 * t);
+    const smoothstep = (t) => t * t * (3 - 2 * t);
 
+    // Preload and decode both inner screens upfront to eliminate any mid-scroll decode hitch
+    const HOME_SRC = "assets/duo/duo-screens/inner-home.webp";
+    const SEATED_SRC = "assets/duo/duo-screens/inner-seated.webp";
+    for (const src of [HOME_SRC, SEATED_SRC]) {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+      if (img.decode) img.decode().catch(() => {});
+    }
+
+    // Shortened holds (0.06 each) and one continuous spin (dropped the 0.30 stop)
     const keys = [
       { t: 0.00, fold: 0,   yaw: -24,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
-      { t: 0.14, fold: 0,   yaw: -24,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
-      { t: 0.30, fold: 0,   yaw: 156,  pitch: 12, roll: 0,   anchor: 0.5, lean: 90 },
-      { t: 0.42, fold: 0,   yaw: 344,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
-      { t: 0.50, fold: 6,   yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 40 },
-      { t: 0.64, fold: 140, yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 0 },
+      { t: 0.06, fold: 0,   yaw: -24,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
+      { t: 0.38, fold: 0,   yaw: 344,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
+      { t: 0.48, fold: 6,   yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 40 },
+      { t: 0.68, fold: 140, yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 0 },
       { t: 0.74, fold: 140, yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 0 },
       { t: 1.00, fold: 100, yaw: 336,  pitch: 16, roll: -90, anchor: 0.5, lean: 50 },
     ];
 
     function sample(p) {
+      // Single subtle global ease over 0-1 + linear interpolation between keys (no per-segment velocity zeroing)
+      const gp = lerp(p, smoothstep(p), 0.3);
       let i = 0;
-      while (i < keys.length - 2 && p > keys[i + 1].t) i++;
+      while (i < keys.length - 2 && gp > keys[i + 1].t) i++;
       const a = keys[i], b = keys[i + 1];
-      const u = ease(clamp((p - a.t) / (b.t - a.t || 1), 0, 1));
+      const u = clamp((gp - a.t) / (b.t - a.t || 1), 0, 1);
       const out = {};
       for (const k of ["fold", "yaw", "pitch", "roll", "anchor", "lean"]) out[k] = lerp(a[k], b[k], u);
       return out;
     }
 
     function stageIndex(p) {
-      if (p < 0.24) return 0;
-      if (p < 0.46) return 1;
+      if (p < 0.18) return 0;
+      if (p < 0.44) return 1;
       if (p < 0.74) return 2;
       return 3;
     }
 
-    const HOME_SRC = "assets/duo/duo-screens/inner-home.png";
-    const SEATED_SRC = "assets/duo/duo-screens/inner-seated.png";
-    let portraitSrc = HOME_SRC;
     let lastStage = -1;
-
     function setCaption(i) {
       if (i === lastStage) return;
       lastStage = i;
@@ -1771,17 +1780,16 @@
 
     function apply(p) {
       const clamped = clamp(p, 0, 1);
-      const want = clamped > 0.80 ? SEATED_SRC : HOME_SRC;
-      if (want !== portraitSrc) {
-        portraitSrc = want;
-        phone.setAttribute("inner-portrait", want);
-      }
       const s = sample(clamped);
-      phone.stop();
-      phone.animateTo(
-        { fold: s.fold, yaw: s.yaw, pitch: s.pitch, roll: s.roll, anchor: s.anchor, lean: s.lean },
-        { duration: 0, force: true }
-      );
+      const state = { fold: s.fold, yaw: s.yaw, pitch: s.pitch, roll: s.roll, anchor: s.anchor, lean: s.lean };
+      if (typeof phone._set === "function") {
+        phone._set(state, true);
+      } else {
+        phone.animateTo(state, { duration: 0, force: true });
+      }
+      if (typeof phone.setPortraitMix === "function") {
+        phone.setPortraitMix(clamp((clamped - 0.75) / 0.13, 0, 1));
+      }
       setCaption(stageIndex(clamped));
     }
 
@@ -1793,16 +1801,43 @@
     }
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let targetP = 0;
+    let currentP = 0;
+    let rafId = 0;
+    let lastTime = 0;
+    let ready = false;
 
-    function frame() {
+    function tick(now) {
+      rafId = 0;
+      if (!ready || reduced.matches) return;
+      const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+      lastTime = now;
+      const diff = targetP - currentP;
+      if (Math.abs(diff) < 0.0005) {
+        currentP = targetP;
+        apply(currentP);
+        lastTime = 0;
+        return;
+      }
+      currentP += diff * (1 - Math.exp(-dt / 0.12));
+      apply(currentP);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function kick() {
       if (reduced.matches) {
         setCaption(3);
         return;
       }
-      apply(progress());
+      targetP = progress();
+      if (!ready) return;
+      if (!rafId) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
     }
 
-    const stepTargets = [0.06, 0.30, 0.66, 1.0];
+    const stepTargets = [0.03, 0.28, 0.70, 1.0];
     dots.forEach((btn, idx) => {
       btn.addEventListener("click", () => {
         const max = track.offsetHeight - window.innerHeight;
@@ -1812,20 +1847,33 @@
       });
     });
 
-    window.addEventListener("scroll", frame, { passive: true });
-    window.addEventListener("resize", frame);
-    if (reduced.addEventListener) reduced.addEventListener("change", frame);
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
+    if (reduced.addEventListener) reduced.addEventListener("change", kick);
 
     customElements.whenDefined("unfold-device").then(() => {
+      ready = true;
       if (cardPhone) {
-        cardPhone.stop();
-        cardPhone.animateTo(
-          { fold: 100, yaw: 336, pitch: 16, roll: -90, anchor: 0.5, lean: 50 },
-          { duration: 0, force: true }
-        );
+        const seated = { fold: 100, yaw: 336, pitch: 16, roll: -90, anchor: 0.5, lean: 50 };
+        if (typeof cardPhone._set === "function") cardPhone._set(seated, true);
+        else cardPhone.animateTo(seated, { duration: 0, force: true });
       }
-      window.__duo = { phone, cardPhone, apply, progress, keys };
-      frame();
+      targetP = progress();
+      currentP = targetP;
+      if (reduced.matches) {
+        setCaption(3);
+      } else {
+        apply(currentP);
+      }
+      window.__duo = {
+        phone,
+        cardPhone,
+        apply,
+        progress,
+        keys,
+        getCurrentP: () => currentP,
+        getTargetP: () => targetP,
+      };
     });
   </script>
 </body>

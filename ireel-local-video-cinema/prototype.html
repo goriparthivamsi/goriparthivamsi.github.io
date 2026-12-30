@@ -19,7 +19,7 @@
     /* Sticky scroll unfold-duo showcase */
     .proto-duo-track {
       position: relative;
-      height: 420vh;
+      height: 340vh;
       background:
         radial-gradient(960px 520px at 56% 46%, rgba(229, 9, 20, 0.11) 0%, rgba(229, 9, 20, 0.02) 44%, transparent 72%),
         #000000;
@@ -140,8 +140,9 @@
       <div class="proto-duo-inner">
         <unfold-device
           id="proto-duo-phone"
-          inner="assets/duo/duo-screens/inner-home.png"
-          inner-portrait="assets/duo/duo-screens/inner-home.png"
+          inner="assets/duo/duo-screens/inner-home.webp"
+          inner-portrait="assets/duo/duo-screens/inner-home.webp"
+          inner-portrait-alt="assets/duo/duo-screens/inner-seated.webp"
           cover="assets/duo/duo-screens/cover.jpg"
           posture="closed"
           finish="night-sky"
@@ -2221,58 +2222,68 @@
 
     const lerp = (a, b, t) => a + (b - a) * t;
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-    const ease = (t) => t * t * (3 - 2 * t);
+    const smoothstep = (t) => t * t * (3 - 2 * t);
+
+    const HOME_SRC = "assets/duo/duo-screens/inner-home.webp";
+    const SEATED_SRC = "assets/duo/duo-screens/inner-seated.webp";
+    for (const src of [HOME_SRC, SEATED_SRC]) {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+      if (img.decode) img.decode().catch(() => {});
+    }
 
     const keys = [
       { t: 0.00, fold: 0,   yaw: -24,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
-      { t: 0.14, fold: 0,   yaw: -24,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
-      { t: 0.30, fold: 0,   yaw: 156,  pitch: 12, roll: 0,   anchor: 0.5, lean: 90 },
-      { t: 0.42, fold: 0,   yaw: 344,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
-      { t: 0.50, fold: 6,   yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 40 },
-      { t: 0.64, fold: 140, yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 0 },
+      { t: 0.06, fold: 0,   yaw: -24,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
+      { t: 0.38, fold: 0,   yaw: 344,  pitch: 8,  roll: 0,   anchor: 0.5, lean: 90 },
+      { t: 0.48, fold: 6,   yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 40 },
+      { t: 0.68, fold: 140, yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 0 },
       { t: 0.74, fold: 140, yaw: 344,  pitch: 6,  roll: -90, anchor: 0.5, lean: 0 },
       { t: 1.00, fold: 100, yaw: 336,  pitch: 16, roll: -90, anchor: 0.5, lean: 50 },
     ];
 
     function sample(p) {
+      const gp = lerp(p, smoothstep(p), 0.3);
       let i = 0;
-      while (i < keys.length - 2 && p > keys[i + 1].t) i++;
+      while (i < keys.length - 2 && gp > keys[i + 1].t) i++;
       const a = keys[i], b = keys[i + 1];
-      const u = ease(clamp((p - a.t) / (b.t - a.t || 1), 0, 1));
+      const u = clamp((gp - a.t) / (b.t - a.t || 1), 0, 1);
       const out = {};
       for (const k of ["fold", "yaw", "pitch", "roll", "anchor", "lean"]) out[k] = lerp(a[k], b[k], u);
       return out;
     }
 
     function stageIndex(p) {
-      if (p < 0.24) return 0;
-      if (p < 0.46) return 1;
+      if (p < 0.18) return 0;
+      if (p < 0.44) return 1;
       if (p < 0.74) return 2;
       return 3;
     }
 
-    const HOME_SRC = "assets/duo/duo-screens/inner-home.png";
-    const SEATED_SRC = "assets/duo/duo-screens/inner-seated.png";
-    let portraitSrc = HOME_SRC;
-
-    function apply(p) {
-      const c = clamp(p, 0, 1);
-      const want = c > 0.80 ? SEATED_SRC : HOME_SRC;
-      if (want !== portraitSrc) {
-        portraitSrc = want;
-        phone.setAttribute("inner-portrait", want);
-      }
-      const s = sample(c);
-      phone.stop();
-      phone.animateTo(
-        { fold: s.fold, yaw: s.yaw, pitch: s.pitch, roll: s.roll, anchor: s.anchor, lean: s.lean },
-        { duration: 0, force: true }
-      );
-      const i = stageIndex(c);
+    let lastStage = -1;
+    function setCaption(i) {
+      if (i === lastStage) return;
+      lastStage = i;
       kicker.textContent = captions[i][0];
       title.textContent = captions[i][1];
       blurb.textContent = captions[i][2];
       dots.forEach((d, n) => d.classList.toggle("on", n === i));
+    }
+
+    function apply(p) {
+      const c = clamp(p, 0, 1);
+      const s = sample(c);
+      const state = { fold: s.fold, yaw: s.yaw, pitch: s.pitch, roll: s.roll, anchor: s.anchor, lean: s.lean };
+      if (typeof phone._set === "function") {
+        phone._set(state, true);
+      } else {
+        phone.animateTo(state, { duration: 0, force: true });
+      }
+      if (typeof phone.setPortraitMix === "function") {
+        phone.setPortraitMix(clamp((c - 0.75) / 0.13, 0, 1));
+      }
+      setCaption(stageIndex(c));
     }
 
     function progress() {
@@ -2283,21 +2294,63 @@
     }
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    function frame() {
-      if (reduced.matches) {
-        kicker.textContent = captions[3][0];
-        title.textContent = captions[3][1];
-        blurb.textContent = captions[3][2];
+    let targetP = 0;
+    let currentP = 0;
+    let rafId = 0;
+    let lastTime = 0;
+    let ready = false;
+
+    function tick(now) {
+      rafId = 0;
+      if (!ready || reduced.matches) return;
+      const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+      lastTime = now;
+      const diff = targetP - currentP;
+      if (Math.abs(diff) < 0.0005) {
+        currentP = targetP;
+        apply(currentP);
+        lastTime = 0;
         return;
       }
-      apply(progress());
+      currentP += diff * (1 - Math.exp(-dt / 0.12));
+      apply(currentP);
+      rafId = requestAnimationFrame(tick);
     }
 
-    window.addEventListener("scroll", frame, { passive: true });
-    window.addEventListener("resize", frame);
+    function kick() {
+      if (reduced.matches) {
+        setCaption(3);
+        return;
+      }
+      targetP = progress();
+      if (!ready) return;
+      if (!rafId) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
+    if (reduced.addEventListener) reduced.addEventListener("change", kick);
+
     customElements.whenDefined("unfold-device").then(() => {
-      window.__duo = { phone, apply, progress, keys };
-      frame();
+      ready = true;
+      targetP = progress();
+      currentP = targetP;
+      if (reduced.matches) {
+        setCaption(3);
+      } else {
+        apply(currentP);
+      }
+      window.__duo = {
+        phone,
+        apply,
+        progress,
+        keys,
+        getCurrentP: () => currentP,
+        getTargetP: () => targetP,
+      };
     });
   </script>
 </body>

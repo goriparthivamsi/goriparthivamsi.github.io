@@ -234,10 +234,10 @@ const STYLE = `
 :host([interactive]) { cursor: grab; touch-action: pan-y; }
 :host([interactive]:active) { cursor: grabbing; }
 :host(:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 8px; }
-.stage { position: absolute; inset: 0; }
+.stage { position: absolute; inset: 0; will-change: transform; }
 .shadow { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; will-change: transform; transform-origin: 0 0;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, var(--unfold-shadow, .3)), rgba(0, 0, 0, 0)); filter: blur(6px); }
-.world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+  background: radial-gradient(closest-side, rgba(0, 0, 0, var(--unfold-shadow, .3)) 0%, rgba(0, 0, 0, calc(var(--unfold-shadow, .3) * 0.52)) 42%, rgba(0, 0, 0, calc(var(--unfold-shadow, .3) * 0.14)) 74%, rgba(0, 0, 0, 0) 100%); }
+.world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
 .world > * { position: absolute; left: 0; top: 0; transform-origin: 0 0; backface-visibility: visible; }
 .face { overflow: hidden; }
 .layer { position: absolute; }
@@ -268,7 +268,7 @@ const STYLE = `
 `;
 
 export class UnfoldDevice extends HTMLElement {
-  static observedAttributes = ['posture', 'fold', 'yaw', 'pitch', 'roll', 'finish', 'inner', 'cover', 'inner-portrait', 'cover-landscape', 'logo',
+  static observedAttributes = ['posture', 'fold', 'yaw', 'pitch', 'roll', 'finish', 'inner', 'cover', 'inner-portrait', 'inner-portrait-alt', 'cover-landscape', 'logo',
     'interactive', 'zoom', 'shadow', 'label'];
 
   constructor() {
@@ -404,7 +404,7 @@ export class UnfoldDevice extends HTMLElement {
     if (name === 'posture') this.setPosture(value);
     else if (['fold', 'yaw', 'pitch', 'roll'].includes(name)) { this._readState(); this._render(); }
     else if (name === 'interactive' || name === 'label') this._describe();
-    else if (['inner', 'cover', 'inner-portrait', 'cover-landscape'].includes(name)) this._fillScreens();
+    else if (['inner', 'cover', 'inner-portrait', 'inner-portrait-alt', 'cover-landscape'].includes(name)) this._fillScreens();
     else if (name === 'logo') this._fillLogo();
     else this._layout();
   }
@@ -431,6 +431,14 @@ export class UnfoldDevice extends HTMLElement {
   }
 
   _target(key) { return this._tweens.get(key)?.to ?? this._state[key]; }
+
+  setPortraitMix(mix) {
+    const m = clamp(mix, 0, 1);
+    if (m === this._portraitMix) return;
+    this._portraitMix = m;
+    const fade = this._fade ?? 0;
+    for (const s of this._screens || []) if (s.portraitAlt) s.media.style.opacity = fade * m;
+  }
 
   _tick() {
     if (this._frame) return;
@@ -723,6 +731,8 @@ export class UnfoldDevice extends HTMLElement {
     // The upright picture for when the phone stands on its side (inner-portrait), laid out across both halves too.
     const alt = this._layer(screen, 'media alt');
     this._box(alt, mediaBox);
+    const alt2 = this._layer(screen, 'media alt');
+    this._box(alt2, mediaBox);
     // Waking: as the phone opens, a soft shadow slides off the screen towards the cover side. It is one shadow laid
     // out across both halves like the picture, so the two halves always match at the fold.
     const sweep = this._layer(screen, 'sweep');
@@ -734,6 +744,7 @@ export class UnfoldDevice extends HTMLElement {
     face.inner = { shade, dark, glare, hingeLeft };
     this._screens.push({ kind: 'inner', attr: 'inner', media, w: full, h: sh, follower: !hingeLeft });
     this._screens.push({ kind: 'inner', attr: 'inner-portrait', media: alt, alt: true, w: full, h: sh, follower: !hingeLeft });
+    this._screens.push({ kind: 'inner', attr: 'inner-portrait-alt', media: alt2, alt: true, portraitAlt: true, w: full, h: sh, follower: !hingeLeft });
   }
 
   _buildCover(face, w, h) {
@@ -1078,7 +1089,11 @@ export class UnfoldDevice extends HTMLElement {
     const sideways = smooth(30, 60, Math.abs(roll)), side = roll > 1 ? 1 : roll < -1 ? -1 : this._side || -1;
     if (side !== this._side) { this._side = side; this._orient(); }
     const fade = sideways.toFixed(3);
-    if (fade !== this._fade) { this._fade = fade; for (const s of this._screens) if (s.alt) s.media.style.opacity = fade; }
+    if (fade !== this._fade) {
+      this._fade = fade;
+      const mix = this._portraitMix ?? 0;
+      for (const s of this._screens) if (s.alt) s.media.style.opacity = s.portraitAlt ? fade * mix : fade;
+    }
 
     const eye = [0, 0, this._eye * k], closed = fold < 2, flat = fold > 172, C = this._colors;
     // At rest every colour is exact; while it moves, changes too small to see are skipped.
