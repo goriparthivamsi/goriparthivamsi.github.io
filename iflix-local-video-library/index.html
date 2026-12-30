@@ -1224,26 +1224,26 @@
           <div class="duo-steps" role="tablist" aria-label="iPhone Duo postures">
             <button type="button" class="duo-step is-active" data-stage="0" role="tab" aria-selected="true">
               <div class="duo-step-head">
-                <span class="duo-step-label">01 · Folded Cover Feed</span>
-                <span class="duo-step-deg">0°</span>
+                <span class="duo-step-label">01 · Closed 5.4&quot; Cover Display</span>
+                <span class="duo-step-deg">0° · 11.3 mm</span>
               </div>
-              <p>Auto-playing Hero Spotlight trailer, GPS vs. Date shelf toggle, and crisp 2:3 posters on the outer display.</p>
+              <p>Passport-wide outer display with auto-playing Hero Spotlight trailer, GPS vs. Date shelf toggle, and 2:3 posters.</p>
             </button>
 
             <button type="button" class="duo-step" data-stage="1" role="tab" aria-selected="false">
               <div class="duo-step-head">
-                <span class="duo-step-label">02 · Half-Open Tabletop Mode</span>
-                <span class="duo-step-deg">75°–135°</span>
+                <span class="duo-step-label">02 · Opening Book-Style Hinge</span>
+                <span class="duo-step-deg">115° · 5.2 mm</span>
               </div>
-              <p>Hinge half-open and the top screen clears every overlay while the bottom half becomes a tactile Control Deck with Up Next.</p>
+              <p>Two ultra-thin 5.2 mm Grade 5 titanium wings open smoothly around the vertical Zero-Crease Fluid Hinge into the wide 7.6&quot; feed.</p>
             </button>
 
             <button type="button" class="duo-step" data-stage="2" role="tab" aria-selected="false">
               <div class="duo-step-head">
-                <span class="duo-step-label">03 · Unfolded Preview Sheet</span>
-                <span class="duo-step-deg">180°</span>
+                <span class="duo-step-label">03 · Unfolded 7.6&quot; Dual-Pane Cinema</span>
+                <span class="duo-step-deg">180° · Flat</span>
               </div>
-              <p>Tap any clip to open an instant looping trailer preview with Smart Cut highlights, metadata badges, and More Like This.</p>
+              <p>Opens completely flat into a dual-pane Preview Sheet — looping trailer on the left half, metadata &amp; More Like This on the right.</p>
             </button>
           </div>
 
@@ -1598,40 +1598,41 @@
       scene.environment = pmrem.fromScene(envScene, 0.04).texture;
       pmrem.dispose();
 
-      // Helper: rounded-rectangle shape for realistic Apple chassis & screens
-      function roundedRectShape(w, h, rTop, rBot) {
+      // Helper: rounded-rectangle shape with independent left & right corner radii (book-style wings!)
+      function wingShape(w, h, rLeft, rRight) {
         const s = new THREE.Shape();
         const x = -w / 2, y = -h / 2;
-        s.moveTo(x + rBot, y);
-        s.lineTo(x + w - rBot, y);
-        s.quadraticCurveTo(x + w, y, x + w, y + rBot);
-        s.lineTo(x + w, y + h - rTop);
-        s.quadraticCurveTo(x + w, y + h, x + w - rTop, y + h);
-        s.lineTo(x + rTop, y + h);
-        s.quadraticCurveTo(x, y + h, x, y + h - rTop);
-        s.lineTo(x, y + rBot);
-        s.quadraticCurveTo(x, y, x + rBot, y);
+        s.moveTo(x + rLeft, y);
+        s.lineTo(x + w - rRight, y);
+        s.quadraticCurveTo(x + w, y, x + w, y + rRight);
+        s.lineTo(x + w, y + h - rRight);
+        s.quadraticCurveTo(x + w, y + h, x + w - rRight, y + h);
+        s.lineTo(x + rLeft, y + h);
+        s.quadraticCurveTo(x, y + h, x, y + h - rLeft);
+        s.lineTo(x, y + rLeft);
+        s.quadraticCurveTo(x, y, x + rLeft, y);
         return s;
       }
 
-      // Exact simulator screenshot aspect ratio (508 x 1100 = 1 : 2.165)
-      const W = 2.02;
-      const HALF_H = 2.18;
-      const DEPTH = 0.095; // Ultra-thin 5.2mm titanium slab
-      const CORNER = 0.28;
+      // True Book-Style iPhone Duo proportions (vertical center titanium spine!)
+      // Closed: passport-wide 5.4" outer cover display | Open: wide 7.6" Super Retina XDR inner display
+      const HALF_W = 1.66;
+      const H = 3.22;
+      const DEPTH = 0.088; // Ultra-thin 5.2mm Grade 5 titanium slab
+      const CORNER = 0.25;
 
       const titaniumMat = new THREE.MeshStandardMaterial({
-        color: 0x9fa4b0,
-        metalness: 0.92,
-        roughness: 0.22
+        color: 0xa7acb8,
+        metalness: 0.93,
+        roughness: 0.2
       });
 
       const backGlassMat = new THREE.MeshPhysicalMaterial({
-        color: 0x16171c,
-        metalness: 0.2,
-        roughness: 0.28,
-        clearcoat: 0.9,
-        clearcoatRoughness: 0.15
+        color: 0x15161b,
+        metalness: 0.22,
+        roughness: 0.26,
+        clearcoat: 0.92,
+        clearcoatRoughness: 0.14
       });
 
       const bezelMat = new THREE.MeshStandardMaterial({
@@ -1641,100 +1642,118 @@
       });
 
       const loader = new THREE.TextureLoader();
-      const shotUrls = ["./assets/sim-home.jpg", "./assets/sim-tabletop.jpg", "./assets/sim-preview.jpg"];
-      const topTextures = [];
-      const bottomTextures = [];
 
-      shotUrls.forEach((url, idx) => {
-        const tTop = loader.load(url);
-        tTop.colorSpace = THREE.SRGBColorSpace;
-        tTop.anisotropy = 8;
-        tTop.repeat.set(1, 0.5);
-        tTop.offset.set(0, 0.5);
-        topTextures[idx] = tTop;
+      // Outer 5.4" Cover Display texture (iReel Home Feed)
+      const coverTex = loader.load("./assets/sim-home.jpg");
+      coverTex.colorSpace = THREE.SRGBColorSpace;
+      coverTex.anisotropy = 8;
 
-        const tBot = loader.load(url);
-        tBot.colorSpace = THREE.SRGBColorSpace;
-        tBot.anisotropy = 8;
-        tBot.repeat.set(1, 0.5);
-        tBot.offset.set(0, 0);
-        bottomTextures[idx] = tBot;
+      // Inner 7.6" Wide Display textures (split cleanly left 0..0.5 and right 0.5..1.0 across vertical spine!)
+      const innerUrls = ["./assets/sim-unfolded-home.jpg", "./assets/sim-unfolded-preview.jpg"];
+      const leftInnerTex = [];
+      const rightInnerTex = [];
+
+      innerUrls.forEach((url, idx) => {
+        const tl = loader.load(url);
+        tl.colorSpace = THREE.SRGBColorSpace;
+        tl.anisotropy = 8;
+        tl.repeat.set(0.5, 1);
+        tl.offset.set(0, 0);
+        leftInnerTex[idx] = tl;
+
+        const tr = loader.load(url);
+        tr.colorSpace = THREE.SRGBColorSpace;
+        tr.anisotropy = 8;
+        tr.repeat.set(0.5, 1);
+        tr.offset.set(0.5, 0);
+        rightInnerTex[idx] = tr;
       });
 
-      const topScreenMat = new THREE.MeshBasicMaterial({ map: topTextures[0] });
-      const bottomScreenMat = new THREE.MeshBasicMaterial({ map: bottomTextures[0] });
+      const leftScreenMat = new THREE.MeshBasicMaterial({ map: leftInnerTex[0] });
+      const rightScreenMat = new THREE.MeshBasicMaterial({ map: rightInnerTex[0] });
+      const coverScreenMat = new THREE.MeshBasicMaterial({ map: coverTex });
 
-      function buildHalf(isTop) {
+      function buildBookWing(isLeft) {
         const group = new THREE.Group();
-        const rTop = isTop ? CORNER : 0.035;
-        const rBot = isTop ? 0.035 : CORNER;
+        const rL = isLeft ? CORNER : 0.03;
+        const rR = isLeft ? 0.03 : CORNER;
+        const xShift = isLeft ? -HALF_W / 2 : HALF_W / 2;
 
         // Extruded Grade 5 Titanium Frame
-        const frameGeo = new THREE.ExtrudeGeometry(roundedRectShape(W, HALF_H, rTop, rBot), {
+        const frameGeo = new THREE.ExtrudeGeometry(wingShape(HALF_W, H, rL, rR), {
           depth: DEPTH,
           bevelEnabled: true,
-          bevelThickness: 0.018,
-          bevelSize: 0.016,
+          bevelThickness: 0.016,
+          bevelSize: 0.015,
           bevelSegments: 4,
           curveSegments: 20
         });
-        frameGeo.translate(0, isTop ? HALF_H / 2 : -HALF_H / 2, -DEPTH / 2);
-        const frame = new THREE.Mesh(frameGeo, titaniumMat);
-        group.add(frame);
+        frameGeo.translate(xShift, 0, -DEPTH / 2);
+        group.add(new THREE.Mesh(frameGeo, titaniumMat));
 
-        // Front dark bezel inset
-        const bezelGeo = new THREE.ShapeGeometry(roundedRectShape(W - 0.06, HALF_H - 0.04, Math.max(0.02, rTop - 0.03), Math.max(0.02, rBot - 0.03)), 18);
-        bezelGeo.translate(0, isTop ? HALF_H / 2 : -HALF_H / 2, DEPTH / 2 + 0.019);
-        group.add(new THREE.Mesh(bezelGeo, bezelMat));
+        // Inner OLED bezel (+Z face)
+        const innerBezelGeo = new THREE.ShapeGeometry(wingShape(HALF_W - 0.05, H - 0.06, Math.max(0.02, rL - 0.03), Math.max(0.02, rR - 0.03)), 18);
+        innerBezelGeo.translate(xShift, 0, DEPTH / 2 + 0.017);
+        group.add(new THREE.Mesh(innerBezelGeo, bezelMat));
 
-        // Active OLED screen plane (exact UV mapping so zero cropping/stretching!)
-        const sw = W - 0.14;
-        const sh = HALF_H - 0.08;
-        const screenGeo = new THREE.PlaneGeometry(sw, sh);
-        const screen = new THREE.Mesh(screenGeo, isTop ? topScreenMat : bottomScreenMat);
-        screen.position.set(0, isTop ? HALF_H / 2 - 0.01 : -HALF_H / 2 + 0.01, DEPTH / 2 + 0.022);
-        group.add(screen);
+        // Inner OLED display half (+Z face — meets seamlessly at x = 0 spine!)
+        const sw = HALF_W - 0.08;
+        const sh = H - 0.14;
+        const innerScreenGeo = new THREE.PlaneGeometry(sw, sh);
+        const innerScreen = new THREE.Mesh(innerScreenGeo, isLeft ? leftScreenMat : rightScreenMat);
+        innerScreen.position.set(isLeft ? -sw / 2 - 0.008 : sw / 2 + 0.008, 0, DEPTH / 2 + 0.02);
+        group.add(innerScreen);
 
-        // Rear matte glass panel
-        const backGeo = new THREE.ShapeGeometry(roundedRectShape(W - 0.08, HALF_H - 0.06, Math.max(0.02, rTop - 0.04), Math.max(0.02, rBot - 0.04)), 18);
-        backGeo.rotateY(Math.PI);
-        backGeo.translate(0, isTop ? HALF_H / 2 : -HALF_H / 2, -DEPTH / 2 - 0.019);
-        group.add(new THREE.Mesh(backGeo, backGlassMat));
+        if (isLeft) {
+          // OUTER 5.4" COVER DISPLAY on -Z face of Left Wing (visible when closed!)
+          const coverBezelGeo = new THREE.ShapeGeometry(wingShape(HALF_W - 0.05, H - 0.06, Math.max(0.02, rL - 0.03), Math.max(0.02, rR - 0.03)), 18);
+          coverBezelGeo.rotateY(Math.PI);
+          coverBezelGeo.translate(xShift, 0, -DEPTH / 2 - 0.017);
+          group.add(new THREE.Mesh(coverBezelGeo, bezelMat));
 
-        // Side Titanium Power / Volume buttons on +X edge
-        const btnMat = new THREE.MeshStandardMaterial({ color: 0xd0d4de, metalness: 0.95, roughness: 0.15 });
-        if (isTop) {
-          const powerBtn = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.36, 0.042), btnMat);
-          powerBtn.position.set(W / 2 + 0.022, HALF_H * 0.56, 0);
-          group.add(powerBtn);
+          const coverScreenGeo = new THREE.PlaneGeometry(HALF_W - 0.14, H - 0.16);
+          const coverScreen = new THREE.Mesh(coverScreenGeo, coverScreenMat);
+          coverScreen.rotation.y = Math.PI;
+          coverScreen.position.set(xShift, 0, -DEPTH / 2 - 0.021);
+          group.add(coverScreen);
+        } else {
+          // REAR MATTE TITANIUM GLASS + DUAL FUSION 48MP CAMERAS on -Z face of Right Wing
+          const backGeo = new THREE.ShapeGeometry(wingShape(HALF_W - 0.06, H - 0.07, Math.max(0.02, rL - 0.03), Math.max(0.02, rR - 0.03)), 18);
+          backGeo.rotateY(Math.PI);
+          backGeo.translate(xShift, 0, -DEPTH / 2 - 0.017);
+          group.add(new THREE.Mesh(backGeo, backGlassMat));
 
-          // Dual Fusion 48MP rear camera module on back of top half
-          const islandGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.86, 0.44, 0.16, 0.16), {
-            depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3
+          const islandGeo = new THREE.ExtrudeGeometry(wingShape(0.84, 0.42, 0.16, 0.16), {
+            depth: 0.048, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3
           });
           const island = new THREE.Mesh(islandGeo, bezelMat);
           island.rotation.y = Math.PI;
-          island.position.set(-0.34, HALF_H - 0.44, -DEPTH / 2 - 0.02);
+          island.position.set(HALF_W - 0.62, H / 2 - 0.42, -DEPTH / 2 - 0.018);
           group.add(island);
 
-          const lensRingGeo = new THREE.CylinderGeometry(0.145, 0.145, 0.075, 28);
+          const lensRingGeo = new THREE.CylinderGeometry(0.135, 0.135, 0.072, 28);
           lensRingGeo.rotateX(Math.PI / 2);
-          const lensGlassGeo = new THREE.CircleGeometry(0.115, 24);
+          const lensGlassGeo = new THREE.CircleGeometry(0.105, 24);
           const lensGlassMat = new THREE.MeshPhysicalMaterial({ color: 0x0b1526, metalness: 0.1, roughness: 0.05, clearcoat: 1.0 });
 
-          [-0.54, -0.14].forEach((lx) => {
+          [HALF_W - 0.82, HALF_W - 0.42].forEach((lx) => {
             const ring = new THREE.Mesh(lensRingGeo, titaniumMat);
-            ring.position.set(lx, HALF_H - 0.44, -DEPTH / 2 - 0.05);
+            ring.position.set(lx, H / 2 - 0.42, -DEPTH / 2 - 0.048);
             group.add(ring);
             const glass = new THREE.Mesh(lensGlassGeo, lensGlassMat);
             glass.rotation.y = Math.PI;
-            glass.position.set(lx, HALF_H - 0.44, -DEPTH / 2 - 0.089);
+            glass.position.set(lx, H / 2 - 0.42, -DEPTH / 2 - 0.086);
             group.add(glass);
           });
-        } else {
-          [-0.55, -0.95].forEach((by) => {
-            const volBtn = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.24, 0.042), btnMat);
-            volBtn.position.set(W / 2 + 0.022, by, 0);
+
+          // Machined Titanium Power & Volume buttons on outer +X rail
+          const btnMat = new THREE.MeshStandardMaterial({ color: 0xd4d8e2, metalness: 0.96, roughness: 0.14 });
+          const powerBtn = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.34, 0.04), btnMat);
+          powerBtn.position.set(HALF_W + 0.02, 0.45, 0);
+          group.add(powerBtn);
+          [-0.08, -0.44].forEach((by) => {
+            const volBtn = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.22, 0.04), btnMat);
+            volBtn.position.set(HALF_W + 0.02, by, 0);
             group.add(volBtn);
           });
         }
@@ -1745,18 +1764,17 @@
       const root = new THREE.Group();
       scene.add(root);
 
-      const topPivot = new THREE.Group();
-      const bottomPivot = new THREE.Group();
-      topPivot.add(buildHalf(true));
-      bottomPivot.add(buildHalf(false));
-      root.add(topPivot);
-      root.add(bottomPivot);
+      const leftPivot = new THREE.Group();
+      const rightPivot = new THREE.Group();
+      leftPivot.add(buildBookWing(true));
+      rightPivot.add(buildBookWing(false));
+      root.add(leftPivot);
+      root.add(rightPivot);
 
-      // Cylindrical Zero-Crease Titanium Fluid Hinge Barrel
-      const hingeGeo = new THREE.CylinderGeometry(0.068, 0.068, W + 0.02, 24);
-      hingeGeo.rotateZ(Math.PI / 2);
-      const hingeMesh = new THREE.Mesh(hingeGeo, new THREE.MeshStandardMaterial({ color: 0xb8bcc6, metalness: 0.96, roughness: 0.16 }));
-      hingeMesh.position.set(0, 0, -DEPTH / 2);
+      // VERTICAL Cylindrical Grade 5 Titanium Zero-Crease Fluid Hinge Spine
+      const hingeGeo = new THREE.CylinderGeometry(0.068, 0.068, H + 0.02, 28);
+      const hingeMesh = new THREE.Mesh(hingeGeo, new THREE.MeshStandardMaterial({ color: 0xc0c5d0, metalness: 0.96, roughness: 0.15 }));
+      hingeMesh.position.set(0, 0, -DEPTH / 2 - 0.01);
       root.add(hingeMesh);
 
       // Soft studio floor reflection glow
@@ -1770,11 +1788,11 @@
       gctx.fillStyle = grad;
       gctx.fillRect(0, 0, 256, 256);
       const floorGlow = new THREE.Mesh(
-        new THREE.PlaneGeometry(4.8, 4.8),
+        new THREE.PlaneGeometry(5.6, 5.6),
         new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(glowCanvas), transparent: true, depthWrite: false })
       );
       floorGlow.rotation.x = -Math.PI / 2;
-      floorGlow.position.set(0, -2.4, 0);
+      floorGlow.position.set(0, -1.95, 0);
       scene.add(floorGlow);
 
       function resize() {
@@ -1788,8 +1806,8 @@
       window.addEventListener("resize", resize);
 
       // State
-      let currentP = 0.08;
-      let targetP = 0.08;
+      let currentP = 0.0;
+      let targetP = 0.0;
       let sideProfile = false;
       let currentSide = 0;
       let autoPlaying = false;
@@ -1808,7 +1826,7 @@
       canvas.addEventListener("pointermove", (e) => {
         if (!dragging) return;
         dragYaw += (e.clientX - lastX) * 0.008;
-        dragPitch = Math.max(-0.5, Math.min(0.5, dragPitch + (e.clientY - lastY) * 0.006));
+        dragPitch = Math.max(-0.55, Math.min(0.55, dragPitch + (e.clientY - lastY) * 0.006));
         lastX = e.clientX; lastY = e.clientY;
       });
       canvas.addEventListener("pointerup", () => { dragging = false; });
@@ -1828,7 +1846,7 @@
       stepBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.getAttribute("data-stage"));
-          const targets = [0.04, 0.5, 0.98];
+          const targets = [0.0, 0.52, 1.0];
           autoPlaying = false;
           dragYaw = 0; dragPitch = 0;
           if (autoplayBtn) autoplayBtn.textContent = "Play Open / Close";
@@ -1865,8 +1883,8 @@
           const deg = Number(slider.value);
           autoPlaying = false;
           if (autoplayBtn) autoplayBtn.textContent = "Play Open / Close";
-          manualStage = deg <= 108 ? (deg / 108) * 0.5 : 0.5 + ((deg - 108) / 72) * 0.5;
-          targetP = clamp(manualStage, 0, 1);
+          manualStage = clamp(deg / 180, 0, 1);
+          targetP = manualStage;
         });
       }
 
@@ -1876,10 +1894,11 @@
       function setStage(idx) {
         if (idx === activeStageIdx) return;
         activeStageIdx = idx;
-        topScreenMat.map = topTextures[idx];
-        bottomScreenMat.map = bottomTextures[idx];
-        topScreenMat.needsUpdate = true;
-        bottomScreenMat.needsUpdate = true;
+        const innerTexIdx = idx === 2 ? 1 : 0;
+        leftScreenMat.map = leftInnerTex[innerTexIdx];
+        rightScreenMat.map = rightInnerTex[innerTexIdx];
+        leftScreenMat.needsUpdate = true;
+        rightScreenMat.needsUpdate = true;
         stepBtns.forEach((btn, i) => {
           const active = i === idx;
           btn.classList.toggle("is-active", active);
@@ -1897,39 +1916,34 @@
         currentP = reducedMotion ? targetP : lerp(currentP, targetP, 0.1);
         currentSide = reducedMotion ? targetSide : lerp(currentSide, targetSide, 0.1);
 
-        // Real hinge kinematics:
-        // p = 0.00 -> Closed / Cover (18 deg slight peek so you see the titanium fold + rear cameras)
-        // p = 0.50 -> Half-Open Tabletop (108 deg ergonomic L-angle: top upright, bottom flat on desk!)
-        // p = 1.00 -> Fully Unfolded (180 deg flat cinema canvas facing viewer)
-        const openAngleDeg = currentP <= 0.5
-          ? lerp(12, 108, smooth(currentP / 0.5))
-          : lerp(108, 180, smooth((currentP - 0.5) / 0.5));
+        // True Book-Style Hinge Kinematics (0° closed -> 180° flat open):
+        // At 0° closed: left wing (+90°) and right wing (-90°) meet flush, outer 5.4" cover display faces viewer!
+        // As it opens (0° -> 180°): wings swing smoothly open left & right around the vertical titanium spine!
+        const openAngleDeg = lerp(0, 180, smooth(currentP));
+        const closedRatio = (180 - openAngleDeg) / 180;
+        const wingAngle = closedRatio * (Math.PI / 2 - 0.035);
 
-        const foldRad = THREE.MathUtils.degToRad(180 - openAngleDeg);
-        // Bottom half lays flat forward as it folds, top half tilts slightly back in tabletop
-        const tabletopWeight = currentP <= 0.5 ? smooth(currentP / 0.5) : smooth(1 - (currentP - 0.5) / 0.5);
-        topPivot.rotation.x = -foldRad * 0.18;
-        bottomPivot.rotation.x = -foldRad * 0.82;
+        leftPivot.rotation.y = wingAngle;
+        rightPivot.rotation.y = -wingAngle;
 
-        // Smooth camera-relative body presentation
-        const baseYaw = currentP <= 0.5
-          ? lerp(-0.85, -0.58, smooth(currentP / 0.5))
-          : lerp(-0.58, -0.14, smooth((currentP - 0.5) / 0.5));
-        const basePitch = lerp(0.18, 0.06, currentP) + tabletopWeight * 0.16;
+        // Smoothly pivot the whole book from facing the 5.4" Outer Cover Display (at 0° closed)
+        // to facing the expansive 7.6" Inner Super Retina XDR Display (as it opens to 180°)!
+        const coverToInnerYaw = lerp(Math.PI / 2 - 0.24, -0.06, smooth(clamp(currentP * 1.35, 0, 1)));
+        const coverToInnerX = lerp(-HALF_W * 0.42, 0, smooth(clamp(currentP * 1.35, 0, 1)));
+        const basePitch = lerp(0.08, 0.03, currentP);
 
-        root.rotation.y = lerp(baseYaw, -1.32, currentSide) + dragYaw;
-        root.rotation.x = lerp(basePitch, 0.08, currentSide) + dragPitch;
-        root.position.y = lerp(0.15, -0.05, currentP) + tabletopWeight * 0.35;
+        root.position.x = coverToInnerX;
+        root.rotation.y = lerp(coverToInnerYaw, -1.28, currentSide) + dragYaw;
+        root.rotation.x = lerp(basePitch, 0.12, currentSide) + dragPitch;
 
-        // Show stage texture: 0 = Home (closed/opening), 1 = Tabletop Player, 2 = Unfolded Preview Sheet
-        const stageIdx = currentP < 0.28 ? 0 : (currentP < 0.74 ? 1 : 2);
+        const stageIdx = openAngleDeg < 45 ? 0 : (openAngleDeg < 145 ? 1 : 2);
         setStage(stageIdx);
 
         const degRounded = Math.round(openAngleDeg);
         if (slider && document.activeElement !== slider) slider.value = String(degRounded);
         if (sliderVal) sliderVal.textContent = degRounded + "°";
         if (readout) {
-          const labels = ["CLOSED · 11.3mm", "TABLETOP · 5.2mm", "UNFOLDED · 180°"];
+          const labels = ["CLOSED · 5.4\" COVER", "OPENING · 5.2mm", "UNFOLDED · 7.6\" XDR"];
           readout.textContent = degRounded + "° · " + labels[stageIdx];
         }
 
