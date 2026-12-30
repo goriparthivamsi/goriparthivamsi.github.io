@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>iFlix Local Video Library — Private Cinema for Apple Photos</title>
-  <meta name="description" content="A 100% private, on-device cinema streaming experience for your personal Apple Photos videos across iPhone, iPhone Duo, and Apple TV." />
+  <title>iReel — Local Video Cinema for Apple Photos</title>
+  <meta name="description" content="iReel transforms your personal Apple Photos videos into a 100% private, on-device cinema across iPhone, iPhone Duo, and Apple TV. Free for 7 days, then $19.99 for life." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%23000' stroke='%23fff' stroke-width='1.5'/%3E%3Cpolygon points='10,8 17,12 10,16' fill='%23fff'/%3E%3Ccircle cx='6.5' cy='6.5' r='1.3' fill='%23e50914'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -576,36 +576,38 @@
       border-radius: 999px;
     }
 
-    /* 3D Hardware Stage */
+    /* 3D Hardware Stage — Authentic iPhone Duo (164.6 × 117.8 × 5.2 mm open / 84.1 × 117.8 × 11.3 mm folded) */
     .duo-stage {
       position: relative;
-      height: clamp(460px, 68vh, 640px);
+      height: clamp(470px, 68vh, 640px);
       display: grid;
       place-items: center;
-      perspective: 1500px;
-      perspective-origin: 50% 46%;
+      perspective: 1650px;
+      perspective-origin: 50% 45%;
     }
 
     .duo-floor-shadow {
       position: absolute;
-      bottom: 24px;
-      width: 280px;
-      height: 44px;
+      bottom: 34px;
+      width: 340px;
+      height: 52px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16) 0%, rgba(229, 9, 20, 0.08) 40%, transparent 72%);
-      filter: blur(18px);
-      transform: scale(var(--shadow-scale, 0.9));
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16) 0%, rgba(229, 9, 20, 0.08) 42%, transparent 72%);
+      filter: blur(22px);
+      transform: scale(var(--shadow-scale, 0.92));
       opacity: var(--shadow-opacity, 0.55);
       pointer-events: none;
     }
 
     .duo-device {
-      --phone-w: clamp(238px, 21vw, 286px);
-      --phone-h: calc(var(--phone-w) * 2.06);
-      --half-h: calc(var(--phone-h) / 2);
+      /* Real iPhone Duo proportions: wide 1.40:1 cinema tablet when open, 5.2mm razor-thin titanium slab */
+      --slab-w: clamp(270px, 27vw, 356px);
+      --slab-h: calc(var(--slab-w) * 0.715);
+      --slab-d: 9px; /* 5.2mm scaled to viewport */
+      --half-h: calc(var(--slab-h) / 2);
       position: relative;
-      width: var(--phone-w);
-      height: var(--phone-h);
+      width: var(--slab-w);
+      height: var(--slab-h);
       transform-style: preserve-3d;
       will-change: transform;
     }
@@ -616,43 +618,149 @@
       width: 100%;
       height: var(--half-h);
       transform-style: preserve-3d;
-      background: #0d0d0f;
-      border: 2px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        inset 0 0 0 3px #050507,
-        0 24px 60px rgba(0, 0, 0, 0.72);
-      overflow: hidden;
-      backface-visibility: hidden;
       will-change: transform;
     }
 
     .duo-half--top {
       top: 0;
-      border-radius: 36px 36px 4px 4px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       transform-origin: center bottom;
     }
 
     .duo-half--bottom {
       top: var(--half-h);
-      border-radius: 4px 4px 36px 36px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
       transform-origin: center top;
     }
 
-    /* Titanium hinge crease */
+    /* Front OLED Glass Face */
+    .duo-face-front {
+      position: absolute;
+      inset: 0;
+      background: #08080a;
+      border: 2px solid rgba(220, 224, 232, 0.34);
+      box-shadow:
+        inset 0 0 0 3px #040406,
+        0 20px 55px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+      transform: translateZ(calc(var(--slab-d) / 2));
+      backface-visibility: hidden;
+    }
+
+    .duo-half--top .duo-face-front {
+      border-radius: 26px 26px 3px 3px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .duo-half--bottom .duo-face-front {
+      border-radius: 3px 3px 26px 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Rear Grade 5 Titanium & Matte Glass Shell */
+    .duo-face-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #27272c 0%, #141418 52%, #1d1d22 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      transform: rotateY(180deg) translateZ(calc(var(--slab-d) / 2));
+      backface-visibility: hidden;
+    }
+
+    .duo-half--top .duo-face-back { border-radius: 26px 26px 3px 3px; }
+    .duo-half--bottom .duo-face-back { border-radius: 3px 3px 26px 26px; }
+
+    /* Dual Fusion 48MP Camera Lenses on outer rear shell */
+    .duo-cam-bar {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      display: flex;
+      gap: 9px;
+      padding: 6px 9px;
+      border-radius: 16px;
+      background: rgba(10, 10, 12, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .duo-lens {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #3a4a66 0%, #090c14 55%, #000000 100%);
+      border: 1.5px solid rgba(210, 214, 224, 0.45);
+    }
+
+    /* Extruded Grade 5 Mirror-Titanium Side Rails (real 3D thickness!) */
+    .duo-rail {
+      position: absolute;
+      background: linear-gradient(180deg, #b8bcc6 0%, #4b4e57 28%, #8f94a0 52%, #2f3138 82%, #9da2ae 100%);
+      pointer-events: none;
+    }
+
+    .duo-rail--right {
+      top: 12px;
+      bottom: 12px;
+      right: calc(var(--slab-d) / -2);
+      width: var(--slab-d);
+      transform: rotateY(90deg);
+      border-radius: 2px;
+      box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.5);
+    }
+
+    .duo-rail--left {
+      top: 12px;
+      bottom: 12px;
+      left: calc(var(--slab-d) / -2);
+      width: var(--slab-d);
+      transform: rotateY(-90deg);
+      border-radius: 2px;
+      box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.45);
+    }
+
+    .duo-rail--top {
+      left: 20px;
+      right: 20px;
+      top: calc(var(--slab-d) / -2);
+      height: var(--slab-d);
+      background: linear-gradient(90deg, #62656f 0%, #c8ccd6 35%, #464952 65%, #aeb3bf 100%);
+      transform: rotateX(90deg);
+      border-radius: 2px;
+    }
+
+    .duo-rail--bottom {
+      left: 20px;
+      right: 20px;
+      bottom: calc(var(--slab-d) / -2);
+      height: var(--slab-d);
+      background: linear-gradient(90deg, #4f525c 0%, #b8bcc6 40%, #3a3d45 75%, #9ca1ad 100%);
+      transform: rotateX(-90deg);
+      border-radius: 2px;
+    }
+
+    /* Machined Titanium Side Buttons on right rail */
+    .duo-btn-notch {
+      position: absolute;
+      left: 2px;
+      width: 5px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #e5e8f0, #6d717c);
+      box-shadow: 0 0 2px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Zero-Crease 3D-Printed Titanium Fluid Hinge Spine */
     .duo-hinge {
       position: absolute;
-      left: -3px;
-      right: -3px;
-      top: calc(var(--half-h) - 4px);
-      height: 8px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, #525258 0%, #1c1c20 45%, #3a3a40 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-      z-index: 20;
-      opacity: var(--hinge-vis, 0.25);
+      left: -4px;
+      right: -4px;
+      top: calc(var(--half-h) - 5px);
+      height: 10px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #989da8 0%, #32343b 35%, #c2c6d0 55%, #23252a 85%, #6e727d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+      transform: translateZ(-2px);
+      z-index: 25;
+      opacity: var(--hinge-vis, 0.65);
       pointer-events: none;
     }
 
@@ -664,12 +772,26 @@
       background: #050507;
     }
 
-    /* Each screen image spans the full phone height; bottom half shifts up -50% */
+    /* Dynamic Island pill at top edge */
+    .duo-island {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 14px;
+      border-radius: 999px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 15;
+      pointer-events: none;
+    }
+
     .duo-shot {
       position: absolute;
       left: 0;
       width: 100%;
-      height: var(--phone-h);
+      height: var(--slab-h);
       object-fit: cover;
       object-position: center top;
       opacity: 0;
@@ -682,26 +804,31 @@
     .duo-half--bottom .duo-shot { top: calc(var(--half-h) * -1); }
     .duo-shot.is-visible { opacity: 1; }
 
-    /* Subtle glass glare across screen */
     .duo-glare {
       position: absolute;
       inset: 0;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 38%, transparent 70%, rgba(255, 255, 255, 0.04) 100%);
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, transparent 36%, transparent 72%, rgba(255, 255, 255, 0.05) 100%);
       pointer-events: none;
       z-index: 10;
     }
 
-    .duo-caption {
+    .duo-spec-bar {
       position: absolute;
-      bottom: 8px;
+      bottom: 6px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 11.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      font-size: 11px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.45);
+      color: rgba(255, 255, 255, 0.5);
       white-space: nowrap;
     }
+
+    .duo-spec-bar span { color: rgba(255, 255, 255, 0.82); }
 
     /* Below-the-fold sections */
     .section {
@@ -916,6 +1043,75 @@
       flex-shrink: 0;
     }
 
+    /* Pricing grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      position: relative;
+      border-radius: 24px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      padding: clamp(28px, 3.5vw, 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .price-card--featured {
+      border-color: rgba(255, 255, 255, 0.34);
+      background:
+        radial-gradient(420px circle at 50% 0%, rgba(255, 255, 255, 0.1), transparent 70%),
+        #0b0b0d;
+    }
+
+    .price-tier {
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price-pill {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(229, 9, 20, 0.18);
+      border: 1px solid rgba(229, 9, 20, 0.45);
+      color: #ffffff;
+    }
+
+    .price-amount {
+      font-size: clamp(38px, 4.5vw, 54px);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-amount small {
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .price-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
     /* Privacy & Support CTA card */
     .cta-panel {
       position: relative;
@@ -1020,12 +1216,12 @@
       .duo-scroll-section { height: auto; }
       .duo-sticky { position: relative; height: auto; padding: 72px var(--header-x); }
       .duo-grid { grid-template-columns: 1fr; gap: 36px; }
-      .duo-stage { height: 470px; order: -1; }
-      .duo-device { --phone-w: 215px; }
+      .duo-stage { height: 420px; order: -1; }
+      .duo-device { --slab-w: 256px; }
       .section-header { grid-template-columns: 1fr; gap: 16px; }
       .section-sub { justify-self: start; }
       .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
-      .platform-grid { grid-template-columns: 1fr; }
+      .platform-grid, .pricing-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 900px) {
@@ -1106,18 +1302,18 @@
     <div class="menu-backdrop" id="menu-backdrop"></div>
 
     <header class="header">
-      <a href="./" class="logo appear appear--scale" style="--d:0.06s" aria-label="iFlix Local Video Library">
+      <a href="./" class="logo appear appear--scale" style="--d:0.06s" aria-label="iReel">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#0d0d0d" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
           <polygon points="10,7.8 17.2,12 10,16.2" fill="#ffffff"/>
           <circle cx="6.3" cy="6.3" r="1.4" fill="#e50914"/>
         </svg>
-        <span>iFlix <span class="logo-suffix">Local</span></span>
+        <span>iReel <span class="logo-suffix">Cinema</span></span>
       </a>
 
       <nav class="nav" id="site-nav" aria-label="Primary">
         <a href="#duo-showcase" class="nav-link appear appear--scale" style="--d:0.14s" aria-current="page">iPhone Duo</a>
-        <a href="#features" class="nav-link appear appear--soft" style="--d:0.22s">Features</a>
+        <a href="#pricing" class="nav-link appear appear--soft" style="--d:0.22s">Pricing</a>
         <a href="./support/" class="nav-link appear appear--scale" style="--d:0.30s">Support</a>
         <a href="./privacy/" class="nav-link appear appear--soft" style="--d:0.38s">Privacy</a>
       </nav>
@@ -1137,7 +1333,7 @@
       <div class="hero-copy">
         <div class="badge appear appear--pop" style="--d:0.18s">
           <span class="badge-dot" aria-hidden="true"></span>
-          <span>100% On-Device · iOS 17 &amp; tvOS 17</span>
+          <span>Free for 7 Days · $19.99 Lifetime · No Subscriptions</span>
         </div>
 
         <h1>
@@ -1226,7 +1422,10 @@
 
           <div class="duo-controls">
             <button type="button" class="btn btn-ghost" id="duo-autoplay-btn" style="height:36px;padding:0 14px;font-size:12.5px;">
-              Play Open / Close Demo
+              Play Open / Close
+            </button>
+            <button type="button" class="btn btn-ghost" id="duo-angle-btn" style="height:36px;padding:0 14px;font-size:12.5px;">
+              Side Profile View
             </button>
             <div class="duo-progress-track" aria-hidden="true">
               <div class="duo-progress-fill" id="duo-progress-fill"></div>
@@ -1239,27 +1438,55 @@
 
           <div class="duo-device" id="duo-device">
             <div class="duo-half duo-half--top" id="duo-top">
-              <div class="duo-screen-window">
-                <img class="duo-shot is-visible" data-shot="0" src="./assets/sim-home.jpg" alt="iFlix Local Video Library Home Feed running on iOS Simulator" />
-                <img class="duo-shot" data-shot="1" src="./assets/sim-tabletop.jpg" alt="iFlix Local Video Library Half-Open Tabletop Mode top video display" />
-                <img class="duo-shot" data-shot="2" src="./assets/sim-preview.jpg" alt="iFlix Local Video Library Preview Detail Sheet with looping trailer" />
-                <div class="duo-glare" aria-hidden="true"></div>
+              <div class="duo-face-front">
+                <div class="duo-screen-window">
+                  <div class="duo-island" aria-hidden="true"></div>
+                  <img class="duo-shot is-visible" data-shot="0" src="./assets/sim-home.jpg" alt="iReel Home Feed running on iOS Simulator" />
+                  <img class="duo-shot" data-shot="1" src="./assets/sim-tabletop.jpg" alt="iReel Half-Open Tabletop Mode unobstructed top display" />
+                  <img class="duo-shot" data-shot="2" src="./assets/sim-preview.jpg" alt="iReel Preview Detail Sheet with looping trailer" />
+                  <div class="duo-glare" aria-hidden="true"></div>
+                </div>
               </div>
+              <div class="duo-face-back" aria-hidden="true">
+                <div class="duo-cam-bar">
+                  <span class="duo-lens"></span>
+                  <span class="duo-lens"></span>
+                </div>
+              </div>
+              <div class="duo-rail duo-rail--right" aria-hidden="true">
+                <span class="duo-btn-notch" style="top:24px;height:28px;"></span>
+              </div>
+              <div class="duo-rail duo-rail--left" aria-hidden="true"></div>
+              <div class="duo-rail duo-rail--top" aria-hidden="true"></div>
             </div>
 
             <div class="duo-hinge" id="duo-hinge" aria-hidden="true"></div>
 
             <div class="duo-half duo-half--bottom" id="duo-bottom">
-              <div class="duo-screen-window">
-                <img class="duo-shot is-visible" data-shot="0" src="./assets/sim-home.jpg" alt="" aria-hidden="true" />
-                <img class="duo-shot" data-shot="1" src="./assets/sim-tabletop.jpg" alt="iFlix Local Video Library Half-Open Tabletop Mode bottom tactile Control Deck" />
-                <img class="duo-shot" data-shot="2" src="./assets/sim-preview.jpg" alt="" aria-hidden="true" />
-                <div class="duo-glare" aria-hidden="true"></div>
+              <div class="duo-face-front">
+                <div class="duo-screen-window">
+                  <img class="duo-shot is-visible" data-shot="0" src="./assets/sim-home.jpg" alt="" aria-hidden="true" />
+                  <img class="duo-shot" data-shot="1" src="./assets/sim-tabletop.jpg" alt="iReel Half-Open Tabletop Mode flat tactile Control Deck" />
+                  <img class="duo-shot" data-shot="2" src="./assets/sim-preview.jpg" alt="" aria-hidden="true" />
+                  <div class="duo-glare" aria-hidden="true"></div>
+                </div>
               </div>
+              <div class="duo-face-back" aria-hidden="true"></div>
+              <div class="duo-rail duo-rail--right" aria-hidden="true">
+                <span class="duo-btn-notch" style="top:18px;height:18px;"></span>
+                <span class="duo-btn-notch" style="top:42px;height:18px;"></span>
+              </div>
+              <div class="duo-rail duo-rail--left" aria-hidden="true"></div>
+              <div class="duo-rail duo-rail--bottom" aria-hidden="true"></div>
             </div>
           </div>
 
-          <div class="duo-caption">Real iOS Simulator Captures · Scroll or tap a posture</div>
+          <div class="duo-spec-bar" aria-label="iPhone Duo hardware dimensions">
+            <div>Open <span>5.2 mm</span></div>
+            <div>Closed <span>11.3 mm</span></div>
+            <div>Canvas <span>7.6&quot; XDR</span></div>
+            <div>Frame <span>Grade 5 Titanium</span></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1272,7 +1499,7 @@
       <div class="section-header">
         <h2 class="section-title">Designed for <em>watching</em>, not filing.</h2>
         <p class="section-sub">
-          Standard photo grids bury your best memories in tiny silent squares. iFlix curates only your videos into cinema shelves that come alive on tap.
+          Standard photo grids bury your best memories in tiny silent squares. iReel curates only your videos into cinema shelves that come alive on tap.
         </p>
       </div>
 
@@ -1404,14 +1631,61 @@
     </div>
   </section>
 
-  <!-- Section 03: Privacy & Support CTA -->
+  <!-- Section 03: Simple Pricing -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-eyebrow">03 / Pricing</div>
+      <div class="section-header">
+        <h2 class="section-title">Free for a week. <em>Yours</em> for life.</h2>
+        <p class="section-sub">
+          No recurring subscriptions, no tiers, no paywalled features. Try every feature free for 7 days, then unlock forever with one purchase.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="price-tier">
+            <span>7-Day Free Trial</span>
+            <span>No Card Required</span>
+          </div>
+          <div class="price-amount">$0<small>/ 7 days</small></div>
+          <p class="price-desc">
+            Experience your entire Apple Photos video library in full cinema mode from day one—zero limits, zero accounts.
+          </p>
+          <ul class="platform-list">
+            <li>Full access to instant looping trailers &amp; Smart Cuts</li>
+            <li>GPS Location &amp; Date shelf stacking</li>
+            <li>iPhone, iPhone Duo Tabletop Mode &amp; Apple TV</li>
+          </ul>
+        </article>
+
+        <article class="price-card price-card--featured">
+          <div class="price-tier">
+            <span>Lifetime Unlock</span>
+            <span class="price-pill">One-Time</span>
+          </div>
+          <div class="price-amount">$19.99<small>USD · forever</small></div>
+          <p class="price-desc">
+            Pay once via Apple In-App Purchase and own iReel for life across all your Apple devices. Zero subscriptions, ever.
+          </p>
+          <ul class="platform-list">
+            <li>Unlocks iPhone, iPhone Duo &amp; Apple TV together</li>
+            <li>Family Sharing eligible via Apple StoreKit 2</li>
+            <li>100% private &amp; on-device — no cloud fees</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 04: Privacy & Support CTA -->
   <section class="section">
     <div class="container">
       <div class="cta-panel">
-        <div class="section-eyebrow" style="margin-bottom: 4px;">03 / Private by Architecture</div>
+        <div class="section-eyebrow" style="margin-bottom: 4px;">04 / Private by Architecture</div>
         <h2>Your memories stay <em>yours</em>. Always.</h2>
         <p>
-          No accounts, no analytics, no third-party SDKs, and zero video uploads. Everything runs locally on your Apple device.
+          Try iReel free for 7 days, then unlock it for life with a single $19.99 purchase. No accounts, no subscriptions, no cloud uploads.
         </p>
         <div class="hero-actions" style="margin-top: 10px;">
           <a href="./privacy/" class="btn btn-solid hero-btn">Read Privacy Policy</a>
@@ -1423,7 +1697,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div>© 2026 iFlix Local Video Library. Built privately for Apple platforms.</div>
+      <div>© 2026 iReel — Local Video Cinema. Built privately for Apple platforms.</div>
       <nav class="footer-links" aria-label="Footer">
         <a href="./">Product</a>
         <a href="./support/">Support</a>
@@ -1492,6 +1766,7 @@
       var fill = document.getElementById("duo-progress-fill");
       var stepBtns = document.querySelectorAll(".duo-step");
       var autoplayBtn = document.getElementById("duo-autoplay-btn");
+      var angleBtn = document.getElementById("duo-angle-btn");
       var topShots = topHalf ? topHalf.querySelectorAll(".duo-shot") : [];
       var bottomShots = bottomHalf ? bottomHalf.querySelectorAll(".duo-shot") : [];
 
@@ -1499,6 +1774,8 @@
         var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var currentP = 0;
         var targetP = 0;
+        var sideProfile = false;
+        var currentSide = 0;
         var autoPlaying = false;
         var autoDir = 1;
         var manualStage = null;
@@ -1507,42 +1784,47 @@
         function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
         function lerp(a, b, t) { return a + (b - a) * t; }
 
-        function applyPose(p) {
-          // 0.0 -> 0.5: Folded (0 deg) bends into Tabletop (110 deg, 70 deg fold)
-          // 0.5 -> 1.0: Tabletop (110 deg) unfolds flat to 180 deg
+        function applyPose(p, sideMix) {
+          // 0.0 -> 0.5: Folded passport cover (0 deg) opens into Half-Open Tabletop (110 deg)
+          // 0.5 -> 1.0: Tabletop (110 deg) unfolds flat to 180 deg wide 7.6" cinema canvas
           var foldFactor = p <= 0.5 ? (p / 0.5) : (1 - (p - 0.5) / 0.5);
-          // Smoothstep easing on foldFactor
           foldFactor = foldFactor * foldFactor * (3 - 2 * foldFactor);
 
+          // Scale width slightly narrower when folded (passport cover) -> wide 164.6mm canvas when open
+          var openSpan = clamp(p * 1.4, 0, 1);
+          var scaleX = lerp(0.76, 1.02, openSpan);
+          var scaleY = lerp(1.18, 1.0, openSpan);
+
           var topTilt = lerp(0, 8, foldFactor);
-          var bottomTilt = lerp(0, 72, foldFactor);
-          var chassisX = lerp(0, 12, foldFactor);
-          var chassisY = p <= 0.5 ? lerp(-10, -18, foldFactor) : lerp(10, -18, foldFactor);
-          var chassisZ = lerp(0, 18, foldFactor);
-          var shiftY = lerp(0, -24, foldFactor);
+          var bottomTilt = lerp(0, 74, foldFactor);
+          var chassisX = lerp(4, 14, foldFactor);
+          var baseY = p <= 0.5 ? lerp(-22, -30, foldFactor) : lerp(18, -30, foldFactor);
+          var chassisY = lerp(baseY, -58, sideMix);
+          var chassisZ = lerp(0, 22, foldFactor);
+          var shiftY = lerp(0, -18, foldFactor);
 
           if (reducedMotion) {
-            chassisY = 0;
-            chassisX = foldFactor > 0.4 ? 10 : 0;
+            chassisY = sideMix > 0.5 ? -54 : -14;
+            chassisX = foldFactor > 0.4 ? 12 : 2;
           }
 
           device.style.transform =
             "translate3d(0," + shiftY.toFixed(1) + "px," + chassisZ.toFixed(1) + "px) " +
-            "rotateX(" + chassisX.toFixed(1) + "deg) rotateY(" + chassisY.toFixed(1) + "deg)";
+            "rotateX(" + chassisX.toFixed(1) + "deg) rotateY(" + chassisY.toFixed(1) + "deg) " +
+            "scale3d(" + scaleX.toFixed(3) + "," + scaleY.toFixed(3) + ",1)";
           topHalf.style.transform = "rotateX(" + topTilt.toFixed(1) + "deg)";
           bottomHalf.style.transform = "rotateX(" + bottomTilt.toFixed(1) + "deg)";
 
-          if (hinge) hinge.style.setProperty("--hinge-vis", (0.2 + foldFactor * 0.8).toFixed(2));
+          if (hinge) hinge.style.setProperty("--hinge-vis", (0.45 + foldFactor * 0.55).toFixed(2));
           if (shadow) {
-            shadow.style.setProperty("--shadow-scale", (0.85 + foldFactor * 0.42).toFixed(2));
+            shadow.style.setProperty("--shadow-scale", (0.82 + foldFactor * 0.45).toFixed(2));
             shadow.style.setProperty("--shadow-opacity", (0.45 + foldFactor * 0.45).toFixed(2));
           }
           if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
 
-          // Compute human-readable hinge angle (0 -> 110 -> 180)
           var deg = p <= 0.5 ? Math.round(lerp(0, 110, p / 0.5)) : Math.round(lerp(110, 180, (p - 0.5) / 0.5));
           var stageIdx = p < 0.30 ? 0 : (p < 0.72 ? 1 : 2);
-          var stageNames = ["FOLDED COVER", "HALF-OPEN TABLETOP", "UNFOLDED PREVIEW"];
+          var stageNames = ["FOLDED · 11.3mm", "TABLETOP · 5.2mm", "UNFOLDED · 7.6\""];
           if (readout) readout.textContent = deg + "° · " + stageNames[stageIdx];
 
           if (stageIdx !== activeStageIdx) {
@@ -1570,7 +1852,7 @@
             var idx = Number(btn.getAttribute("data-stage"));
             var targets = [0.02, 0.5, 0.98];
             autoPlaying = false;
-            if (autoplayBtn) autoplayBtn.textContent = "Play Open / Close Demo";
+            if (autoplayBtn) autoplayBtn.textContent = "Play Open / Close";
             if (window.innerWidth > 960) {
               manualStage = null;
               var scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
@@ -1587,7 +1869,14 @@
           autoplayBtn.addEventListener("click", function () {
             autoPlaying = !autoPlaying;
             manualStage = null;
-            autoplayBtn.textContent = autoPlaying ? "Pause Demo" : "Play Open / Close Demo";
+            autoplayBtn.textContent = autoPlaying ? "Pause Demo" : "Play Open / Close";
+          });
+        }
+
+        if (angleBtn) {
+          angleBtn.addEventListener("click", function () {
+            sideProfile = !sideProfile;
+            angleBtn.textContent = sideProfile ? "3/4 Front View" : "Side Profile View";
           });
         }
 
@@ -1600,13 +1889,15 @@
             if (targetP >= 1) { targetP = 1; autoDir = -1; }
             if (targetP <= 0) { targetP = 0; autoDir = 1; }
           }
+          var targetSide = sideProfile ? 1 : 0;
           currentP = reducedMotion ? targetP : lerp(currentP, targetP, 0.12);
-          applyPose(currentP);
+          currentSide = reducedMotion ? targetSide : lerp(currentSide, targetSide, 0.1);
+          applyPose(currentP, currentSide);
           requestAnimationFrame(tick);
         }
 
         computeScrollProgress();
-        applyPose(0);
+        applyPose(0, 0);
         requestAnimationFrame(tick);
       }
     })();
