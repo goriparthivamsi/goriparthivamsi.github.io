@@ -414,6 +414,295 @@
 
     .stat svg { flex-shrink: 0; }
 
+    /* ======================================================
+       SCROLL-DRIVEN 3D IPHONE DUO SHOWCASE
+       ====================================================== */
+    .duo-scroll-section {
+      position: relative;
+      height: 290vh;
+      border-top: 1px solid var(--border-soft);
+      background:
+        radial-gradient(ellipse 70% 50% at 68% 45%, rgba(255, 255, 255, 0.055), transparent 70%),
+        #000000;
+    }
+
+    .duo-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      padding: 28px var(--header-x);
+      overflow: hidden;
+    }
+
+    .duo-grid {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .duo-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 5;
+    }
+
+    .duo-angle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d8d8d8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .duo-angle-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(229, 9, 20, 0.9);
+    }
+
+    .duo-title {
+      font-size: clamp(30px, 3.8vw, 50px);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+    }
+
+    .duo-title em {
+      font-family: "Instrument Serif", "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+      color: var(--muted);
+    }
+
+    .duo-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .duo-step {
+      text-align: left;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px 20px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.25s ease;
+    }
+
+    .duo-step:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #e4e4e4;
+    }
+
+    .duo-step.is-active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.02));
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+    }
+
+    .duo-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 5px;
+    }
+
+    .duo-step-label {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: inherit;
+    }
+
+    .duo-step-deg {
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .duo-step p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .duo-step.is-active p { color: #b8b8b8; }
+
+    .duo-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .duo-progress-track {
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .duo-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffffff 0%, #e50914 100%);
+      border-radius: 999px;
+    }
+
+    /* 3D Hardware Stage */
+    .duo-stage {
+      position: relative;
+      height: clamp(460px, 68vh, 640px);
+      display: grid;
+      place-items: center;
+      perspective: 1500px;
+      perspective-origin: 50% 46%;
+    }
+
+    .duo-floor-shadow {
+      position: absolute;
+      bottom: 24px;
+      width: 280px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16) 0%, rgba(229, 9, 20, 0.08) 40%, transparent 72%);
+      filter: blur(18px);
+      transform: scale(var(--shadow-scale, 0.9));
+      opacity: var(--shadow-opacity, 0.55);
+      pointer-events: none;
+    }
+
+    .duo-device {
+      --phone-w: clamp(238px, 21vw, 286px);
+      --phone-h: calc(var(--phone-w) * 2.06);
+      --half-h: calc(var(--phone-h) / 2);
+      position: relative;
+      width: var(--phone-w);
+      height: var(--phone-h);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .duo-half {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: var(--half-h);
+      transform-style: preserve-3d;
+      background: #0d0d0f;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 0 0 3px #050507,
+        0 24px 60px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+
+    .duo-half--top {
+      top: 0;
+      border-radius: 36px 36px 4px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      transform-origin: center bottom;
+    }
+
+    .duo-half--bottom {
+      top: var(--half-h);
+      border-radius: 4px 4px 36px 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      transform-origin: center top;
+    }
+
+    /* Titanium hinge crease */
+    .duo-hinge {
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      top: calc(var(--half-h) - 4px);
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #525258 0%, #1c1c20 45%, #3a3a40 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+      opacity: var(--hinge-vis, 0.25);
+      pointer-events: none;
+    }
+
+    .duo-screen-window {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050507;
+    }
+
+    /* Each screen image spans the full phone height; bottom half shifts up -50% */
+    .duo-shot {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: var(--phone-h);
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .duo-half--top .duo-shot { top: 0; }
+    .duo-half--bottom .duo-shot { top: calc(var(--half-h) * -1); }
+    .duo-shot.is-visible { opacity: 1; }
+
+    /* Subtle glass glare across screen */
+    .duo-glare {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 38%, transparent 70%, rgba(255, 255, 255, 0.04) 100%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .duo-caption {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      white-space: nowrap;
+    }
+
     /* Below-the-fold sections */
     .section {
       position: relative;
@@ -728,6 +1017,11 @@
 
     /* Responsive */
     @media (max-width: 960px) {
+      .duo-scroll-section { height: auto; }
+      .duo-sticky { position: relative; height: auto; padding: 72px var(--header-x); }
+      .duo-grid { grid-template-columns: 1fr; gap: 36px; }
+      .duo-stage { height: 470px; order: -1; }
+      .duo-device { --phone-w: 215px; }
       .section-header { grid-template-columns: 1fr; gap: 16px; }
       .section-sub { justify-self: start; }
       .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
@@ -822,8 +1116,8 @@
       </a>
 
       <nav class="nav" id="site-nav" aria-label="Primary">
-        <a href="#features" class="nav-link appear appear--scale" style="--d:0.14s" aria-current="page">Product</a>
-        <a href="#platforms" class="nav-link appear appear--soft" style="--d:0.22s">Platforms</a>
+        <a href="#duo-showcase" class="nav-link appear appear--scale" style="--d:0.14s" aria-current="page">iPhone Duo</a>
+        <a href="#features" class="nav-link appear appear--soft" style="--d:0.22s">Features</a>
         <a href="./support/" class="nav-link appear appear--scale" style="--d:0.30s">Support</a>
         <a href="./privacy/" class="nav-link appear appear--soft" style="--d:0.38s">Privacy</a>
       </nav>
@@ -856,8 +1150,8 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#features" class="btn btn-solid hero-btn appear appear--soft" style="--d:0.78s">
-            Explore Features
+          <a href="#duo-showcase" class="btn btn-solid hero-btn appear appear--soft" style="--d:0.78s">
+            See iPhone Duo in Motion
           </a>
           <a href="./prototype.html" class="btn btn-ghost hero-btn appear appear--soft" style="--d:0.88s">
             Interactive Prototype
@@ -891,6 +1185,85 @@
       </div>
     </footer>
   </div>
+
+  <!-- Scroll-Driven 3D iPhone Duo Opening/Closing Showcase -->
+  <section class="duo-scroll-section" id="duo-showcase" aria-label="iPhone Duo interactive posture showcase">
+    <div class="duo-sticky">
+      <div class="duo-grid">
+        <div class="duo-copy">
+          <div class="duo-angle-pill">
+            <span class="duo-angle-dot" aria-hidden="true"></span>
+            <span id="duo-angle-readout">0° · FOLDED COVER</span>
+          </div>
+
+          <h2 class="duo-title">Folds for your desk. Opens for <em>cinema</em>.</h2>
+
+          <div class="duo-steps" role="tablist" aria-label="iPhone Duo postures">
+            <button type="button" class="duo-step is-active" data-stage="0" role="tab" aria-selected="true">
+              <div class="duo-step-head">
+                <span class="duo-step-label">01 · Folded Cover Feed</span>
+                <span class="duo-step-deg">0°</span>
+              </div>
+              <p>Auto-playing Hero Spotlight trailer, GPS vs. Date shelf toggle, and crisp 2:3 posters on the outer display.</p>
+            </button>
+
+            <button type="button" class="duo-step" data-stage="1" role="tab" aria-selected="false">
+              <div class="duo-step-head">
+                <span class="duo-step-label">02 · Half-Open Tabletop Mode</span>
+                <span class="duo-step-deg">75°–135°</span>
+              </div>
+              <p>Hinge half-open and the top screen clears every overlay while the bottom half becomes a tactile Control Deck with Up Next.</p>
+            </button>
+
+            <button type="button" class="duo-step" data-stage="2" role="tab" aria-selected="false">
+              <div class="duo-step-head">
+                <span class="duo-step-label">03 · Unfolded Preview Sheet</span>
+                <span class="duo-step-deg">180°</span>
+              </div>
+              <p>Tap any clip to open an instant looping trailer preview with Smart Cut highlights, metadata badges, and More Like This.</p>
+            </button>
+          </div>
+
+          <div class="duo-controls">
+            <button type="button" class="btn btn-ghost" id="duo-autoplay-btn" style="height:36px;padding:0 14px;font-size:12.5px;">
+              Play Open / Close Demo
+            </button>
+            <div class="duo-progress-track" aria-hidden="true">
+              <div class="duo-progress-fill" id="duo-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="duo-stage">
+          <div class="duo-floor-shadow" id="duo-shadow" aria-hidden="true"></div>
+
+          <div class="duo-device" id="duo-device">
+            <div class="duo-half duo-half--top" id="duo-top">
+              <div class="duo-screen-window">
+                <img class="duo-shot is-visible" data-shot="0" src="./assets/sim-home.jpg" alt="iFlix Local Video Library Home Feed running on iOS Simulator" />
+                <img class="duo-shot" data-shot="1" src="./assets/sim-tabletop.jpg" alt="iFlix Local Video Library Half-Open Tabletop Mode top video display" />
+                <img class="duo-shot" data-shot="2" src="./assets/sim-preview.jpg" alt="iFlix Local Video Library Preview Detail Sheet with looping trailer" />
+                <div class="duo-glare" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="duo-hinge" id="duo-hinge" aria-hidden="true"></div>
+
+            <div class="duo-half duo-half--bottom" id="duo-bottom">
+              <div class="duo-screen-window">
+                <img class="duo-shot is-visible" data-shot="0" src="./assets/sim-home.jpg" alt="" aria-hidden="true" />
+                <img class="duo-shot" data-shot="1" src="./assets/sim-tabletop.jpg" alt="iFlix Local Video Library Half-Open Tabletop Mode bottom tactile Control Deck" />
+                <img class="duo-shot" data-shot="2" src="./assets/sim-preview.jpg" alt="" aria-hidden="true" />
+                <div class="duo-glare" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="duo-caption">Real iOS Simulator Captures · Scroll or tap a posture</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Section 01: Signature Features -->
   <section class="section" id="features">
@@ -1107,6 +1480,135 @@
       });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
       window.matchMedia("(min-width: 901px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
+
+      /* Scroll-driven 3D iPhone Duo opening / closing animation */
+      var section = document.getElementById("duo-showcase");
+      var device = document.getElementById("duo-device");
+      var topHalf = document.getElementById("duo-top");
+      var bottomHalf = document.getElementById("duo-bottom");
+      var hinge = document.getElementById("duo-hinge");
+      var shadow = document.getElementById("duo-shadow");
+      var readout = document.getElementById("duo-angle-readout");
+      var fill = document.getElementById("duo-progress-fill");
+      var stepBtns = document.querySelectorAll(".duo-step");
+      var autoplayBtn = document.getElementById("duo-autoplay-btn");
+      var topShots = topHalf ? topHalf.querySelectorAll(".duo-shot") : [];
+      var bottomShots = bottomHalf ? bottomHalf.querySelectorAll(".duo-shot") : [];
+
+      if (section && device && topHalf && bottomHalf) {
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var currentP = 0;
+        var targetP = 0;
+        var autoPlaying = false;
+        var autoDir = 1;
+        var manualStage = null;
+        var activeStageIdx = -1;
+
+        function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+        function lerp(a, b, t) { return a + (b - a) * t; }
+
+        function applyPose(p) {
+          // 0.0 -> 0.5: Folded (0 deg) bends into Tabletop (110 deg, 70 deg fold)
+          // 0.5 -> 1.0: Tabletop (110 deg) unfolds flat to 180 deg
+          var foldFactor = p <= 0.5 ? (p / 0.5) : (1 - (p - 0.5) / 0.5);
+          // Smoothstep easing on foldFactor
+          foldFactor = foldFactor * foldFactor * (3 - 2 * foldFactor);
+
+          var topTilt = lerp(0, 8, foldFactor);
+          var bottomTilt = lerp(0, 72, foldFactor);
+          var chassisX = lerp(0, 12, foldFactor);
+          var chassisY = p <= 0.5 ? lerp(-10, -18, foldFactor) : lerp(10, -18, foldFactor);
+          var chassisZ = lerp(0, 18, foldFactor);
+          var shiftY = lerp(0, -24, foldFactor);
+
+          if (reducedMotion) {
+            chassisY = 0;
+            chassisX = foldFactor > 0.4 ? 10 : 0;
+          }
+
+          device.style.transform =
+            "translate3d(0," + shiftY.toFixed(1) + "px," + chassisZ.toFixed(1) + "px) " +
+            "rotateX(" + chassisX.toFixed(1) + "deg) rotateY(" + chassisY.toFixed(1) + "deg)";
+          topHalf.style.transform = "rotateX(" + topTilt.toFixed(1) + "deg)";
+          bottomHalf.style.transform = "rotateX(" + bottomTilt.toFixed(1) + "deg)";
+
+          if (hinge) hinge.style.setProperty("--hinge-vis", (0.2 + foldFactor * 0.8).toFixed(2));
+          if (shadow) {
+            shadow.style.setProperty("--shadow-scale", (0.85 + foldFactor * 0.42).toFixed(2));
+            shadow.style.setProperty("--shadow-opacity", (0.45 + foldFactor * 0.45).toFixed(2));
+          }
+          if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
+
+          // Compute human-readable hinge angle (0 -> 110 -> 180)
+          var deg = p <= 0.5 ? Math.round(lerp(0, 110, p / 0.5)) : Math.round(lerp(110, 180, (p - 0.5) / 0.5));
+          var stageIdx = p < 0.30 ? 0 : (p < 0.72 ? 1 : 2);
+          var stageNames = ["FOLDED COVER", "HALF-OPEN TABLETOP", "UNFOLDED PREVIEW"];
+          if (readout) readout.textContent = deg + "° · " + stageNames[stageIdx];
+
+          if (stageIdx !== activeStageIdx) {
+            activeStageIdx = stageIdx;
+            topShots.forEach(function (img, i) { img.classList.toggle("is-visible", i === stageIdx); });
+            bottomShots.forEach(function (img, i) { img.classList.toggle("is-visible", i === stageIdx); });
+            stepBtns.forEach(function (btn, i) {
+              var active = i === stageIdx;
+              btn.classList.toggle("is-active", active);
+              btn.setAttribute("aria-selected", String(active));
+            });
+          }
+        }
+
+        function computeScrollProgress() {
+          if (window.innerWidth <= 960) return;
+          if (autoPlaying || manualStage !== null) return;
+          var rect = section.getBoundingClientRect();
+          var scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+          targetP = clamp(-rect.top / scrollable, 0, 1);
+        }
+
+        stepBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.getAttribute("data-stage"));
+            var targets = [0.02, 0.5, 0.98];
+            autoPlaying = false;
+            if (autoplayBtn) autoplayBtn.textContent = "Play Open / Close Demo";
+            if (window.innerWidth > 960) {
+              manualStage = null;
+              var scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+              var sectionTop = section.getBoundingClientRect().top + window.scrollY;
+              window.scrollTo({ top: sectionTop + scrollable * targets[idx], behavior: reducedMotion ? "auto" : "smooth" });
+            } else {
+              manualStage = targets[idx];
+              targetP = targets[idx];
+            }
+          });
+        });
+
+        if (autoplayBtn) {
+          autoplayBtn.addEventListener("click", function () {
+            autoPlaying = !autoPlaying;
+            manualStage = null;
+            autoplayBtn.textContent = autoPlaying ? "Pause Demo" : "Play Open / Close Demo";
+          });
+        }
+
+        window.addEventListener("scroll", computeScrollProgress, { passive: true });
+        window.addEventListener("resize", computeScrollProgress, { passive: true });
+
+        function tick() {
+          if (autoPlaying) {
+            targetP += 0.0045 * autoDir;
+            if (targetP >= 1) { targetP = 1; autoDir = -1; }
+            if (targetP <= 0) { targetP = 0; autoDir = 1; }
+          }
+          currentP = reducedMotion ? targetP : lerp(currentP, targetP, 0.12);
+          applyPose(currentP);
+          requestAnimationFrame(tick);
+        }
+
+        computeScrollProgress();
+        applyPose(0);
+        requestAnimationFrame(tick);
+      }
     })();
   </script>
 </body>
