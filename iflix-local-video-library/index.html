@@ -556,261 +556,87 @@
 
     .duo-controls {
       display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .duo-btn-row {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      margin-top: 4px;
+      gap: 10px;
     }
 
-    .duo-progress-track {
+    .duo-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .duo-slider-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .duo-slider {
       flex: 1;
-      height: 3px;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      overflow: hidden;
+      background: rgba(255, 255, 255, 0.18);
+      outline: none;
+      cursor: pointer;
     }
 
-    .duo-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #ffffff 0%, #e50914 100%);
-      border-radius: 999px;
+    .duo-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #e50914;
+      box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
+      cursor: grab;
     }
 
-    /* 3D Hardware Stage — Authentic iPhone Duo (164.6 × 117.8 × 5.2 mm open / 84.1 × 117.8 × 11.3 mm folded) */
+    .duo-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #e50914;
+      cursor: grab;
+    }
+
+    /* 3D WebGL iPhone Duo Hardware Stage */
     .duo-stage {
       position: relative;
-      height: clamp(470px, 68vh, 640px);
-      display: grid;
-      place-items: center;
-      perspective: 1650px;
-      perspective-origin: 50% 45%;
-    }
-
-    .duo-floor-shadow {
-      position: absolute;
-      bottom: 34px;
-      width: 340px;
-      height: 52px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16) 0%, rgba(229, 9, 20, 0.08) 42%, transparent 72%);
-      filter: blur(22px);
-      transform: scale(var(--shadow-scale, 0.92));
-      opacity: var(--shadow-opacity, 0.55);
-      pointer-events: none;
-    }
-
-    .duo-device {
-      /* Real iPhone Duo proportions: wide 1.40:1 cinema tablet when open, 5.2mm razor-thin titanium slab */
-      --slab-w: clamp(270px, 27vw, 356px);
-      --slab-h: calc(var(--slab-w) * 0.715);
-      --slab-d: 9px; /* 5.2mm scaled to viewport */
-      --half-h: calc(var(--slab-h) / 2);
-      position: relative;
-      width: var(--slab-w);
-      height: var(--slab-h);
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .duo-half {
-      position: absolute;
-      left: 0;
+      height: clamp(460px, 68vh, 640px);
       width: 100%;
-      height: var(--half-h);
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .duo-half--top {
-      top: 0;
-      transform-origin: center bottom;
-    }
-
-    .duo-half--bottom {
-      top: var(--half-h);
-      transform-origin: center top;
-    }
-
-    /* Front OLED Glass Face */
-    .duo-face-front {
-      position: absolute;
-      inset: 0;
-      background: #08080a;
-      border: 2px solid rgba(220, 224, 232, 0.34);
-      box-shadow:
-        inset 0 0 0 3px #040406,
-        0 20px 55px rgba(0, 0, 0, 0.75);
-      overflow: hidden;
-      transform: translateZ(calc(var(--slab-d) / 2));
-      backface-visibility: hidden;
-    }
-
-    .duo-half--top .duo-face-front {
-      border-radius: 26px 26px 3px 3px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .duo-half--bottom .duo-face-front {
-      border-radius: 3px 3px 26px 26px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    /* Rear Grade 5 Titanium & Matte Glass Shell */
-    .duo-face-back {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(145deg, #27272c 0%, #141418 52%, #1d1d22 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      transform: rotateY(180deg) translateZ(calc(var(--slab-d) / 2));
-      backface-visibility: hidden;
-    }
-
-    .duo-half--top .duo-face-back { border-radius: 26px 26px 3px 3px; }
-    .duo-half--bottom .duo-face-back { border-radius: 3px 3px 26px 26px; }
-
-    /* Dual Fusion 48MP Camera Lenses on outer rear shell */
-    .duo-cam-bar {
-      position: absolute;
-      top: 14px;
-      left: 16px;
       display: flex;
-      gap: 9px;
-      padding: 6px 9px;
-      border-radius: 16px;
-      background: rgba(10, 10, 12, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+      align-items: center;
+      justify-content: center;
     }
 
-    .duo-lens {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 38% 35%, #3a4a66 0%, #090c14 55%, #000000 100%);
-      border: 1.5px solid rgba(210, 214, 224, 0.45);
-    }
-
-    /* Extruded Grade 5 Mirror-Titanium Side Rails (real 3D thickness!) */
-    .duo-rail {
-      position: absolute;
-      background: linear-gradient(180deg, #b8bcc6 0%, #4b4e57 28%, #8f94a0 52%, #2f3138 82%, #9da2ae 100%);
-      pointer-events: none;
-    }
-
-    .duo-rail--right {
-      top: 12px;
-      bottom: 12px;
-      right: calc(var(--slab-d) / -2);
-      width: var(--slab-d);
-      transform: rotateY(90deg);
-      border-radius: 2px;
-      box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.5);
-    }
-
-    .duo-rail--left {
-      top: 12px;
-      bottom: 12px;
-      left: calc(var(--slab-d) / -2);
-      width: var(--slab-d);
-      transform: rotateY(-90deg);
-      border-radius: 2px;
-      box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.45);
-    }
-
-    .duo-rail--top {
-      left: 20px;
-      right: 20px;
-      top: calc(var(--slab-d) / -2);
-      height: var(--slab-d);
-      background: linear-gradient(90deg, #62656f 0%, #c8ccd6 35%, #464952 65%, #aeb3bf 100%);
-      transform: rotateX(90deg);
-      border-radius: 2px;
-    }
-
-    .duo-rail--bottom {
-      left: 20px;
-      right: 20px;
-      bottom: calc(var(--slab-d) / -2);
-      height: var(--slab-d);
-      background: linear-gradient(90deg, #4f525c 0%, #b8bcc6 40%, #3a3d45 75%, #9ca1ad 100%);
-      transform: rotateX(-90deg);
-      border-radius: 2px;
-    }
-
-    /* Machined Titanium Side Buttons on right rail */
-    .duo-btn-notch {
-      position: absolute;
-      left: 2px;
-      width: 5px;
-      border-radius: 2px;
-      background: linear-gradient(180deg, #e5e8f0, #6d717c);
-      box-shadow: 0 0 2px rgba(0, 0, 0, 0.7);
-    }
-
-    /* Zero-Crease 3D-Printed Titanium Fluid Hinge Spine */
-    .duo-hinge {
-      position: absolute;
-      left: -4px;
-      right: -4px;
-      top: calc(var(--half-h) - 5px);
-      height: 10px;
-      border-radius: 5px;
-      background: linear-gradient(180deg, #989da8 0%, #32343b 35%, #c2c6d0 55%, #23252a 85%, #6e727d 100%);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
-      transform: translateZ(-2px);
-      z-index: 25;
-      opacity: var(--hinge-vis, 0.65);
-      pointer-events: none;
-    }
-
-    .duo-screen-window {
-      position: relative;
+    #duo-canvas {
       width: 100%;
       height: 100%;
-      overflow: hidden;
-      background: #050507;
+      display: block;
+      cursor: grab;
+      touch-action: pan-y;
     }
 
-    /* Dynamic Island pill at top edge */
-    .duo-island {
-      position: absolute;
-      top: 7px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 54px;
-      height: 14px;
-      border-radius: 999px;
-      background: #000000;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      z-index: 15;
-      pointer-events: none;
-    }
-
-    .duo-shot {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      height: var(--slab-h);
-      object-fit: cover;
-      object-position: center top;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .duo-half--top .duo-shot { top: 0; }
-    .duo-half--bottom .duo-shot { top: calc(var(--half-h) * -1); }
-    .duo-shot.is-visible { opacity: 1; }
-
-    .duo-glare {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, transparent 36%, transparent 72%, rgba(255, 255, 255, 0.05) 100%);
-      pointer-events: none;
-      z-index: 10;
-    }
+    #duo-canvas:active { cursor: grabbing; }
 
     .duo-spec-bar {
       position: absolute;
@@ -826,9 +652,10 @@
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.5);
       white-space: nowrap;
+      pointer-events: none;
     }
 
-    .duo-spec-bar span { color: rgba(255, 255, 255, 0.82); }
+    .duo-spec-bar span { color: rgba(255, 255, 255, 0.85); }
 
     /* Below-the-fold sections */
     .section {
@@ -1421,71 +1248,30 @@
           </div>
 
           <div class="duo-controls">
-            <button type="button" class="btn btn-ghost" id="duo-autoplay-btn" style="height:36px;padding:0 14px;font-size:12.5px;">
-              Play Open / Close
-            </button>
-            <button type="button" class="btn btn-ghost" id="duo-angle-btn" style="height:36px;padding:0 14px;font-size:12.5px;">
-              Side Profile View
-            </button>
-            <div class="duo-progress-track" aria-hidden="true">
-              <div class="duo-progress-fill" id="duo-progress-fill"></div>
+            <div class="duo-slider-wrap">
+              <span class="duo-slider-label">Fold Angle</span>
+              <input type="range" id="duo-slider" class="duo-slider" min="0" max="180" value="18" aria-label="iPhone Duo fold angle in degrees" />
+              <span class="duo-slider-label" id="duo-slider-val" style="color:#fff;min-width:36px;text-align:right;font-variant-numeric:tabular-nums;">18°</span>
+            </div>
+            <div class="duo-btn-row">
+              <button type="button" class="btn btn-ghost" id="duo-autoplay-btn" style="height:36px;padding:0 14px;font-size:12.5px;">
+                Play Open / Close
+              </button>
+              <button type="button" class="btn btn-ghost" id="duo-angle-btn" style="height:36px;padding:0 14px;font-size:12.5px;">
+                Side Profile View
+              </button>
             </div>
           </div>
         </div>
 
         <div class="duo-stage">
-          <div class="duo-floor-shadow" id="duo-shadow" aria-hidden="true"></div>
-
-          <div class="duo-device" id="duo-device">
-            <div class="duo-half duo-half--top" id="duo-top">
-              <div class="duo-face-front">
-                <div class="duo-screen-window">
-                  <div class="duo-island" aria-hidden="true"></div>
-                  <img class="duo-shot is-visible" data-shot="0" src="./assets/sim-home.jpg" alt="iReel Home Feed running on iOS Simulator" />
-                  <img class="duo-shot" data-shot="1" src="./assets/sim-tabletop.jpg" alt="iReel Half-Open Tabletop Mode unobstructed top display" />
-                  <img class="duo-shot" data-shot="2" src="./assets/sim-preview.jpg" alt="iReel Preview Detail Sheet with looping trailer" />
-                  <div class="duo-glare" aria-hidden="true"></div>
-                </div>
-              </div>
-              <div class="duo-face-back" aria-hidden="true">
-                <div class="duo-cam-bar">
-                  <span class="duo-lens"></span>
-                  <span class="duo-lens"></span>
-                </div>
-              </div>
-              <div class="duo-rail duo-rail--right" aria-hidden="true">
-                <span class="duo-btn-notch" style="top:24px;height:28px;"></span>
-              </div>
-              <div class="duo-rail duo-rail--left" aria-hidden="true"></div>
-              <div class="duo-rail duo-rail--top" aria-hidden="true"></div>
-            </div>
-
-            <div class="duo-hinge" id="duo-hinge" aria-hidden="true"></div>
-
-            <div class="duo-half duo-half--bottom" id="duo-bottom">
-              <div class="duo-face-front">
-                <div class="duo-screen-window">
-                  <img class="duo-shot is-visible" data-shot="0" src="./assets/sim-home.jpg" alt="" aria-hidden="true" />
-                  <img class="duo-shot" data-shot="1" src="./assets/sim-tabletop.jpg" alt="iReel Half-Open Tabletop Mode flat tactile Control Deck" />
-                  <img class="duo-shot" data-shot="2" src="./assets/sim-preview.jpg" alt="" aria-hidden="true" />
-                  <div class="duo-glare" aria-hidden="true"></div>
-                </div>
-              </div>
-              <div class="duo-face-back" aria-hidden="true"></div>
-              <div class="duo-rail duo-rail--right" aria-hidden="true">
-                <span class="duo-btn-notch" style="top:18px;height:18px;"></span>
-                <span class="duo-btn-notch" style="top:42px;height:18px;"></span>
-              </div>
-              <div class="duo-rail duo-rail--left" aria-hidden="true"></div>
-              <div class="duo-rail duo-rail--bottom" aria-hidden="true"></div>
-            </div>
-          </div>
+          <canvas id="duo-canvas" aria-label="Interactive 3D iPhone Duo hardware animation showing iReel opening from folded to tabletop to full flat view"></canvas>
 
           <div class="duo-spec-bar" aria-label="iPhone Duo hardware dimensions">
             <div>Open <span>5.2 mm</span></div>
             <div>Closed <span>11.3 mm</span></div>
-            <div>Canvas <span>7.6&quot; XDR</span></div>
             <div>Frame <span>Grade 5 Titanium</span></div>
+            <div>Drag to rotate 360°</div>
           </div>
         </div>
       </div>
@@ -1754,153 +1540,407 @@
       });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
       window.matchMedia("(min-width: 901px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
+    })();
+  </script>
 
-      /* Scroll-driven 3D iPhone Duo opening / closing animation */
-      var section = document.getElementById("duo-showcase");
-      var device = document.getElementById("duo-device");
-      var topHalf = document.getElementById("duo-top");
-      var bottomHalf = document.getElementById("duo-bottom");
-      var hinge = document.getElementById("duo-hinge");
-      var shadow = document.getElementById("duo-shadow");
-      var readout = document.getElementById("duo-angle-readout");
-      var fill = document.getElementById("duo-progress-fill");
-      var stepBtns = document.querySelectorAll(".duo-step");
-      var autoplayBtn = document.getElementById("duo-autoplay-btn");
-      var angleBtn = document.getElementById("duo-angle-btn");
-      var topShots = topHalf ? topHalf.querySelectorAll(".duo-shot") : [];
-      var bottomShots = bottomHalf ? bottomHalf.querySelectorAll(".duo-shot") : [];
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
-      if (section && device && topHalf && bottomHalf) {
-        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var currentP = 0;
-        var targetP = 0;
-        var sideProfile = false;
-        var currentSide = 0;
-        var autoPlaying = false;
-        var autoDir = 1;
-        var manualStage = null;
-        var activeStageIdx = -1;
+    const section = document.getElementById("duo-showcase");
+    const canvas = document.getElementById("duo-canvas");
+    const readout = document.getElementById("duo-angle-readout");
+    const slider = document.getElementById("duo-slider");
+    const sliderVal = document.getElementById("duo-slider-val");
+    const stepBtns = document.querySelectorAll(".duo-step");
+    const autoplayBtn = document.getElementById("duo-autoplay-btn");
+    const angleBtn = document.getElementById("duo-angle-btn");
 
-        function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-        function lerp(a, b, t) { return a + (b - a) * t; }
+    if (section && canvas) {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
 
-        function applyPose(p, sideMix) {
-          // 0.0 -> 0.5: Folded passport cover (0 deg) opens into Half-Open Tabletop (110 deg)
-          // 0.5 -> 1.0: Tabletop (110 deg) unfolds flat to 180 deg wide 7.6" cinema canvas
-          var foldFactor = p <= 0.5 ? (p / 0.5) : (1 - (p - 0.5) / 0.5);
-          foldFactor = foldFactor * foldFactor * (3 - 2 * foldFactor);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+      camera.position.set(0, 0.35, 8.6);
 
-          // Scale width slightly narrower when folded (passport cover) -> wide 164.6mm canvas when open
-          var openSpan = clamp(p * 1.4, 0, 1);
-          var scaleX = lerp(0.76, 1.02, openSpan);
-          var scaleY = lerp(1.18, 1.0, openSpan);
+      // Studio softbox lighting for Grade 5 polished titanium reflections
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+      keyLight.position.set(5, 7, 6);
+      scene.add(keyLight);
 
-          var topTilt = lerp(0, 8, foldFactor);
-          var bottomTilt = lerp(0, 74, foldFactor);
-          var chassisX = lerp(4, 14, foldFactor);
-          var baseY = p <= 0.5 ? lerp(-22, -30, foldFactor) : lerp(18, -30, foldFactor);
-          var chassisY = lerp(baseY, -58, sideMix);
-          var chassisZ = lerp(0, 22, foldFactor);
-          var shiftY = lerp(0, -18, foldFactor);
+      const rimLeft = new THREE.DirectionalLight(0x9bb8ff, 1.5);
+      rimLeft.position.set(-6, 3, -4);
+      scene.add(rimLeft);
 
-          if (reducedMotion) {
-            chassisY = sideMix > 0.5 ? -54 : -14;
-            chassisX = foldFactor > 0.4 ? 12 : 2;
-          }
+      const rimWarm = new THREE.DirectionalLight(0xffd2b8, 0.9);
+      rimWarm.position.set(4, -3, -5);
+      scene.add(rimWarm);
 
-          device.style.transform =
-            "translate3d(0," + shiftY.toFixed(1) + "px," + chassisZ.toFixed(1) + "px) " +
-            "rotateX(" + chassisX.toFixed(1) + "deg) rotateY(" + chassisY.toFixed(1) + "deg) " +
-            "scale3d(" + scaleX.toFixed(3) + "," + scaleY.toFixed(3) + ",1)";
-          topHalf.style.transform = "rotateX(" + topTilt.toFixed(1) + "deg)";
-          bottomHalf.style.transform = "rotateX(" + bottomTilt.toFixed(1) + "deg)";
+      // Procedural studio environment map for crisp metallic titanium shine
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x0b0c10);
+      const stripGeo = new THREE.PlaneGeometry(14, 4);
+      const stripMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+      const topStrip = new THREE.Mesh(stripGeo, stripMat);
+      topStrip.position.set(0, 7, 2);
+      topStrip.rotation.x = Math.PI / 2;
+      envScene.add(topStrip);
+      const sideStrip = new THREE.Mesh(new THREE.PlaneGeometry(3, 12), new THREE.MeshBasicMaterial({ color: 0xdbe6ff, side: THREE.DoubleSide }));
+      sideStrip.position.set(-8, 1, 2);
+      sideStrip.rotation.y = Math.PI / 2;
+      envScene.add(sideStrip);
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
 
-          if (hinge) hinge.style.setProperty("--hinge-vis", (0.45 + foldFactor * 0.55).toFixed(2));
-          if (shadow) {
-            shadow.style.setProperty("--shadow-scale", (0.82 + foldFactor * 0.45).toFixed(2));
-            shadow.style.setProperty("--shadow-opacity", (0.45 + foldFactor * 0.45).toFixed(2));
-          }
-          if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
+      // Helper: rounded-rectangle shape for realistic Apple chassis & screens
+      function roundedRectShape(w, h, rTop, rBot) {
+        const s = new THREE.Shape();
+        const x = -w / 2, y = -h / 2;
+        s.moveTo(x + rBot, y);
+        s.lineTo(x + w - rBot, y);
+        s.quadraticCurveTo(x + w, y, x + w, y + rBot);
+        s.lineTo(x + w, y + h - rTop);
+        s.quadraticCurveTo(x + w, y + h, x + w - rTop, y + h);
+        s.lineTo(x + rTop, y + h);
+        s.quadraticCurveTo(x, y + h, x, y + h - rTop);
+        s.lineTo(x, y + rBot);
+        s.quadraticCurveTo(x, y, x + rBot, y);
+        return s;
+      }
 
-          var deg = p <= 0.5 ? Math.round(lerp(0, 110, p / 0.5)) : Math.round(lerp(110, 180, (p - 0.5) / 0.5));
-          var stageIdx = p < 0.30 ? 0 : (p < 0.72 ? 1 : 2);
-          var stageNames = ["FOLDED · 11.3mm", "TABLETOP · 5.2mm", "UNFOLDED · 7.6\""];
-          if (readout) readout.textContent = deg + "° · " + stageNames[stageIdx];
+      // Exact simulator screenshot aspect ratio (508 x 1100 = 1 : 2.165)
+      const W = 2.02;
+      const HALF_H = 2.18;
+      const DEPTH = 0.095; // Ultra-thin 5.2mm titanium slab
+      const CORNER = 0.28;
 
-          if (stageIdx !== activeStageIdx) {
-            activeStageIdx = stageIdx;
-            topShots.forEach(function (img, i) { img.classList.toggle("is-visible", i === stageIdx); });
-            bottomShots.forEach(function (img, i) { img.classList.toggle("is-visible", i === stageIdx); });
-            stepBtns.forEach(function (btn, i) {
-              var active = i === stageIdx;
-              btn.classList.toggle("is-active", active);
-              btn.setAttribute("aria-selected", String(active));
-            });
-          }
-        }
+      const titaniumMat = new THREE.MeshStandardMaterial({
+        color: 0x9fa4b0,
+        metalness: 0.92,
+        roughness: 0.22
+      });
 
-        function computeScrollProgress() {
-          if (window.innerWidth <= 960) return;
-          if (autoPlaying || manualStage !== null) return;
-          var rect = section.getBoundingClientRect();
-          var scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
-          targetP = clamp(-rect.top / scrollable, 0, 1);
-        }
+      const backGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x16171c,
+        metalness: 0.2,
+        roughness: 0.28,
+        clearcoat: 0.9,
+        clearcoatRoughness: 0.15
+      });
 
-        stepBtns.forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var idx = Number(btn.getAttribute("data-stage"));
-            var targets = [0.02, 0.5, 0.98];
-            autoPlaying = false;
-            if (autoplayBtn) autoplayBtn.textContent = "Play Open / Close";
-            if (window.innerWidth > 960) {
-              manualStage = null;
-              var scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
-              var sectionTop = section.getBoundingClientRect().top + window.scrollY;
-              window.scrollTo({ top: sectionTop + scrollable * targets[idx], behavior: reducedMotion ? "auto" : "smooth" });
-            } else {
-              manualStage = targets[idx];
-              targetP = targets[idx];
-            }
-          });
+      const bezelMat = new THREE.MeshStandardMaterial({
+        color: 0x050507,
+        metalness: 0.15,
+        roughness: 0.25
+      });
+
+      const loader = new THREE.TextureLoader();
+      const shotUrls = ["./assets/sim-home.jpg", "./assets/sim-tabletop.jpg", "./assets/sim-preview.jpg"];
+      const topTextures = [];
+      const bottomTextures = [];
+
+      shotUrls.forEach((url, idx) => {
+        const tTop = loader.load(url);
+        tTop.colorSpace = THREE.SRGBColorSpace;
+        tTop.anisotropy = 8;
+        tTop.repeat.set(1, 0.5);
+        tTop.offset.set(0, 0.5);
+        topTextures[idx] = tTop;
+
+        const tBot = loader.load(url);
+        tBot.colorSpace = THREE.SRGBColorSpace;
+        tBot.anisotropy = 8;
+        tBot.repeat.set(1, 0.5);
+        tBot.offset.set(0, 0);
+        bottomTextures[idx] = tBot;
+      });
+
+      const topScreenMat = new THREE.MeshBasicMaterial({ map: topTextures[0] });
+      const bottomScreenMat = new THREE.MeshBasicMaterial({ map: bottomTextures[0] });
+
+      function buildHalf(isTop) {
+        const group = new THREE.Group();
+        const rTop = isTop ? CORNER : 0.035;
+        const rBot = isTop ? 0.035 : CORNER;
+
+        // Extruded Grade 5 Titanium Frame
+        const frameGeo = new THREE.ExtrudeGeometry(roundedRectShape(W, HALF_H, rTop, rBot), {
+          depth: DEPTH,
+          bevelEnabled: true,
+          bevelThickness: 0.018,
+          bevelSize: 0.016,
+          bevelSegments: 4,
+          curveSegments: 20
         });
+        frameGeo.translate(0, isTop ? HALF_H / 2 : -HALF_H / 2, -DEPTH / 2);
+        const frame = new THREE.Mesh(frameGeo, titaniumMat);
+        group.add(frame);
 
-        if (autoplayBtn) {
-          autoplayBtn.addEventListener("click", function () {
-            autoPlaying = !autoPlaying;
+        // Front dark bezel inset
+        const bezelGeo = new THREE.ShapeGeometry(roundedRectShape(W - 0.06, HALF_H - 0.04, Math.max(0.02, rTop - 0.03), Math.max(0.02, rBot - 0.03)), 18);
+        bezelGeo.translate(0, isTop ? HALF_H / 2 : -HALF_H / 2, DEPTH / 2 + 0.019);
+        group.add(new THREE.Mesh(bezelGeo, bezelMat));
+
+        // Active OLED screen plane (exact UV mapping so zero cropping/stretching!)
+        const sw = W - 0.14;
+        const sh = HALF_H - 0.08;
+        const screenGeo = new THREE.PlaneGeometry(sw, sh);
+        const screen = new THREE.Mesh(screenGeo, isTop ? topScreenMat : bottomScreenMat);
+        screen.position.set(0, isTop ? HALF_H / 2 - 0.01 : -HALF_H / 2 + 0.01, DEPTH / 2 + 0.022);
+        group.add(screen);
+
+        // Rear matte glass panel
+        const backGeo = new THREE.ShapeGeometry(roundedRectShape(W - 0.08, HALF_H - 0.06, Math.max(0.02, rTop - 0.04), Math.max(0.02, rBot - 0.04)), 18);
+        backGeo.rotateY(Math.PI);
+        backGeo.translate(0, isTop ? HALF_H / 2 : -HALF_H / 2, -DEPTH / 2 - 0.019);
+        group.add(new THREE.Mesh(backGeo, backGlassMat));
+
+        // Side Titanium Power / Volume buttons on +X edge
+        const btnMat = new THREE.MeshStandardMaterial({ color: 0xd0d4de, metalness: 0.95, roughness: 0.15 });
+        if (isTop) {
+          const powerBtn = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.36, 0.042), btnMat);
+          powerBtn.position.set(W / 2 + 0.022, HALF_H * 0.56, 0);
+          group.add(powerBtn);
+
+          // Dual Fusion 48MP rear camera module on back of top half
+          const islandGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.86, 0.44, 0.16, 0.16), {
+            depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3
+          });
+          const island = new THREE.Mesh(islandGeo, bezelMat);
+          island.rotation.y = Math.PI;
+          island.position.set(-0.34, HALF_H - 0.44, -DEPTH / 2 - 0.02);
+          group.add(island);
+
+          const lensRingGeo = new THREE.CylinderGeometry(0.145, 0.145, 0.075, 28);
+          lensRingGeo.rotateX(Math.PI / 2);
+          const lensGlassGeo = new THREE.CircleGeometry(0.115, 24);
+          const lensGlassMat = new THREE.MeshPhysicalMaterial({ color: 0x0b1526, metalness: 0.1, roughness: 0.05, clearcoat: 1.0 });
+
+          [-0.54, -0.14].forEach((lx) => {
+            const ring = new THREE.Mesh(lensRingGeo, titaniumMat);
+            ring.position.set(lx, HALF_H - 0.44, -DEPTH / 2 - 0.05);
+            group.add(ring);
+            const glass = new THREE.Mesh(lensGlassGeo, lensGlassMat);
+            glass.rotation.y = Math.PI;
+            glass.position.set(lx, HALF_H - 0.44, -DEPTH / 2 - 0.089);
+            group.add(glass);
+          });
+        } else {
+          [-0.55, -0.95].forEach((by) => {
+            const volBtn = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.24, 0.042), btnMat);
+            volBtn.position.set(W / 2 + 0.022, by, 0);
+            group.add(volBtn);
+          });
+        }
+
+        return group;
+      }
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      const topPivot = new THREE.Group();
+      const bottomPivot = new THREE.Group();
+      topPivot.add(buildHalf(true));
+      bottomPivot.add(buildHalf(false));
+      root.add(topPivot);
+      root.add(bottomPivot);
+
+      // Cylindrical Zero-Crease Titanium Fluid Hinge Barrel
+      const hingeGeo = new THREE.CylinderGeometry(0.068, 0.068, W + 0.02, 24);
+      hingeGeo.rotateZ(Math.PI / 2);
+      const hingeMesh = new THREE.Mesh(hingeGeo, new THREE.MeshStandardMaterial({ color: 0xb8bcc6, metalness: 0.96, roughness: 0.16 }));
+      hingeMesh.position.set(0, 0, -DEPTH / 2);
+      root.add(hingeMesh);
+
+      // Soft studio floor reflection glow
+      const glowCanvas = document.createElement("canvas");
+      glowCanvas.width = 256; glowCanvas.height = 256;
+      const gctx = glowCanvas.getContext("2d");
+      const grad = gctx.createRadialGradient(128, 128, 8, 128, 128, 120);
+      grad.addColorStop(0, "rgba(255,255,255,0.16)");
+      grad.addColorStop(0.45, "rgba(229,9,20,0.06)");
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      gctx.fillStyle = grad;
+      gctx.fillRect(0, 0, 256, 256);
+      const floorGlow = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.8, 4.8),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(glowCanvas), transparent: true, depthWrite: false })
+      );
+      floorGlow.rotation.x = -Math.PI / 2;
+      floorGlow.position.set(0, -2.4, 0);
+      scene.add(floorGlow);
+
+      function resize() {
+        const w = canvas.clientWidth || 500;
+        const h = canvas.clientHeight || 560;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      // State
+      let currentP = 0.08;
+      let targetP = 0.08;
+      let sideProfile = false;
+      let currentSide = 0;
+      let autoPlaying = false;
+      let autoDir = 1;
+      let manualStage = null;
+      let activeStageIdx = -1;
+      let dragYaw = 0;
+      let dragPitch = 0;
+      let dragging = false;
+      let lastX = 0, lastY = 0;
+
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true; lastX = e.clientX; lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        dragYaw += (e.clientX - lastX) * 0.008;
+        dragPitch = Math.max(-0.5, Math.min(0.5, dragPitch + (e.clientY - lastY) * 0.006));
+        lastX = e.clientX; lastY = e.clientY;
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const smooth = (t) => t * t * (3 - 2 * t);
+
+      function computeScrollProgress() {
+        if (window.innerWidth <= 960 || autoPlaying || manualStage !== null) return;
+        const rect = section.getBoundingClientRect();
+        const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+        targetP = clamp(-rect.top / scrollable, 0, 1);
+      }
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-stage"));
+          const targets = [0.04, 0.5, 0.98];
+          autoPlaying = false;
+          dragYaw = 0; dragPitch = 0;
+          if (autoplayBtn) autoplayBtn.textContent = "Play Open / Close";
+          if (window.innerWidth > 960) {
             manualStage = null;
-            autoplayBtn.textContent = autoPlaying ? "Pause Demo" : "Play Open / Close";
-          });
-        }
-
-        if (angleBtn) {
-          angleBtn.addEventListener("click", function () {
-            sideProfile = !sideProfile;
-            angleBtn.textContent = sideProfile ? "3/4 Front View" : "Side Profile View";
-          });
-        }
-
-        window.addEventListener("scroll", computeScrollProgress, { passive: true });
-        window.addEventListener("resize", computeScrollProgress, { passive: true });
-
-        function tick() {
-          if (autoPlaying) {
-            targetP += 0.0045 * autoDir;
-            if (targetP >= 1) { targetP = 1; autoDir = -1; }
-            if (targetP <= 0) { targetP = 0; autoDir = 1; }
+            const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+            const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top: sectionTop + scrollable * targets[idx], behavior: reducedMotion ? "auto" : "smooth" });
+          } else {
+            manualStage = targets[idx];
+            targetP = targets[idx];
           }
-          var targetSide = sideProfile ? 1 : 0;
-          currentP = reducedMotion ? targetP : lerp(currentP, targetP, 0.12);
-          currentSide = reducedMotion ? targetSide : lerp(currentSide, targetSide, 0.1);
-          applyPose(currentP, currentSide);
-          requestAnimationFrame(tick);
+        });
+      });
+
+      if (autoplayBtn) {
+        autoplayBtn.addEventListener("click", () => {
+          autoPlaying = !autoPlaying;
+          manualStage = null;
+          autoplayBtn.textContent = autoPlaying ? "Pause Demo" : "Play Open / Close";
+        });
+      }
+
+      if (angleBtn) {
+        angleBtn.addEventListener("click", () => {
+          sideProfile = !sideProfile;
+          dragYaw = 0; dragPitch = 0;
+          angleBtn.textContent = sideProfile ? "3/4 Front View" : "Side Profile View";
+        });
+      }
+
+      if (slider) {
+        slider.addEventListener("input", () => {
+          const deg = Number(slider.value);
+          autoPlaying = false;
+          if (autoplayBtn) autoplayBtn.textContent = "Play Open / Close";
+          manualStage = deg <= 108 ? (deg / 108) * 0.5 : 0.5 + ((deg - 108) / 72) * 0.5;
+          targetP = clamp(manualStage, 0, 1);
+        });
+      }
+
+      window.addEventListener("scroll", computeScrollProgress, { passive: true });
+      window.addEventListener("resize", computeScrollProgress, { passive: true });
+
+      function setStage(idx) {
+        if (idx === activeStageIdx) return;
+        activeStageIdx = idx;
+        topScreenMat.map = topTextures[idx];
+        bottomScreenMat.map = bottomTextures[idx];
+        topScreenMat.needsUpdate = true;
+        bottomScreenMat.needsUpdate = true;
+        stepBtns.forEach((btn, i) => {
+          const active = i === idx;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+      }
+
+      function tick() {
+        if (autoPlaying) {
+          targetP += 0.004 * autoDir;
+          if (targetP >= 1) { targetP = 1; autoDir = -1; }
+          if (targetP <= 0) { targetP = 0; autoDir = 1; }
+        }
+        const targetSide = sideProfile ? 1 : 0;
+        currentP = reducedMotion ? targetP : lerp(currentP, targetP, 0.1);
+        currentSide = reducedMotion ? targetSide : lerp(currentSide, targetSide, 0.1);
+
+        // Real hinge kinematics:
+        // p = 0.00 -> Closed / Cover (18 deg slight peek so you see the titanium fold + rear cameras)
+        // p = 0.50 -> Half-Open Tabletop (108 deg ergonomic L-angle: top upright, bottom flat on desk!)
+        // p = 1.00 -> Fully Unfolded (180 deg flat cinema canvas facing viewer)
+        const openAngleDeg = currentP <= 0.5
+          ? lerp(12, 108, smooth(currentP / 0.5))
+          : lerp(108, 180, smooth((currentP - 0.5) / 0.5));
+
+        const foldRad = THREE.MathUtils.degToRad(180 - openAngleDeg);
+        // Bottom half lays flat forward as it folds, top half tilts slightly back in tabletop
+        const tabletopWeight = currentP <= 0.5 ? smooth(currentP / 0.5) : smooth(1 - (currentP - 0.5) / 0.5);
+        topPivot.rotation.x = -foldRad * 0.18;
+        bottomPivot.rotation.x = -foldRad * 0.82;
+
+        // Smooth camera-relative body presentation
+        const baseYaw = currentP <= 0.5
+          ? lerp(-0.85, -0.58, smooth(currentP / 0.5))
+          : lerp(-0.58, -0.14, smooth((currentP - 0.5) / 0.5));
+        const basePitch = lerp(0.18, 0.06, currentP) + tabletopWeight * 0.16;
+
+        root.rotation.y = lerp(baseYaw, -1.32, currentSide) + dragYaw;
+        root.rotation.x = lerp(basePitch, 0.08, currentSide) + dragPitch;
+        root.position.y = lerp(0.15, -0.05, currentP) + tabletopWeight * 0.35;
+
+        // Show stage texture: 0 = Home (closed/opening), 1 = Tabletop Player, 2 = Unfolded Preview Sheet
+        const stageIdx = currentP < 0.28 ? 0 : (currentP < 0.74 ? 1 : 2);
+        setStage(stageIdx);
+
+        const degRounded = Math.round(openAngleDeg);
+        if (slider && document.activeElement !== slider) slider.value = String(degRounded);
+        if (sliderVal) sliderVal.textContent = degRounded + "°";
+        if (readout) {
+          const labels = ["CLOSED · 11.3mm", "TABLETOP · 5.2mm", "UNFOLDED · 180°"];
+          readout.textContent = degRounded + "° · " + labels[stageIdx];
         }
 
-        computeScrollProgress();
-        applyPose(0, 0);
+        renderer.render(scene, camera);
         requestAnimationFrame(tick);
       }
-    })();
+
+      computeScrollProgress();
+      setStage(0);
+      requestAnimationFrame(tick);
+    }
   </script>
 </body>
 </html>
