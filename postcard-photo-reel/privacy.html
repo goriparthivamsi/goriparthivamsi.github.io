@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Privacy — Postcard Photo Reel</title>
+  <meta name="description" content="Privacy policy for Postcard Photo Reel. No account, no uploads, photos stay on your iPhone. Effective January 1, 2027." />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/site.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("postcard-theme") || "system";
+        if (t !== "postmark" && t !== "night" && t !== "system") t = "system";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "system");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="./">
+      <span class="logo-icon"><img src="./assets/icon-128.webp" alt="" width="28" height="28" /></span>
+      <span>Postcard Photo Reel</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a class="nav-link" href="./">Home</a>
+      <a class="nav-link" href="./support.html">Support</a>
+      <a class="nav-link" href="./privacy.html" aria-current="page">Privacy</a>
+    </nav>
+    <div class="header-tools">
+      <div class="look" role="group" aria-label="Look">
+        <button type="button" data-look="system">System</button>
+        <button type="button" data-look="postmark">Postmark</button>
+        <button type="button" data-look="night">Night Flight</button>
+      </div>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap policy">
+    <header class="page-hero">
+      <p class="eyebrow">Privacy</p>
+      <h1>Your photos stay on your phone.</h1>
+      <p class="page-lede">This policy describes how Postcard Photo Reel handles information. It is written in plain language so you can check it against the app.</p>
+      <p class="meta-line">Effective date: January 1, 2027</p>
+    </header>
+
+    <section class="policy-block">
+      <h2>No account and no sign-in</h2>
+      <p>Postcard Photo Reel does not create an account. There is no sign-in, no profile, and no password. You open the app and use the photos already on your device.</p>
+    </section>
+
+    <section class="policy-block">
+      <h2>Processed on the device only</h2>
+      <p>Photos, locations, and faces are processed on the device only. The globe, trip videos, hidden-photo list, and face check all run on your iPhone or iPad. Face checks use Apple’s Vision framework on the phone.</p>
+    </section>
+
+    <section class="policy-block">
+      <h2>Nothing uploaded, sold, or shared</h2>
+      <p>Nothing from your library is uploaded, sold, or shared by the app. Your photos never leave your phone unless you yourself export or share a video through the system share sheet.</p>
+    </section>
+
+    <section class="policy-block">
+      <h2>No analytics, ads, or tracking</h2>
+      <p>The app includes no analytics, no ads, and no tracking SDKs. It does not build a profile of you and it does not follow you across other apps or websites.</p>
+    </section>
+
+    <section class="policy-block">
+      <h2>Videos save only where you choose</h2>
+      <p>A trip video is saved only where you choose. Until you pick a destination in the share sheet, the reel stays on the device as a preview. The app does not post or upload the video on its own.</p>
+    </section>
+
+    <section class="policy-block">
+      <h2>Photo library permission</h2>
+      <p>The photo-library permission is used only to read photos and their location and date. The app needs those details to stack photos on the globe and to order a trip. It does not use the library for advertising or for any other purpose.</p>
+    </section>
+
+    <section class="policy-block">
+      <h2>This website</h2>
+      <p>These pages are static files. They set no cookies, run no analytics, and load no trackers. The look switch stores Postmark, Night Flight, or System in this browser’s local storage so the page can remember your choice. That value stays on your device.</p>
+    </section>
+
+    <section class="policy-block">
+      <h2>Contact</h2>
+      <p>Questions about privacy: <a href="mailto:gvkvy8620@gmail.com">gvkvy8620@gmail.com</a>. Usually within 2 business days.</p>
+      <p>Developer: Venkata Vamsi Goriparthi.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="./">
+        <span class="logo-icon"><img src="./assets/icon-128.webp" alt="" width="28" height="28" /></span>
+        <span>Postcard Photo Reel</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+      <p>© 2026 Venkata Vamsi Goriparthi</p>
+    </div>
+  </footer>
+
+  <script src="./js/site.js"></script>
+</body>
+</html>
