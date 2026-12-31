@@ -46,6 +46,7 @@ jobs:
       - name: Add legacy extras to the artifact
         run: |
           cp -r ireel-local-video-cinema react-app/dist/ || true
+          cp -r postcard-photo-reel react-app/dist/ || true
           cp robots.txt sitemap.xml 404.html react-app/dist/ || true
 
       - uses: actions/configure-pages@v5
