@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Support — Postcard Photo Reel</title>
+  <meta name="description" content="Help for Postcard Photo Reel: missing photos, Limited Access, trip videos, hiding photos, themes, and iPad." />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/site.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("postcard-theme") || "system";
+        if (t !== "postmark" && t !== "night" && t !== "system") t = "system";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "system");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="./">
+      <span class="logo-icon"><img src="./assets/icon-128.webp" alt="" width="28" height="28" /></span>
+      <span>Postcard Photo Reel</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a class="nav-link" href="./">Home</a>
+      <a class="nav-link" href="./support.html" aria-current="page">Support</a>
+      <a class="nav-link" href="./privacy.html">Privacy</a>
+    </nav>
+    <div class="header-tools">
+      <div class="look" role="group" aria-label="Look">
+        <button type="button" data-look="system">System</button>
+        <button type="button" data-look="postmark">Postmark</button>
+        <button type="button" data-look="night">Night Flight</button>
+      </div>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="page-hero">
+      <p class="eyebrow">Support</p>
+      <h1>Answers that stay on the phone.</h1>
+      <p class="page-lede">Postcard Photo Reel reads your library on the device. These notes cover the usual snags. There is no account, and the app does not upload your photos.</p>
+    </header>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Why don’t some photos appear on the globe? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-body">
+          <p>A photo lands on the globe only when it has a saved location. Screenshots, downloads, and pictures sent through apps that strip GPS stay off the map. They are listed under Library → No Location.</p>
+          <p>To keep new camera photos locatable, turn on Location for Camera: Settings → Privacy &amp; Security → Location Services → Camera → While Using the App. Also leave Precise Location on if you want the stack to sit on the right city.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>I chose Limited photo access. How do I add more? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-body">
+          <p>Limited Access means the app can see only the photos you picked. Open Library in Postcard Photo Reel and use the control to add more photos, or go to Settings → Apps → Postcard Photo Reel → Photos and choose Selected Photos, then Edit.</p>
+          <p>If you want the whole camera roll on the globe, choose Full Access. The app still reads photos from your library. If those photos are in iCloud Photos, it may download full-size originals from your own iCloud account.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I make a video, and where is it saved? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-body">
+          <p>On the globe, tap Trip videos. The reel plays by itself. From there you can share it, change the trip, title, shape, or length, or leave it for later.</p>
+          <p>A video is saved only when you choose to keep or share it. It goes to the place you pick in the share sheet, such as Photos or Files. The app does not upload the reel.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do hiding photos and the face check work? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-body">
+          <p>Before you share, review the photos in the trip. You can remove a photo from this video, or hide it from all videos. Hidden photos stay in Library → Hidden until you restore them.</p>
+          <p>The face check runs on the phone with Apple’s Vision framework. It flags photos that contain faces so you can filter them before sharing. Face data is not sent off the device.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do themes and dark mode work? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-body">
+          <p>The app follows your iPhone appearance by default: Postmark in light mode, Night Flight in dark mode. In the app’s Look setting you can lock System, Postmark, or Night Flight.</p>
+          <p>This website uses the same three looks. The header switch saves your choice in this browser only.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does it work on iPad? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-body">
+          <p>Yes. Postcard Photo Reel runs on iPhone and iPad, including iPad mini. The globe, trip videos, and review tools are the same; the layout uses the extra width on iPad.</p>
+        </div>
+      </details>
+    </div>
+
+    <section class="contact-panel">
+      <h2>Write to us</h2>
+      <p>Email <a href="mailto:gvkvy8620@gmail.com">gvkvy8620@gmail.com</a>. Usually within 2 business days.</p>
+      <a class="btn btn-cta" href="mailto:gvkvy8620@gmail.com">Email support</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="./">
+        <span class="logo-icon"><img src="./assets/icon-128.webp" alt="" width="28" height="28" /></span>
+        <span>Postcard Photo Reel</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+      <p>© 2026 Venkata Vamsi Goriparthi</p>
+    </div>
+  </footer>
+
+  <script src="./js/site.js"></script>
+</body>
+</html>

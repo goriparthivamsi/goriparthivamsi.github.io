@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Postcard Photo Reel</title>
+  <meta name="description" content="Postcard Photo Reel stacks your photos where you took them and turns each trip into a short video, right on your iPhone." />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/site.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("postcard-theme") || "system";
+        if (t !== "postmark" && t !== "night" && t !== "system") t = "system";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "system");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="./">
+      <span class="logo-icon"><img src="./assets/icon-128.webp" alt="" width="28" height="28" /></span>
+      <span>Postcard Photo Reel</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a class="nav-link" href="./" aria-current="page">Home</a>
+      <a class="nav-link" href="./support.html">Support</a>
+      <a class="nav-link" href="./privacy.html">Privacy</a>
+    </nav>
+    <div class="header-tools">
+      <div class="look" role="group" aria-label="Look">
+        <button type="button" data-look="system">System</button>
+        <button type="button" data-look="postmark">Postmark</button>
+        <button type="button" data-look="night">Night Flight</button>
+      </div>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow">On-device travel atlas</p>
+        <h1>Your camera roll, stamped across the globe.</h1>
+        <p class="lede">Postcard Photo Reel stacks your photos where you took them and turns each trip into a short video, right on your iPhone.</p>
+        <div class="hero-actions">
+          <span class="btn btn-hero">Coming soon to the App Store</span>
+          <a class="btn btn-ghost" href="#trip-video">Watch a trip</a>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <figure class="polaroid polaroid-a" style="--i:0">
+          <img src="./assets/polaroid-temple.webp" alt="" width="240" height="240" />
+          <span class="stamp">Tokyo</span>
+        </figure>
+        <figure class="polaroid polaroid-b" style="--i:1">
+          <img src="./assets/polaroid-lantern.webp" alt="" width="240" height="240" />
+          <span class="stamp">Kyoto</span>
+        </figure>
+        <figure class="polaroid polaroid-c" style="--i:2">
+          <img src="./assets/polaroid-gate.webp" alt="" width="240" height="240" />
+          <span class="stamp">Bali</span>
+        </figure>
+        <figure class="polaroid polaroid-d" style="--i:3">
+          <img src="./assets/polaroid-coast.webp" alt="" width="240" height="240" />
+          <span class="stamp">Bali</span>
+        </figure>
+        <div class="phone">
+          <img src="./assets/globe-fan.webp" alt="Postcard Photo Reel globe with photo stacks over Bali and Tokyo" width="390" height="844" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how">
+      <p class="section-kicker">How it works</p>
+      <h2>Three beats, from globe to share.</h2>
+      <p class="section-copy">Photos land on the globe, a trip video plays by itself, and you can hide anything before you share.</p>
+      <div class="beats">
+        <article class="card beat reveal">
+          <div class="phone">
+            <img src="./assets/globe-fan.webp" alt="Globe screen with photo stacks fanned over Bali" width="390" height="844" />
+          </div>
+          <span class="chip chip-jade">01 · Land</span>
+          <h3>Photos land where they were taken</h3>
+          <p>Each photo with a saved location stacks on the place it belongs. Turn the globe, pinch to zoom, and open a stack.</p>
+        </article>
+        <article class="card beat reveal">
+          <div class="phone">
+            <img src="./assets/journey-still.webp" alt="Journey view flying from Inverness toward later stops" width="540" height="960" />
+          </div>
+          <span class="chip chip-vermilion">02 · Play</span>
+          <h3>Tap a trip, the video plays by itself</h3>
+          <p>Open Trip videos and the reel starts on its own, with place stamps pressed onto the photos from that journey.</p>
+        </article>
+        <article class="card beat reveal">
+          <div class="phone">
+            <img src="./assets/video-stamp.webp" alt="Trip video frame with a Tokyo postmark stamp" width="540" height="960" />
+          </div>
+          <span class="chip chip-cobalt">03 · Share</span>
+          <h3>Hide anything before you share</h3>
+          <p>Review the reel first. Remove a photo from this video, or hide it from every video, before the share sheet opens.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap video-section" id="trip-video">
+      <div class="reveal">
+        <p class="section-kicker">A trip, in motion</p>
+        <h2>Watch a journey fly stop to stop.</h2>
+        <p class="section-copy">The Journey view traces each place in date order. This clip is the real app, playing muted and only while it is on screen.</p>
+      </div>
+      <div class="phone phone-video reveal">
+        <video
+          data-journey
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="./assets/journey-poster.webp"
+          width="720"
+          height="1280"
+        >
+          <source src="./assets/journey.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+
+    <section class="night-band" id="night-flight">
+      <div class="wrap">
+        <div>
+          <p class="section-kicker" style="color:#8CA0BC">Night Flight</p>
+          <h2>Looks just as good at night.</h2>
+          <p>Switch the look to Night Flight and the atlas turns to deep slate and a quieter globe for evening browsing.</p>
+          <p class="coords">35.6762° N · 139.6503° E</p>
+        </div>
+        <div class="night-visual">
+          <img class="strip" src="./assets/night-strip.webp" alt="App capture zooming out from a photo into the globe" width="1600" height="238" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap privacy-promise" id="privacy-promise">
+      <div class="reveal">
+        <p class="section-kicker">Privacy</p>
+        <h2>No account. Your photos never leave your phone.</h2>
+        <ul class="promise-points">
+          <li><strong>On this device.</strong> Photos and faces are read and checked on your iPhone or iPad. Face checks use Apple’s Vision framework.</li>
+          <li><strong>Apple only, for maps.</strong> Location coordinates are sent to Apple to look up place names and map imagery. Nothing is sent to the developer.</li>
+          <li><strong>You choose the save.</strong> A trip video is written only where you decide to keep it.</li>
+        </ul>
+        <a class="btn btn-cta" href="./privacy.html">Read the privacy policy</a>
+      </div>
+      <div class="phone reveal">
+        <img src="./assets/access.webp" alt="First-launch screen asking to allow photo access" width="390" height="844" />
+      </div>
+    </section>
+
+    <section class="section wrap" id="devices">
+      <p class="section-kicker">iPhone and iPad</p>
+      <h2>The same atlas, pocket or lap.</h2>
+      <p class="section-copy">Postcard Photo Reel runs on iPhone and iPad, including iPad mini.</p>
+      <div class="devices">
+        <div class="device-card reveal">
+          <div class="phone">
+            <img src="./assets/globe-world.webp" alt="iPhone globe showing Tokyo, Bali, and Inverness stacks" width="390" height="844" />
+          </div>
+          <p>iPhone</p>
+        </div>
+        <div class="device-card reveal">
+          <div class="phone">
+            <img src="./assets/place-bali.webp" alt="One place view of four Bali photos with dates" width="390" height="844" />
+          </div>
+          <p>iPhone · One place</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="./">
+        <span class="logo-icon"><img src="./assets/icon-128.webp" alt="" width="28" height="28" /></span>
+        <span>Postcard Photo Reel</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+      <p>© 2026 Venkata Vamsi Goriparthi</p>
+    </div>
+  </footer>
+
+  <script src="./js/site.js"></script>
+</body>
+</html>
